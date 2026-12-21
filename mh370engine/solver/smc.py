@@ -54,6 +54,15 @@ class SMCConfig:
     stratify: str = 'none'            # 'lat_mode': one independent sub-population per leg0 lateral mode (see below)
     fuel_lookahead: bool = False      # guide the middle stages with P(MEFE in the log-on window | state) (see below)
     lookahead_kappa: float = 0.02     # fractional sd of the predicted MEFE time per hour of horizon
+    min_jump: float = 0.0             # > 0: keep moving (up to n_mcmc_max) until the median particle's accumulated
+                                      # standardised squared jump of the stage-time state reaches min_jump (see _move)
+    late_stages: int = 0              # the last `late_stages` stages use the late_* rejuvenation settings below
+    late_n_mcmc: int = 0
+    late_n_mcmc_max: int = 0
+    late_min_moves: float = 0.0
+    late_min_jump: float = 0.0
+    strata_alloc: str = 'equal'       # 'equal' | 'sqrt_mass': particles per stratum at resampling (see _strata_counts)
+    strata_min_frac: float = 0.05     # floor of the per-stratum allocation (fraction of N) with 'sqrt_mass'
 
     @classmethod
     def from_dict(cls, d):
@@ -237,6 +246,33 @@ class ArcBridgingSMC:
                 return True
         return False
 
+    def _strata_counts(self, alive):
+        """Particles per stratum after resampling. 'equal': keep the current counts; slots of dead strata go to the live
+        ones. 'sqrt_mass': a floor of strata_min_frac*N per live stratum, the rest in proportion to sqrt(current stratum
+        mass) (largest remainder). The count only decides how many particles represent a stratum; each stratum keeps its
+        own normalised weights and evidence, so the estimator is unchanged in expectation for any allocation that
+        depends on the past only; sqrt(mass) spends the particles where the mode-weight error comes from (the strata
+        with mass) and keeps the floor as a hedge for strata whose evidence can still rise later."""
+        K = len(self.strata_codes)
+        cnt = np.array([np.sum(self.S == m) for m in range(K)])
+        live = np.flatnonzero(alive)
+        if not len(live): return cnt
+        if self.cfg.strata_alloc == 'sqrt_mass':
+            P = np.where(alive, np.exp(np.where(np.isfinite(self.logZm), self.logZm - self.logZ, -np.inf)), 0.0)
+            fl = max(int(self.cfg.strata_min_frac * self.N), 1)
+            if fl * len(live) >= self.N: fl = self.N // len(live)
+            rest = self.N - fl * len(live)
+            sh = np.sqrt(P[live]); sh = sh / sh.sum() if sh.sum() > 0 else np.full(len(live), 1.0 / len(live))
+            x = rest * sh; add = np.floor(x).astype(int)
+            for j in np.argsort(-(x - add))[: rest - add.sum()]: add[j] += 1
+            cnt = np.zeros(K, int); cnt[live] = fl + add
+            return cnt
+        if (~alive).any():        # slots of dead strata go to the live ones
+            free = int(cnt[~alive].sum()); cnt[~alive] = 0
+            add = np.full(len(live), free // len(live)); add[: free % len(live)] += 1
+            cnt[live] += add
+        return cnt
+
     def _resample(self):
         st = self.pb.stages[self.stage]
         codes, _ = family_codes(self.prog, self.parts['feat'], st.tau, self.cfg.lat_band, self.cfg.turn_deadband)
@@ -248,11 +284,7 @@ class ArcBridgingSMC:
         else:
             K = len(self.strata_codes)
             alive = np.array([np.isfinite(self.logZm[m]) and self.Wm[self.S == m].sum() > 0 for m in range(K)])
-            cnt = np.array([np.sum(self.S == m) for m in range(K)])
-            if (~alive).any() and alive.any():        # slots of dead strata go to the live ones
-                free = int(cnt[~alive].sum()); cnt[~alive] = 0
-                live = np.flatnonzero(alive); add = np.full(len(live), free // len(live)); add[: free % len(live)] += 1
-                cnt[live] += add
+            cnt = self._strata_counts(alive)
             idx, S, Wm, alloc = [], [], [], {}
             for m in np.flatnonzero(alive):
                 rows = np.flatnonzero(self.S == m)
@@ -268,24 +300,69 @@ class ArcBridgingSMC:
                       'll': {k: v[idx] for k, v in self.parts['ll'].items()}}
         return alloc
 
+    def _late(self):
+        c = self.cfg
+        return c.late_stages > 0 and self.stage >= len(self.pb.stages) - c.late_stages
+
+    JUMP_FEATS = ('lat', 'lon', 'gs', 'alt', 'fuel')
+
     def _move(self, n):
+        """n_mcmc MH sweeps, then more (up to n_mcmc_max) until the median live particle has (a) made min_moves accepted
+        moves and (b) accumulated a standardised squared jump >= min_jump. (b) measures how far the particles actually
+        travelled: the jump of the stage-time state (lat, lon, ground speed, altitude, fuel), each coordinate divided by
+        its weighted population sd at the start of the sweep. min_jump = 1 means the median particle moved about one
+        posterior sd (summed over the coordinates) away from where resampling left it. Every sweep is pi-invariant; the
+        number of sweeps is decided by a population statistic (a median over all particles, like min_moves), whose
+        dependence on any single particle is O(1/N), the usual adaptive-SMC argument for leaving the target unchanged."""
+        c = self.cfg
+        late = self._late()
+        if late:
+            n = max(n, int(c.late_n_mcmc or 0))
+            nmax = max(n, int(c.late_n_mcmc_max or c.n_mcmc_max or 0))
+            min_moves, min_jump = (c.late_min_moves or c.min_moves), (c.late_min_jump or c.min_jump)
+        else:
+            nmax = max(n, int(c.n_mcmc_max or 0)); min_moves, min_jump = c.min_moves, c.min_jump
         t = self._target()
         acc = []
-        if self.cfg.pop_move:
+        if c.pop_move:
             self.kernel.set_population(self.prog, self.W if self.S is None else self.Wm, t.tau)
-        nmax = max(n, int(self.cfg.n_mcmc_max or 0))
-        moved = np.zeros(self.N)
+        live = self.W > 0
+        moved = np.zeros(self.N); jump = np.zeros(self.N)
+        sd = None
+        if min_jump:
+            # per-particle scale: the weighted sd within the particle's stratum (whole population if unstratified)
+            groups = [np.ones(self.N, bool)] if self.S is None else [self.S == m for m in range(len(self.strata_codes))]
+            Wg = self.W if self.S is None else self.Wm
+            sd = {k: np.ones(self.N) for k in self.JUMP_FEATS}
+            for r in groups:
+                w = np.where(r, Wg, 0.0)
+                if not w.sum() > 0: continue
+                w = w / w.sum()
+                for k in self.JUMP_FEATS:
+                    x = np.nan_to_num(np.asarray(self.parts['feat'][k], float))
+                    if k == 'lon':
+                        x0 = x[np.argmax(w)]; x = (x - x0 + 180.0) % 360.0 - 180.0
+                    m = np.sum(w * x); sd[k][r] = max(float(np.sqrt(np.sum(w * (x - m) ** 2))), 1e-9)
         i = 0
         while i < nmax:
             lt0 = self.lt.copy()
+            f0 = {k: np.asarray(self.parts['feat'][k], float).copy() for k in sd} if sd else None
             self.prog, self.lt, self.parts, mv, a = self.kernel.step(self.prog, self.lt, self.parts, t, self.rng)
             if a == a: acc.append(a)
             moved += (self.lt != lt0)
+            if sd:
+                for k in sd:
+                    d = np.asarray(self.parts['feat'][k], float) - f0[k]
+                    if k == 'lon': d = (d + 180.0) % 360.0 - 180.0
+                    jump += np.nan_to_num(d / sd[k]) ** 2
             i += 1
-            if i >= n and (not self.cfg.min_moves or np.median(moved[self.W > 0]) >= self.cfg.min_moves):
+            if i >= n and (not min_moves or np.median(moved[live]) >= min_moves) \
+                    and (not min_jump or np.median(jump[live]) >= min_jump):
                 break
         self._acc += acc
         self.n_moves_last = i
+        self.n_moves_total = getattr(self, 'n_moves_total', 0) + i
+        self.jump_last = float(np.median(jump[live])) if sd else None
         return float(np.mean(acc)) if acc else float('nan')
 
     def budget_exceeded(self):

@@ -71,6 +71,10 @@ solver:
   smc:
     n_particles: 600
     n_mcmc: 3
+    # keep the fixed-move rejuvenation the E21 numbers were produced with
+    # (preset B now sets min_jump: 1.0 / n_mcmc_max: 30, which would be inherited)
+    min_jump: 0.0
+    n_mcmc_max: 12
 budgets:
   wall_s: 14400
 resources:

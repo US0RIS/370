@@ -16,6 +16,26 @@ function interp(t, ts, ys) {
 }
 const fmt = (v, d = 1) => (v == null || !isFinite(v) ? '-' : Number(v).toFixed(d));
 
+// Replica agreement and pooled estimate (analysis/diagnostics.py, analysis/pooling.py), see SOLVER.md section 9.
+function convergenceRows(r) {
+  const ra = r.replica_agreement || {}; const po = r.pooled; const rows = [];
+  const yn = (b) => (b ? '<b>yes</b>' : '<span class="warn">no</span>');
+  if (!ra.n || ra.n < 2) rows.push(`<tr><td>Convergence</td><td><span class="warn">not assessed</span>: ${esc(ra.n || 0)} completed replica(s); run >= 3 replicas</td></tr>`);
+  else {
+    rows.push(`<tr><td>Replica agreement</td><td>${esc(ra.n)} replicas: structure converged ${yn(ra.converged)} (family TV ${fmt(ra.family_tv_max, 2)}),
+      resting point converged ${yn(ra.resting_point_converged)} (end-band TV ${fmt(ra.end_band_tv_max, 2)}), sd(log Z) ${fmt(ra.logZ_sd, 2)}; thresholds TV &lt; 0.2, sd &lt; 1</td></tr>`);
+  }
+  if (po && po.n >= 2) {
+    const v = po.verdict || {}; const pr = po.predicted_tv_repeat || {};
+    const modes = Object.entries(po.strata || {}).sort((a, b) => b[1].mass - a[1].mass).map(([k, x]) => `${esc(k)} ${fmt(x.mass, 2)}&plusmn;${fmt(x.mass_se, 2)}`).join(', ');
+    const q = po.end_lat_quantiles || {}; const qv = q.value || []; const qs = q.se || [];
+    rows.push(`<tr><td>Pooled (${esc(po.n)} replicas)</td><td>converged ${yn(v.pooled_converged)}, resting point ${yn(v.pooled_resting_point_converged)};
+      predicted TV to a repeat: end bands ${fmt(pr.end_band_mass, 2)}, modes ${fmt(pr.strata, 2)}, families ${fmt(pr.family_mass, 2)};
+      log Z ${fmt(po.logZ, 2)}&plusmn;${fmt(po.logZ_se, 2)}${modes ? `; modes ${modes}` : ''}${qv.length ? `; end lat median ${fmt(qv[2], 2)}&plusmn;${fmt(qs[2], 2)}, 95 % ${fmt(qv[0], 1)}..${fmt(qv[4], 1)}` : ''}</td></tr>`);
+  }
+  return rows.join('');
+}
+
 export class Inspector {
   constructor(mapView) {
     this.mv = mapView; this.plots = []; this.runPlots = []; this.h = null; this.playing = false;
@@ -181,7 +201,7 @@ export class Inspector {
       api(`/api/runs/${encodeURIComponent(runId)}`), api(`/api/runs/${encodeURIComponent(runId)}/stages`).catch(() => []),
       api(`/api/runs/${encodeURIComponent(runId)}/analyses`).catch(() => [])]);
     const fams = (run.families || []).map((f) => `<tr><td>${esc(f.family)}</td><td>${esc(f.status)}${f.killed_by ? ` (killed by ${esc(f.killed_by)} at stage ${esc(f.last_stage)})` : ''}, mass ${fmt(f.mass, 3)}</td></tr>`).join('');
-    const ana = analyses.map((a) => { const r = a.result || {}; return `<tr><td>${esc(a.kind)}</td><td>${esc(r.verdict || '')} ${esc((r.subset || []).join(', '))} ${esc(r.detail || '')}</td></tr>`; }).join('');
+    const ana = analyses.map((a) => { const r = a.result || {}; if (a.kind === 'diagnostics') return convergenceRows(r); return `<tr><td>${esc(a.kind)}</td><td>${esc(r.verdict || '')} ${esc((r.subset || []).join(', '))} ${esc(r.detail || '')}</td></tr>`; }).join('');
     document.getElementById('run-summary').innerHTML = `<table>
       <tr><td>Run</td><td>${esc(run.id)} ${run.fixture ? '<span class="warn">FIXTURE</span>' : ''}</td></tr>
       <tr><td>Status</td><td>${esc(run.status)} (stage ${esc(run.stage)} / ${esc(run.n_stages)}, ${fmt((run.progress || 0) * 100, 0)} %)</td></tr>

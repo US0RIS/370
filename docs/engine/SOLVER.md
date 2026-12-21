@@ -97,6 +97,61 @@ with a deliberately misplaced guide.
 makes it low and variable. The tests check it against brute-force prior importance sampling, both unguided and
 guided. **Family evidence**: Z_f = Ẑ · M_f, where M_f is the final posterior mass of family f.
 
+**Rejuvenation stopping rule** (`min_jump`, on in preset B since 2026-12-21). After the `n_mcmc` sweeps of a
+tempering step, sweeps continue (up to `n_mcmc_max`) until the median live particle has accumulated a standardised
+squared jump Σ_sweeps Σ_k (Δx_k/sd_k)² ≥ `min_jump`, where x = (lat, lon, ground speed, altitude, fuel) of the state at
+the stage time and sd_k is the weighted sd of x_k inside the particle's stratum at the start of the step (rejected
+moves contribute 0, so this is the acceptance-weighted move distance). `min_jump: 1` means the median particle has
+moved about one posterior sd away from where resampling put it, i.e. the resampled duplicates have separated. The
+rule only decides how many π-invariant sweeps are made, from a median over the whole population (like
+`min_moves`), so its dependence on any one particle is O(1/N) (the usual adaptive-SMC argument); the brute-force
+evidence tests are re-run with it on.
+`late_stages`/`late_n_mcmc`/`late_n_mcmc_max`/`late_min_moves`/`late_min_jump` give the last stages their own
+settings (off by default: the measurements below show the error is not made in the last stages).
+`strata_alloc: sqrt_mass` (off by default) resamples stratum m to a floor of `strata_min_frac`·N plus a share
+∝ √(current stratum mass); the count only decides how many particles represent a stratum, so the estimator is unchanged
+(`test_stratified_smc_with_sqrt_mass_allocation_and_jump_rule_keeps_evidence_and_mode_weights`). It is not used in the
+presets because on preset B the stratum masses reverse at 00:11 (the modes that lead at 23:14 are not the ones that
+lead at the end), so starving the trailing strata in the middle stages would hurt.
+
+**Where the replica-to-replica error comes from** (measured 2026-12-21 on preset B, 4 seeds per row unless noted;
+per-stratum log-evidence increments per stage). The sd of a stratum's final log Ẑ_m across seeds was 1.3–3.3 nats
+at 1000 particles (200 per stratum), 1.0–1.9 at 4000, 0.7–2.6 at 1000 with `min_jump: 1`, 0.8–2.4 at 2000 with
+`min_jump: 1` (3 seeds): it does **not** shrink like 1/√N in this range. Half or more of it appears at the 00:11
+stage (sd 0.5–1.8 per stratum, at every particle number). Continuing **one** saved stage-9 population (2000
+particles) four times with different random numbers gave a 00:11-stage sd of only 0.13–0.45 per stratum, and total
+0.2–0.5 for stages 9–11: the error is inherited from the population that enters 00:11, not made there, so more MCMC at
+the last stages cannot remove it. What the 00:11/00:19 data select is a small part of the 23:14 population, and
+part of it is a **rare high-likelihood basin**: paths that turn east/north-east (course ~70–80°, or a CMH ~75° mode
+change) between 23:14 and 00:11 and end at 24–29°S fit the last BTO/BFO about 5 nats better than the paths ending at
+33–38°S, in a small prior volume. A replica finds it, or it does not, and then puts 0–0.56 of the posterior mass there
+(the "−25..−28 region" of earlier runs). PT restricted to one structural family (the direction-(c) check; the top
+families of one replica, 4 chains from the family's best particles) did not settle the within-family posterior
+either: with 4 temperatures (β_min 0.05) and 400 iterations the split-R̂ of the end latitude was 6.5–17 (each chain
+stays in the basin it started in); with 8 temperatures (β_min 0.002) and 3000 iterations (~3.5 min per family) the
+chains reached both basins but R̂ was still 2.1–3.0 and the PT and SMC within-family medians differed by 4.1° and 7.5° of
+latitude. The structural families (k, mode sequence, turn sign) contain both basins, and neither local nor
+tempered MCMC crosses between them reliably at this budget. The
+evidence of such a stratum is therefore a heavy-tailed random variable at any particle number that fits a desktop
+budget.
+
+**Pooling replicas** (`analysis/pooling.py`, used by the diagnostics step and `compare`). Because the error of one
+run is dominated by which basins it found, several cheap independent replicas pooled by their evidence estimates beat
+one large run per CPU-hour, use all cores without threading losses, and give a standard error. The estimator is the
+stratified combination of independent SMC runs: Ẑ_m = mean_r Ẑ_{m,r} (unbiased per mode), the mode weight
+P(m) = Ẑ_m/Σ_k Ẑ_k (an evidence ratio, not a resampling outcome), and inside mode m each replica's particles are
+weighted by Ẑ_{m,r}/Σ_r Ẑ_{m,r}. Equivalently every particle of every replica keeps its unnormalised weight
+Ẑ_{m,r}·W_{m,r,i}; Σ_r Ẑ_r·π̂_r(h) is unbiased for Z·π(h), so the pooled posterior expectations are consistent and
+self-normalised (O(1/R) bias). A replica that missed a basin carries a smaller Ẑ_{m,r} and hence less weight; equal
+weights would be wrong. Standard errors are the delete-one-replica jackknife (mode weights, end-band masses, family
+masses, end-latitude quantiles, log Z); with R replicas they have R−1 degrees of freedom (use t_{R−1}, e.g. ±2.4 se
+for 95 % at R = 8). `n_eff_replicas` = (Σ_r Ẑ_{m,r})²/Σ_r Ẑ_{m,r}² per mode: near 1 means one replica dominates that
+mode and its se is unreliable. `predicted_tv_repeat` = Σ_k se_k/√π is the expected TV distance between this pooled
+estimate and an independent repeat with the same number of replicas (E|X−Y| = 2se/√π), i.e. the quantity the TV < 0.2
+thresholds are about. Tests: `tests/solver/test_pooling.py` (a mixture with known mode weights, end-band mass and
+median: no bias beyond noise and calibrated jackknife errors over 150 repetitions; evidence weighting of replicas
+that found different basins; stratified SMC replicas on a toy problem whose mode weights are known exactly).
+
 **Families (ADR-4)**: the key is (#events in window, compressed lateral-mode sequence, end-latitude band of width
 `lat_band` at the stage time, net-turn sign L/S/R with deadband `turn_deadband`). *Family-stratified resampling with
 quotas*: every family with mass > `mass_floor` gets at least `min_quota` particles (total quota ≤ `quota_frac`·N);
@@ -218,6 +273,14 @@ order of weight; leaders keep their members' summed weight. This collapses diffe
   autopilot-mode masses). `converged` is about the structure (mode labels and event counts); `resting_point_converged`
   is about where the paths end. They can disagree, and a run can be quoted for the resting point only when the second
   holds.
+  **Pooled** (`pooled`, when ≥ 2 replicas of the experiment have completed; added 2026-12-21): the evidence-weighted
+  combination of all completed replicas (section 2, "Pooling replicas") with jackknife standard errors, and
+  `pooled.verdict` (`pooled_verdict`): `pooled_resting_point_converged` := R ≥ 3, se(log Z) < 0.5, no mode with mass
+  > 0.05 carried by essentially one replica (`min_n_eff_replicas` ≥ 1.5) and predicted end-band TV to a repeat < 0.2;
+  `pooled_converged` additionally needs predicted mode and family TV < 0.2. `replica_agreement` asks "can one run be
+  quoted?", `pooled.verdict` asks "would repeating the whole multi-replica experiment give the same answer?". The UI
+  shows both in the Run tab (rows "Replica agreement" and "Pooled (n replicas)"); `python -m mh370engine compare`
+  prints them for a list of run ids.
 
 ### Replica agreement on preset B, measured 2026-12-21 (4-core VM; 2 replicas per row; SMC + ranking + diagnostics)
 
@@ -247,11 +310,70 @@ some runs between the -33..-37 and -25..-28 end regions. Do not quote posterior 
 from a single run; run >= 3 replicas and read `replica_agreement`. The remaining error is concentrated in the last
 two arcs (00:11 and 00:19 stages), where the fuel/log-on timing selects a small part of the earlier posterior.
 
+### Replica agreement after pooling: before/after, measured 2026-12-21 (4-core VM, single-threaded replicas, 4 in parallel)
+
+"Before" = the preset default until this change (4000 particles, fixed-count rejuvenation `n_mcmc_max: 12`, one
+replica quoted on its own). "After" = the new preset B default (1000 particles, `min_jump: 1`, `n_mcmc_max: 30`,
+replicas pooled). Strict = preset B with every coverage layer HARD; VIIRS off = preset B without the VIIRS
+observation (same models otherwise). Single-replica columns: pairwise TV between replicas, max / mean over pairs
+(the `replica_agreement` criteria). Pooled columns: jackknife-predicted TV to an independent repeat of the whole
+pooled experiment (modes / end bands / families), and the TV actually measured between two disjoint halves of the
+replicas pooled separately (an independent repeat at half the replica count). Thresholds: sd(log Z) < 1 and TV < 0.2.
+Wall times are per replica, single thread; on this VM 4 replicas run at once.
+
+| preset | setting | R | wall/replica | sd(log Z) single | family TV single | end-band TV single | pooled log Z ± se | predicted TV modes / bands / families | min n_eff | halves: measured TV modes / bands / families | verdict (pooled) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| B | before, 4000 | 4 | 20.4 min | 0.60 | 0.80 / 0.68 | 0.35 / 0.26 | −151.25 ± 0.27 | 0.23 / 0.14 / 0.34 | 1.9 | n/a | resting point yes, structure no |
+| B | after, 1000 + min_jump | 16 | 10.7 min | 0.74 | 0.86 / 0.66 | 0.76 / 0.47 | −151.52 ± 0.16 | 0.16 / 0.15 / 0.24 | 4.9 | (8 vs 8) 0.21 / 0.29 / 0.39 | resting point yes, structure no |
+| strict | before, 4000 | 3 | 20.6 min | 1.65 | 1.00 / 0.93 | 0.68 / 0.48 | −153.19 ± 1.22 | 0.21 / 0.45 / 0.61 | 1.2 | n/a | no |
+| strict | after, 1000 + min_jump | 8 | 9.5 min | 2.23 | 1.00 / 0.91 | 1.00 / 0.66 | −153.73 ± 0.55 | 0.22 / 0.25 / 0.37 | 1.3 | (4 vs 4) 0.15 / 0.43 / 0.47 | no |
+| VIIRS off | before, 4000 | 3 | 18.1 min | 1.22 | 0.50 / 0.42 | 0.32 / 0.27 | −139.14 ± 1.03 | 0.28 / 0.17 / 0.31 | 1.3 | n/a | no |
+| VIIRS off | after, 1000 + min_jump | 8 | 9.1 min | 1.05 | 0.93 / 0.68 | 0.67 / 0.42 | −139.76 ± 0.76 | 0.30 / 0.30 / 0.43 | 1.7 | (4 vs 4) 0.26 / 0.43 / 0.48 | no |
+| B | after, full preset run through the runtime (`run`, workers auto = 4; PT on replica 0) | 16 | 10.2 min (8.7-13.7) | 0.63 | 0.95 / 0.70 | 0.88 / n/a | −151.51 ± 0.14 | 0.13 / 0.17 / 0.23 | 6.1 | vs the 16 above: 0.10 / 0.08 / 0.25 | resting point yes, structure no |
+
+The last row is a second, fully independent 16-replica experiment (the preset as shipped, 41 min wall in total on
+this VM); its TV to the first 16-replica pool is the direct reproducibility check: 0.10 for the mode weights, 0.08 for
+the 1° end bands (both < 0.2), 0.25 for the structural families (> 0.2). Its pooled median end latitude is −34.50 ±
+0.25 vs −34.63 ± 0.28, its mode weights CMT 0.47 ± 0.06, CTH 0.16 ± 0.04, CMH 0.14 ± 0.04, CTT 0.14 ± 0.05,
+LNAV 0.09 ± 0.03. PT on replica 0 (24 chains x 600 iterations) gave acceptance 0.24 and R̂ ≥ 1.1 (not converged), as
+expected from section 2.
+
+Pooled preset B (all 16 "after" replicas; ± = jackknife se, 15 degrees of freedom): autopilot mode of the first
+leg CMT 0.40 ± 0.08, CTT 0.23 ± 0.07, CTH 0.16 ± 0.05, CMH 0.10 ± 0.04, LNAV 0.10 ± 0.04; end bands −35° 0.32 ±
+0.06, −36° 0.30 ± 0.05, −37° 0.09 ± 0.02, −34° 0.08 ± 0.03, −27° 0.08 ± 0.05, −26° 0.06 ± 0.02; end-latitude
+quantiles 2.5/16/50/84/97.5 % = −36.65 / −35.74 / −34.63 / −27.89 / −25.40 (se 0.17 / 0.12 / 0.28 / 6.9 / 0.47).
+The 4 "before" replicas pooled give CMT 0.32 ± 0.08, CTT 0.31 ± 0.13 and median −35.15 ± 0.12, consistent within
+the errors. The 84 % quantile is the boundary between the two end regions and has no useful precision.
+
+Result, stated plainly:
+
+* **Single replicas still do not agree** at any budget tried (family TV 0.4–1.0, end-band TV 0.3–1.0, both
+  presets), and they cannot at a desktop budget: the error is inherited from which basins a replica found before
+  00:11 (section 2, "Where the replica-to-replica error comes from"). Directions (b) (more and adaptive final-stage
+  rejuvenation) and (c) (PT per family) were measured and do not fix it; `min_jump` is kept because it halves the
+  per-stratum log Ẑ spread at 1000 particles for half the cost of 4000 particles, not because it reaches the threshold.
+* **Pooling is what works**: with 16 replicas preset B meets the resting-point criterion (sd(log Z) of the pooled
+  estimate 0.16, predicted end-band TV 0.15, measured 0.29 between two 8-replica halves, i.e. ≈ 0.2 at 16 since TV
+  scales as 1/√R) and mode weights have a quantified error (predicted mode TV 0.16). **Family masses do not meet
+  TV < 0.2** (predicted 0.24 at 16 replicas; ≈ 30 replicas would be needed), so `pooled_converged` is false: quote
+  mode weights and end bands with their se, not structural-family masses. At equal CPU, 4 pooled 4000-particle
+  replicas do about as well as 8 pooled 1000-particle replicas; most of the gain comes from pooling.
+* **Strict and VIIRS-off do not converge even pooled** (min n_eff 1.2–1.7: the mode masses are carried by one or
+  two replicas; in strict, whole strata die at the final hard stage, so the per-mode evidence is a rare-event
+  estimate). Their pooled numbers are reported with `pooled_converged: false` and should be read as indicative.
+* The jackknife standard errors are calibrated on the toy problem (test above) but are optimistic when n_eff is small
+  (heavy-tailed Ẑ_{m,r}): on B and VIIRS-off the measured half-vs-half TVs were 0.8–1.5× the jackknife-predicted
+  ones of the halves, in strict up to 2× (end bands).
+
 ## 9. Diagnostics to read before quoting a result
 
 ESS and tempering steps per stage (`stages` table); acceptance (target 0.2–0.4); family deaths and their killers;
-replica agreement across `replicas ≥ 2`; PT R̂ < 1.1; for feasibility, seed agreement, coverage and bound
-activity. A posterior statement needs `smc.status == completed`, agreeing replicas, and (when refined) R̂ < 1.1.
+replica agreement across `replicas ≥ 2`; the pooled estimate and its verdict (`pooled`, `pooled.verdict`, with
+`min_n_eff_replicas`); PT R̂ < 1.1; for feasibility, seed agreement, coverage and bound activity. A posterior
+statement needs `smc.status == completed` and either agreeing replicas or a pooled verdict that holds for the
+quantity quoted (`pooled_resting_point_converged` for end-latitude statements, `pooled_converged` for family masses),
+quoted with its jackknife se. On preset B the PT step runs on replica 0 only (`pt.replicas: 1`) and its R̂ is a
+within-family check; it is not expected to reach 1.1 (section 2).
 
 ## 10. Known limitations
 
@@ -263,8 +385,15 @@ activity. A posterior statement needs `smc.status == completed`, agreeing replic
 * Restarting a step resumes from its last checkpoint. Feasibility, contradiction and MITM-backward checkpoint only
   at step or sub-step boundaries.
 * WPT/HOLD lateral modes are not sampled (they need waypoint tables in the prior).
-* **Replica agreement is not reached on preset B** at 2000-4000 particles (see the table above section 9):
-  sd(logZ) < 1 holds, family TV is 0.4-0.5 and end-band TV 0.2-0.4. Posterior masses of autopilot modes and of
-  distinct end regions are therefore not reliable at the default settings.
+* **Single-replica agreement is not reached on preset B** at any desktop budget (1000-4000 particles: family TV
+  0.4-1.0, end-band TV 0.3-0.8). The preset therefore pools 16 replicas. Pooled, the resting point (1° end bands)
+  and the autopilot-mode weights meet the TV < 0.2 criterion within their errors; **structural-family masses do not**
+  (predicted TV 0.24), and the share of the 24-29°S basin (≈ 0.15-0.2) has a relative error of about 30 %. The
+  strict-coverage and VIIRS-off variants do not converge even pooled (one or two replicas carry each mode). The
+  cause is a rare, narrow, high-likelihood basin (late east/north-east turn ending at 24-29°S) that local and tempered
+  MCMC do not cross into reliably; see section 2.
+* Presets that extend B (C, E, F, H) inherit its 1000-particle `min_jump` sampler and `threads_per_worker: 1`; C and
+  E also inherit `replicas: 16, workers: 0`. F and H keep their own replica/worker counts (sweeps) and so report
+  single-replica results, which carry the errors above. E21 (contradictions) pins the sampler it was measured with.
 * The kinematic backward fallback is tier 0. Backward results are proposals unless re-verified forwards (MITM does
   this).

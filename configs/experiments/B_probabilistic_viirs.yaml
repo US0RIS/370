@@ -10,5 +10,14 @@ constraints:
     - {match: {kind: [radar_position, bto, bfo, logon, fuel]}, mode: prob}
     - {match: {kind: viirs_light}, mode: prob, meta: {p0: 0.5}}
     - {match: {kind: coverage}, mode: prob}
+# Pooled multi-replica estimate (2026-12-21; SOLVER.md section 2 "Pooling replicas" and the convergence table in
+# section 8): 16 independent single-threaded replicas of 1000 particles each (min_jump rejuvenation), run in parallel
+# (workers: 0 = one per core) and pooled by their per-mode evidence in the diagnostics step (analysis/pooling.py),
+# with jackknife standard errors. PT runs on the first replica only, as a within-family check.
+replicas: 16
+workers: 0
 solver:
   pipeline: [smc, pt, reachability, ranking, diagnostics]
+  smc: {n_particles: 1000, min_jump: 1.0, n_mcmc_max: 30}
+  pt: {replicas: 1}
+resources: {threads_per_worker: 1}

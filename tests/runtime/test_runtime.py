@@ -190,3 +190,29 @@ def test_concurrent_experiments_with_worker_pool(tmp_path):
     assert len(r1) == 2 and os.getpid() not in pids
     res = [S.get_run(r)['result']['smc']['logZ'] for r in r1]
     assert res[0] != res[1]                                 # replicas use different seeds
+
+
+def test_replicas_are_pooled_in_diagnostics_and_compare(tmp_path):
+    """3 stratified replicas run one after another: the last one's diagnostics pool all of them (analysis/pooling.py)
+    with jackknife standard errors and a verdict; PT runs only on replica 0 (pt.replicas = 1); `compare` pools too."""
+    db = str(tmp_path / 'db.sqlite')
+    d = cfg(); d['replicas'] = 3; d['workers'] = 1
+    d['model']['prior']['lateral_modes'] = {'CTT': 1, 'CTH': 1}
+    d['solver'] = {'pipeline': ['smc', 'pt', 'diagnostics'], 'smc': {'n_particles': 200, 'n_mcmc': 2, 'stratify': 'lat_mode'},
+                   'pt': {'n_chains': 2, 'n_temps': 2, 'n_iter': 10, 'replicas': 1}}
+    rids = rt.launch(d, store=db, detach=False)
+    S = Store(db)
+    runs = [S.get_run(r) for r in rids]
+    assert all(r['status'] == 'completed' for r in runs)
+    assert 'pt' in runs[0]['result'] and 'pt' not in runs[1]['result'] and 'pt' not in runs[2]['result']
+    sd = runs[0]['result']['smc']['strata_detail']
+    assert set(sd) == {'CTT', 'CTH'} and 'end_band_mass' in sd['CTT']['dists'] and len(sd['CTT']['x']['end_lat']) == 400
+    diag = runs[2]['result']['diagnostics']
+    po = diag['pooled']
+    assert po['n'] == 3 and diag['replica_agreement']['n'] == 3
+    assert np.isclose(sum(v['mass'] for v in po['strata'].values()), 1.0)
+    assert all(np.isfinite(v['mass_se']) for v in po['strata'].values())
+    assert np.isfinite(po['logZ_se']) and 'end_band_mass' in po['predicted_tv_repeat']
+    assert set(po['verdict']) >= {'pooled_converged', 'pooled_resting_point_converged'}
+    c = rt.compare(rids, db)
+    assert c['pooled']['n'] == 3 and abs(c['pooled']['logZ'] - po['logZ']) < 1e-9

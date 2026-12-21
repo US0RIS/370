@@ -202,3 +202,39 @@ def test_guides_telescope_and_leave_evidence_unchanged():
         smc.run(); zs.append(smc.logZ)
     pb.guides = {}
     assert abs(np.mean(zs) - logZ_is) < 0.6, (zs, logZ_is)
+
+
+def test_stratified_smc_with_sqrt_mass_allocation_and_jump_rule_keeps_evidence_and_mode_weights():
+    """strata_alloc='sqrt_mass' (particles per stratum follow sqrt of the current stratum mass), the min_jump stopping
+    rule and the late-stage rejuvenation settings change how the particles are spent, not the target: the evidence must
+    match brute force and the mode weights the known answer (CTH penalised by e^-1.5: P(CTT) = 0.8176)."""
+    from tests.solver.test_pooling import ModePenaltyModel
+    from mh370engine.api import Observation, ConstraintMode
+    from mh370engine.solver.problem import Problem
+    from mh370engine.solver import dists as D
+    sp = space(t_end=3600.0, changes_per_hour=0.5, max_events=2, lateral_modes={'CTT': 1, 'CTH': 1},
+               start={'lat': 0.0, 'lon': 0.0, 'alt': 10000.0, 'trk': {'dist': 'uniform', 'lo': 150, 'hi': 210}, 'mass': 2e5, 'fuel': 4e4})
+    sp.speed_ranges['MACH'] = D.Uniform(0.74, 0.84)
+    mo = Observation(id='M', kind='mode', t=1800.0, t_sigma=0.0, value=1.5, sigma=1.0, model='fake_mode_penalty',
+                     source='SYNTHETIC test double', confidence='speculative', mode=ConstraintMode.PROB, tol_sigma=3.0, group='M')
+    obs = [fakes.pos_obs('A', 1800, -3.4, -0.3, 8000), fakes.pos_obs('B', 3600, -6.9, -0.7, 8000), mo]
+    pb = Problem(sp, fakes.KinematicPropagator(substep=120.0), obs, {**fakes.make_models(), 'fake_mode_penalty': ModePenaltyModel()}, dt=300.0)
+    rng = np.random.default_rng(0)
+    lls = []
+    for _ in range(3):
+        p = sample_prior(sp, rng, 50000)
+        r = pb.evaluate(p, 3600.0, ['A', 'B', 'M'])
+        lls.append(r.ll['A'] + r.ll['B'] + r.ll['M'])
+    ll = np.concatenate(lls)
+    logZ_is = logsumexp(ll) - np.log(len(ll))
+    zs, pc = [], []
+    for seed in (1, 2, 3):
+        cfg = SMCConfig(n_particles=1000, n_mcmc=4, n_mcmc_max=20, min_jump=1.0, ess_target=0.7, stratify='lat_mode',
+                        strata_alloc='sqrt_mass', strata_min_frac=0.1, late_stages=1, late_n_mcmc=6, late_min_jump=2.0)
+        smc = ArcBridgingSMC(pb, cfg, seed=seed)
+        assert smc.run() == 'completed'
+        zs.append(smc.logZ); pc.append(smc.strata_summary()['CTT']['mass'])
+        n = smc.strata_summary()
+        assert n['CTT']['n_particles'] > n['CTH']['n_particles'] >= 100       # sqrt(mass) allocation with the floor
+    assert abs(np.mean(zs) - logZ_is) < 0.6, (zs, logZ_is)
+    assert abs(np.mean(pc) - 1 / (1 + np.exp(-1.5))) < 0.08, pc

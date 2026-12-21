@@ -38,7 +38,9 @@ points) and display aggregation in the browser (histograms, heatmap, decimated p
     residuals with ±3 lines, and all constraint residuals as bars (violations in red). Hovering one plot moves the
     cursor in all of them.
   * *Run diagnostics*: run status, families (alive or dead, killed by which observation at which stage), analyses
-    (contradiction verdicts etc.), and plots of the objective (cumulative log Z per stage), search progress (ESS,
+    (contradiction verdicts etc.), the convergence rows from the diagnostics step (replica agreement of single
+    replicas, and the pooled estimate of all completed replicas with standard errors and its verdict; QUICKSTART.md
+    "Before quoting a result"), and plots of the objective (cumulative log Z per stage), search progress (ESS,
     alive particles, number of families), the weighted resting-latitude distribution of accepted trajectories, a
     histogram of rejected resting points, and the complexity of retained trajectories.
   * *Live feed*: events streamed from the store (stage, progress, discovery, family_died, verdict, warning, error).

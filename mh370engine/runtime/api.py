@@ -111,6 +111,21 @@ def check_engine_data(cfg: dict):
         raise DataMissing(msg)
 
 
+def _n_workers(w, cfg) -> int:
+    """workers: a number, or 0 = automatic: one worker per CPU core, at most one per ~1.2 GB of available memory
+    (a worker uses ~0.9 GB on preset B). Replicas are independent runs, so separate single-threaded workers use the
+    cores far better than threads inside one worker (the core's Numba kernels scale poorly beyond 1-2 threads)."""
+    w = int(w or 0)
+    if w > 0: return w
+    n = os.cpu_count() or 1
+    try:
+        import psutil
+        n = min(n, max(1, int(psutil.virtual_memory().available / 1.2e9)))
+    except Exception:
+        pass
+    return max(1, n)
+
+
 def launch(cfg_or_path, store=None, detach=True, workers=None) -> list[str]:
     cfg = load_config(cfg_or_path)
     check_engine_data(cfg)
@@ -121,7 +136,7 @@ def launch(cfg_or_path, store=None, detach=True, workers=None) -> list[str]:
         for rep in range(int(cfg.get('replicas', 1))):
             seed = int(cfg.get('seed', 0)) + 1000 * rep
             rids.append(S.create_run(eid, rep, seed, label, vc))
-    n = max(1, min(int(workers or cfg.get('workers', 1)), len(rids)))
+    n = max(1, min(_n_workers(workers if workers is not None else cfg.get('workers', 1), cfg), len(rids)))
     S.add_event(None, 'log', {'msg': f'experiment {eid}: {len(rids)} runs, {n} workers', 'experiment': eid, 'runs': rids})
     if detach:
         for _ in range(n): _spawn_worker(S.path, loop=True)
@@ -201,9 +216,20 @@ def compare(run_ids, store=None) -> dict:
                 from ..analysis.reachability import gc_km
                 dmed = float(gc_km(a['end_lat_q'][2], a['end_lon_q'][2], b['end_lat_q'][2], b['end_lon_q'][2]))
             pairs.append({'a': a['run_id'], 'b': b['run_id'], 'delta_logZ': dlz, 'family_tv': tv, 'median_end_distance_km': dmed})
-    return {'runs': runs, 'pairs': pairs,
-            'note': 'delta_logZ is a log Bayes factor only when both runs use the same observations with the same modes '
-                    '(e.g. ablation variants differ in their data, so their evidences are not comparable as model evidence).'}
+    out = {'runs': runs, 'pairs': pairs,
+           'note': 'delta_logZ is a log Bayes factor only when both runs use the same observations with the same modes '
+                   '(e.g. ablation variants differ in their data, so their evidences are not comparable as model evidence).'}
+    # replica agreement and the pooled estimate (with jackknife standard errors) when the runs are replicas of one config
+    from .runner import Runner
+    from ..analysis import diagnostics as DG, pooling as PL
+    reps = []
+    for rid in run_ids:
+        s = ((S.get_run(rid) or {}).get('result') or {}).get('smc') or {}
+        if s.get('end_lat_q'): reps.append(Runner._rep(s))
+    if len(reps) >= 2 and len({r.get('label') for r in runs}) == 1:
+        out['replica_agreement'] = DG.replica_agreement(reps)
+        out['pooled'] = PL.pool_replicas(reps); out['pooled']['verdict'] = DG.pooled_verdict(out['pooled'])
+    return out
 
 
 def _circle(lat, lon, r_km, n=72):

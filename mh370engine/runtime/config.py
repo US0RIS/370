@@ -42,7 +42,7 @@ SCHEMA = {
         'extends': {'type': 'string', 'description': "preset id (A..H) or path of a YAML to deep-merge under this one"},
         'seed': {'type': 'integer', 'minimum': 0},
         'replicas': {'type': 'integer', 'minimum': 1, 'description': 'independent SMC replicas (different seeds) per run variant'},
-        'workers': {'type': 'integer', 'minimum': 1},
+        'workers': {'type': 'integer', 'minimum': 0, 'description': 'parallel worker processes (one replica each at a time); 0 = one per CPU core (memory permitting)'},
         'store': {'type': 'string'},
         'model': {'type': 'object', 'additionalProperties': False, 'properties': {
             'propagator': {'type': 'object', 'properties': {'factory': {'type': 'string'}, 'kwargs': _obj}},

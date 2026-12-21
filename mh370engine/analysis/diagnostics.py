@@ -57,6 +57,23 @@ def replica_agreement(replicas: list[dict]) -> dict:
     return out
 
 
+def pooled_verdict(pooled: dict, tv_max: float = 0.2, min_replicas: int = 3) -> dict:
+    """Verdict for the pooled estimate of all replicas (analysis/pooling.py). The replica-agreement thresholds are about
+    the TV distance between two independent estimates; for the pooled estimate the expected TV to an independent
+    repeat with the same number of replicas is predicted from the jackknife standard errors (predicted_tv_repeat).
+    `pooled_converged` := n >= 3 replicas, predicted TV < 0.2 for the autopilot-mode masses, the structural-family masses
+    and the 1-deg end-band masses, logZ_se < 0.5, and no stratum with mass > 0.05 dominated by a single replica
+    (n_eff_replicas >= 1.5). `pooled_resting_point_converged` drops the mode and family conditions."""
+    n = int(pooled.get('n', 0)); pr = pooled.get('predicted_tv_repeat', {})
+    lse = pooled.get('logZ_se', float('nan')); ne = pooled.get('min_n_eff_replicas', float('nan'))
+    base = n >= min_replicas and lse == lse and lse < 0.5 and not (ne == ne and ne < 1.5)
+    band = pr.get('end_band_mass', float('inf')) < tv_max
+    struct = pr.get('family_mass', float('inf')) < tv_max and pr.get('strata', 0.0) < tv_max
+    return {'pooled_converged': bool(base and band and struct), 'pooled_resting_point_converged': bool(base and band),
+            'criteria': f'n >= {min_replicas}; logZ_se < 0.5; n_eff_replicas >= 1.5 in strata with mass > 0.05; '
+                        f'predicted TV to an independent repeat < {tv_max} (end bands; + modes and families for pooled_converged)'}
+
+
 def parameter_coverage(prog, W, space, bins=20) -> dict:
     W = np.asarray(W, float); W = W / W.sum(); out = {}
     def cov(x, d):

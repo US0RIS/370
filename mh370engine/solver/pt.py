@@ -31,6 +31,7 @@ class PTConfig:
     thin: int = 2
     restrict_family: bool = False
     move_probs: dict = field(default_factory=dict)
+    replicas: int = 0                 # runtime: only replicas 0..replicas-1 of an experiment run PT (0 = all)
 
     @classmethod
     def from_dict(cls, d):

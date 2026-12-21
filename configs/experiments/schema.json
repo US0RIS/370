@@ -32,7 +32,8 @@
   },
   "workers": {
    "type": "integer",
-   "minimum": 1
+   "minimum": 0,
+   "description": "parallel worker processes (one replica each at a time); 0 = one per CPU core (memory permitting)"
   },
   "store": {
    "type": "string"

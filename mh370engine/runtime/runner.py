@@ -22,6 +22,7 @@ from ..analysis import contradiction as C
 from ..analysis import reachability as R
 from ..analysis import ranking as RK
 from ..analysis import diagnostics as DG
+from ..analysis import pooling as PL
 
 DEFAULT_PIPELINE = ['smc', 'pt', 'ranking', 'diagnostics']
 
@@ -331,6 +332,10 @@ class Runner:
             el = np.asarray(smc.parts['feat']['lat'], float); ok = np.isfinite(el) & (smc.W > 0)
             bands = np.floor(el[ok]).astype(int); wb = smc.W[ok] / smc.W[ok].sum()
             out['end_band_mass'] = {f'{b:+d}': float(wb[bands == b].sum()) for b in np.unique(bands)}
+        try:
+            out.update(self._pooling_inputs(smc))
+        except Exception as ex:     # diagnostics only; never fail the run for it
+            self.ev('warning', {'msg': f'pooling summary failed: {ex}'}, 'warning')
         M = int((self.cfg.get('solver') or {}).get('n_posterior_store', 200))
         rng = self.rng(11)
         idx = systematic(rng, smc.W, max(M, 1))
@@ -376,6 +381,41 @@ class Runner:
         self._maybe_best(float(ll[b]), sub, b, pb, h, kind)
         return out
 
+    def _pooling_inputs(self, smc, n_sample=400):
+        """Per-replica inputs of the stratified combiner (analysis/pooling.py): structural-family masses of the final
+        population, and per stratum (autopilot mode) its evidence, its within-stratum end-band and family masses and an
+        equally weighted end-latitude sample (systematic resampling of the stratum's weighted particles)."""
+        if smc.parts is None or smc.W is None or not smc.W.sum() > 0: return {}
+        st = smc.pb.stages[min(smc.stage, len(smc.pb.stages) - 1)]
+        codes, names = family_codes(smc.prog, smc.parts['feat'], st.tau, smc.cfg.lat_band, smc.cfg.turn_deadband, structural=True)
+        fam = np.array([names[int(c)] for c in codes])
+        el = np.asarray(smc.parts['feat']['lat'], float)
+        rng = self.rng(13)
+
+        def dists(rows, W):
+            W = np.where(np.isfinite(el[rows]), W, 0.0)
+            if not W.sum() > 0: return None
+            W = W / W.sum(); b = np.floor(np.where(np.isfinite(el[rows]), el[rows], 0.0)).astype(int); f = fam[rows]
+            x = el[rows][systematic(rng, W, n_sample)]
+            return {'dists': {'end_band_mass': {f'{v:+d}': float(W[b == v].sum()) for v in np.unique(b[W > 0])},
+                              'family_mass': {k: float(W[f == k].sum()) for k in np.unique(f[W > 0])}},
+                    'x': {'end_lat': [float(v) for v in x]}}
+        allr = np.arange(len(smc.W))
+        d0 = dists(allr, smc.W)
+        out = {'final_structural_mass': d0['dists']['family_mass'] if d0 else {},
+               'end_lat_sample': d0['x']['end_lat'] if d0 else []}
+        if smc.S is not None:
+            det = {}
+            for m, c in enumerate(smc.strata_codes):
+                rows = np.flatnonzero(smc.S == m)
+                if not np.isfinite(smc.logZm[m]) or not smc.Wm[rows].sum() > 0: continue
+                d = dists(rows, smc.Wm[rows])
+                if d is None: continue
+                from ..api import LATERAL_MODES
+                det[LATERAL_MODES[int(c)]] = {'logZ': float(smc.logZm[m]), **d}
+            out['strata_detail'] = det
+        return out
+
     def _maybe_best(self, ll, prog, i, pb, h, source):
         if ll > self.state['best_loglik'] + 0.5 and np.isfinite(ll):
             self.state['best_loglik'] = ll
@@ -393,6 +433,8 @@ class Runner:
         if smc.W is None or not smc.W.sum() > 0:
             self.ev('warning', {'msg': 'pt skipped: SMC has no admissible particles'}, 'warning'); return
         pc = PTConfig.from_dict((self.cfg.get('solver') or {}).get('pt'))
+        if pc.replicas and int(self.run_row.get('replica') or 0) >= pc.replicas:
+            self.ev('log', {'msg': f"pt skipped: pt.replicas = {pc.replicas} (only the first replicas run the PT check)"}); return
         fams, codes, names = smc.final_families()
         init_idx = []
         for f in fams[:pc.n_chains]:
@@ -618,10 +660,15 @@ class Runner:
 
     @staticmethod
     def _rep(s):
-        d = {'logZ': s['logZ'], 'family_mass': {k: v.get('mass', 0.0) for k, v in s.get('structural_families', {}).items() if v.get('status') != 'dead'},
+        # family masses of the final population (the structural-family registry keeps the last mass seen of families
+        # that disappeared without being killed, which leaked stale mass into the TV; used only for older results)
+        fm = s.get('final_structural_mass') or {k: v.get('mass', 0.0) for k, v in s.get('structural_families', {}).items() if v.get('status') != 'dead'}
+        d = {'logZ': s['logZ'], 'family_mass': fm,
              'end_lat_q': [s['end_lat_q'][i] for i in (0, 2, 4)], 'end_lon_q': [s['end_lon_q'][i] for i in (0, 2, 4)]}
         if s.get('end_band_mass'): d['end_band_mass'] = s['end_band_mass']
         if s.get('strata'): d['strata_mass'] = {k: v['mass'] for k, v in s['strata'].items()}
+        if s.get('strata_detail'): d['strata_detail'] = s['strata_detail']
+        if s.get('end_lat_sample'): d['end_lat_sample'] = s['end_lat_sample']
         return d
 
     def step_diagnostics(self):
@@ -643,6 +690,10 @@ class Runner:
         if s and 'end_lat_q' in s:
             reps.append(self._rep(s))
         out['replica_agreement'] = DG.replica_agreement(reps)
+        if len(reps) >= 2:
+            # all completed replicas pooled into one estimate with jackknife standard errors (analysis/pooling.py)
+            out['pooled'] = PL.pool_replicas(reps)
+            out['pooled']['verdict'] = DG.pooled_verdict(out['pooled'])
         self.state['results']['diagnostics'] = out
         self.store.add_analysis(self.run_id, 'diagnostics', out)
 

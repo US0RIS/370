@@ -56,8 +56,8 @@ Check the data at any time:
    form is generated from the YAML schema; it is the same config as the YAML files.) The *Events* tab shows the stages (one per
    observation time: 18:25 ... 00:19, then the final coverage stage) and the progress bar advances.
 3. That run (B, 600 particles, 1 replica, PT 100 iterations, reachability, ranking) took **2.6 min** on 4 threads
-   (Linux, 4-core VM). The default preset (4000 particles x 2 replicas) takes about 20 min here (see "Run time").
-   A single small run is a smoke test, not a result: see "Before quoting a result" below.
+   (Linux, 4-core VM). The default preset B (16 replicas x 1000 particles, pooled; see "Run time") takes
+   about 41 min here (16 replicas, 4 at a time; measured), and an estimated 12-25 min on an 8-16 core desktop. A single small run is a smoke test, not a result: see "Before quoting a result" below.
 4. When it completes: candidate trajectories coloured by family, the resting-point layer (accepted/rejected end
    points) and the latest particles appear on the map. Click a trajectory: the inspector shows altitude, speed,
    track, fuel and the **BTO and BFO predicted vs measured** plots with residuals. The *Run* tab shows ESS,
@@ -100,17 +100,45 @@ sensitivity. See [SOLVER.md](SOLVER.md) and [CONSTRAINTS.md](CONSTRAINTS.md).
 
 ## Before quoting a result
 
-Run at least 2 (better 3) replicas and open the *Run* tab's diagnostics: `replica_agreement.converged` (structure) and
-`resting_point_converged` (end-point distribution in 1-degree latitude bands). As of 2026-12-21 preset B does **not**
-reach the documented agreement threshold at 2000-4000 particles: the replicas agree on the evidence (sd(logZ) < 1) but
-split the mass differently between autopilot modes and sometimes between the -33..-37 and -25..-28 end regions
-(SOLVER.md, "Replica agreement on preset B"). Treat family masses and region probabilities from one run as indicative.
+A posterior statement needs several independent replicas. Preset B runs 16 (`replicas: 16`, `workers: 0` = one worker
+process per core) and the **diagnostics** step of the replica that finishes last pools all completed replicas. In the
+UI, select a run of the experiment (the last one to finish) and open the *Run* tab; the summary table shows two rows:
+
+* **Replica agreement**: whether *single* replicas agree with each other. `structure converged` means sd(log Z) < 1 and
+  the largest total-variation (TV) distance between two replicas' structural-family masses (autopilot-mode sequence,
+  number of changes, turn sign) is < 0.2; `resting point converged` uses the TV of the masses in 1-degree end-latitude
+  bands instead. "yes" means any one replica could be quoted.
+* **Pooled (n replicas)**: the estimate to quote. All replicas are combined by their per-mode evidence
+  (SOLVER.md section 2, "Pooling replicas"), with jackknife standard errors (`±`, R-1 degrees of freedom: for 95 % use
+  ±2.1 se at 16 replicas). "predicted TV to a repeat" is the expected TV distance between this pooled answer and the
+  answer of an independent repeat of the whole experiment; `pooled converged` / `resting point` "yes" means it is
+  < 0.2 (for modes, families and end bands / for end bands only), log Z se < 0.5 and no autopilot mode is carried by
+  a single replica.
+
+The same numbers are in the diagnostics JSON (`replica_agreement`, `pooled`, `pooled.verdict`) and from the command
+line: `python -m mh370engine compare <run_id> <run_id> ...` with the replicas' run ids.
+
+**Status 2026-12-21** (SOLVER.md section 8, "Replica agreement after pooling"): on preset B, *Replica agreement*
+reads **no** (single replicas split the mass differently between autopilot modes and between the 33-38°S and
+24-29°S end regions), and *Pooled (16 replicas)* reads **resting point: yes, converged: no**. The pooled mode weights
+and 1-degree end-band masses have standard errors of 0.02-0.08 (predicted TV to a repeat 0.13-0.17); two
+independent 16-replica runs of the preset differed by TV 0.10 (modes) and 0.08 (end bands). Structural-family masses do not
+meet the threshold (predicted TV 0.24). Quote pooled mode weights, end bands and the median end latitude with their
+standard errors, never the masses of one run, and treat the 24-29°S share (≈ 0.15-0.2, ±30 %) as poorly determined.
+The strict-coverage and VIIRS-off variants do not converge even pooled.
 
 ## Run time
 
-See the verification notes at the end of this file for the measured numbers. The core is Numba CPU code; it uses
-all cores you give it (`resources.threads_per_worker`, and one worker process per replica). A GPU is not used (see
-INSTALL.md, "GPU").
+The core is Numba CPU code. Replicas are independent processes (`workers`, one replica each at a time; `0` = one per
+core, limited to one per 1.2 GB of free memory); the Numba kernels scale poorly beyond 1-2 threads per process, so
+preset B uses `threads_per_worker: 1` and as many workers as cores. Expected wall time of the default preset B
+(16 replicas x 1000 particles, `min_jump` rejuvenation, PT on replica 0 only, reachability, ranking, diagnostics):
+41 min measured on the 4-core VM (4 workers; each replica 9-14 min single-threaded, the PT replica the longest).
+On an 8-core desktop expect about 2 rounds of ~8-12 min, i.e. ~20-28 min; on 16 cores one round, ~10-15 min (estimates
+from the per-replica time here, not measurements). Memory: about 0.9 GB per worker; `workers: 0` caps the worker count
+at one per 1.2 GB of available RAM, so a 16-core machine with 16 GB runs fewer workers at once and takes longer. To
+run faster at lower precision, set `replicas: 8` (standard errors grow by about √2; the resting-point verdict is then
+usually "no"). A GPU is not used (see INSTALL.md, "GPU"). Measured numbers are in the verification notes below.
 
 ## Troubleshooting
 
@@ -130,9 +158,9 @@ population moves; SOLVER.md section 2):
 | bootstrap, first run (2.8 GB ERA5 + workbook + IGRF + coverage grids) | 212 s and 332 s (two clones) |
 | B, 600 particles, 1 replica, PT 100 iterations + reachability + ranking, 4 threads | 2 min 36 s |
 | B, 2000 particles, 2 replicas in parallel (2 threads each), SMC + ranking + diagnostics | 7.3-9.3 min (VIIRS hard: 12.3 min) |
-| B, 4000 particles (preset default), 2 replicas in parallel, SMC + ranking + diagnostics | 18-20 min |
+| B, 4000 particles (old preset default), 2 replicas in parallel, SMC + ranking + diagnostics | 18-20 min |
+| B, 4000 particles (old default), 1 replica single-threaded, 4 at a time, SMC only | 20.4 min each |
+| B, 1000 particles + `min_jump` (new default), 1 replica single-threaded, 4 at a time, SMC only | 9-11 min each |
+| **B as shipped** (16 replicas, workers auto = 4, PT on replica 0, reachability, ranking, diagnostics/pooling) | **41 min** |
 
-The full default preset B adds PT (24 chains x 600 iterations) and reachability: expect roughly 30-40 min here. On an
-8-16 core desktop CPU with both replicas in parallel and 4-8 threads each, expect roughly 8-15 min for the SMC part
-and 15-25 min in total (an estimate from the scaling seen here, not a measurement). A worker uses about 0.9 GB of
-RAM; the GPU is not used. Other jobs shared this machine during some measurements, so treat them as upper bounds.
+A worker uses about 0.9 GB of RAM; the GPU is not used. Other jobs shared this machine during some measurements, so treat them as upper bounds.
