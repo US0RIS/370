@@ -1,0 +1,66 @@
+{
+ "passes": {
+  "f16": {
+   "north_box_fully_in_swath": null,
+   "north_box_centre_in_swath": null,
+   "posterior_point_hit_frac_at_E02_times": 0.0,
+   "south_corridor_centre_27.5S_92.5E_in_swath": [
+    [
+     "22:23:48",
+     "22:31:19"
+    ]
+   ]
+  },
+  "f17": {
+   "north_box_fully_in_swath": null,
+   "north_box_centre_in_swath": null,
+   "posterior_point_hit_frac_at_E02_times": 0.0,
+   "south_corridor_centre_27.5S_92.5E_in_swath": [
+    [
+     "23:19:54",
+     "23:27:23"
+    ]
+   ]
+  },
+  "f18": {
+   "north_box_fully_in_swath": null,
+   "north_box_centre_in_swath": null,
+   "posterior_point_hit_frac_at_E02_times": 0.0,
+   "south_corridor_centre_27.5S_92.5E_in_swath": []
+  }
+ },
+ "aircraft_in_swath": {
+  "f16": {
+   "frac_posterior_in_swath": 0.953,
+   "scan_time_range": [
+    "22:22:40",
+    "22:28:00"
+   ],
+   "aircraft_lat_range": [
+    -27.73,
+    -10.57
+   ],
+   "aircraft_lon_range": [
+    85.92,
+    97.65
+   ],
+   "offnadir_km_median": 210.0
+  },
+  "f17": {
+   "frac_posterior_in_swath": 0.953,
+   "scan_time_range": [
+    "23:20:40",
+    "23:26:20"
+   ],
+   "aircraft_lat_range": [
+    -35.0,
+    -18.03
+   ],
+   "aircraft_lon_range": [
+    83.07,
+    99.57
+   ],
+   "offnadir_km_median": 200.0
+  }
+ }
+}
