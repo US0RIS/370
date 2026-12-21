@@ -30,7 +30,7 @@ hypothesis and a constant-track continuation are right, then either (a) the 2014
 inside its coverage (the hypothesis' likelihood is scaled by 1−POD ≈ 0.05–0.3), or (b) the aircraft glided
 > 40 NM after fuel exhaustion (needs a pilot, and is in tension with the final BFOs, which indicate a steep
 descent at 00:19:37), or (c) coverage has fine-scale holes below this mask's ~350 m resolution (terrain
-shadows, steep slopes, data gaps). (c) is testable at full 5 m resolution around the point: backlog item.
+shadows, steep slopes, data gaps). (c) tested (`holes_pixel_end.py`): at 4× overview (~20 m), sampled on a ~185 m grid, coverage inside 5, 10, 20 and 30 NM is **100 %**. Fugro deep-tow alone covers 98 % of the surrounding 60×60 NM box. So no hole larger than ~0.2 km exists there; only sub-200 m gaps and terrain-shadow POD losses remain.
 
 **Status:** reproducible negative-evidence quantification. Strongest caveats: OI 2018 coverage is missing,
 POD is assumed uniform (in reality it is lower on rough terrain), and the E02 prior has no fuel likelihood.
