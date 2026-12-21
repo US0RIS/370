@@ -1,0 +1,14 @@
+casts 6-10 Mar in 45S-15N 75-115E: 13
+AU005196 SWAN RIVER BRIDGE (Cont.ship;   03-08 02:10 UTC  -30.53 114.58 | to end-point cloud: min 1404 km
+AU005196 SWAN RIVER BRIDGE (Cont.ship;   03-08 07:03 UTC  -29.23 113.67 | to end-point cloud: min 1265 km
+AU005196 SWAN RIVER BRIDGE (Cont.ship;   03-08 10:06 UTC  -28.42 113.27 | to end-point cloud: min 1191 km
+AU005196 SWAN RIVER BRIDGE (Cont.ship;   03-08 13:57 UTC  -27.28 112.80 | to end-point cloud: min 1103 km
+AU005196 SWAN RIVER BRIDGE (Cont.ship;   03-08 18:28 UTC  -25.97 112.27 | to end-point cloud: min 1013 km
+AU005196 SWAN RIVER BRIDGE (Cont.ship;   03-08 18:31 UTC  -25.95 112.25 | to end-point cloud: min 1010 km
+AU005196 SWAN RIVER BRIDGE (Cont.ship;   03-08 22:27 UTC  -24.82 111.82 | to end-point cloud: min 940 km
+AU005196 SWAN RIVER BRIDGE (Cont.ship;   03-09 02:13 UTC  -23.72 111.38 | to end-point cloud: min 882 km
+AU005196 SWAN RIVER BRIDGE (Cont.ship;   03-09 06:17 UTC  -22.53 110.90 | to end-point cloud: min 837 km
+AU005196 SWAN RIVER BRIDGE (Cont.ship;   03-09 10:30 UTC  -21.32 110.43 | to end-point cloud: min 814 km
+AU005196 SWAN RIVER BRIDGE (Cont.ship;   03-09 13:52 UTC  -20.33 110.07 | to end-point cloud: min 815 km
+AU005196 SWAN RIVER BRIDGE (Cont.ship;   03-09 18:34 UTC  -18.95 109.53 | to end-point cloud: min 841 km
+AU005196 SWAN RIVER BRIDGE (Cont.ship;   03-09 22:25 UTC  -17.83 109.12 | to end-point cloud: min 884 km

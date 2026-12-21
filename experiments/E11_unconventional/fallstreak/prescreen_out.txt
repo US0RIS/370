@@ -1,0 +1,14 @@
+clwc>=1e-06: P(SLW layer at end point)=0.00  P(SLW & visible from above)=0.00
+clwc>=1e-05: P(SLW layer at end point)=0.00  P(SLW & visible from above)=0.00
+clwc>=5e-05: P(SLW layer at end point)=0.00  P(SLW & visible from above)=0.00
+fraction of 25-42S 80-100E box with SLW layer: 0.01
+box mean max-cc 0.66
+ lat -42: SLW frac 0.04, any cloud(cc>.3) frac 1.00
+ lat -40: SLW frac 0.00, any cloud(cc>.3) frac 1.00
+ lat -38: SLW frac 0.00, any cloud(cc>.3) frac 0.96
+ lat -36: SLW frac 0.00, any cloud(cc>.3) frac 0.98
+ lat -34: SLW frac 0.00, any cloud(cc>.3) frac 0.92
+ lat -32: SLW frac 0.00, any cloud(cc>.3) frac 0.89
+ lat -30: SLW frac 0.00, any cloud(cc>.3) frac 0.79
+ lat -28: SLW frac 0.01, any cloud(cc>.3) frac 0.48
+ lat -26: SLW frac 0.01, any cloud(cc>.3) frac 0.34

@@ -95,3 +95,19 @@ data.rda.ucar.edu, thredds.rda.ucar.edu, osdf-director.osg-htc.org
 - peteabiome/flight-mh370-revisited-data (0.57 GB: SITA xlsx with C/N0) and peteabiome/mh370-dissertation-spreadsheets (1.9 GB): public, listed only.
 - rpinho1/open-science-mh370-physics-audits-2026, ilyass31/MH370_Malaysian_Airlines_Satellite_Data: small, secondary.
 - No WSPR, AIS (SIO 2014), lightning, or seismic datasets relevant to March 2014.
+
+## Round-2 probes (2026-12-21, unconventional-evidence agent, E11)
+
+| Host / endpoint | Result | Notes |
+|---|---|---|
+| celestrak.org `gp.php?CATNR=` | OK (200) | now reachable; current elements only (no 2014 history); some CATNR queries return "No GP data found" |
+| zenodo.org `/api/records?q=` | OK (200) | now reachable; searched for TLE-history datasets: none for 2014 |
+| gpm1.gesdisc.eosdis.nasa.gov | blocked (connect_rejected) | GPM/TRMM L2 listings |
+| arthurhou.pps.eosdis.nasa.gov | blocked (connect_rejected) | NASA PPS (TRMM/GPM orbit products) |
+| www.eorc.jaxa.jp, gpm.nasa.gov (WebFetch) | DNS not allowed | JAXA DPR release notes / GPM news; DPR start date taken from web-search snippet of the JAXA DPR L1 caveats note |
+| ladsweb.modaps.eosdis.nasa.gov `/archive/geoMeta/61/AQUA/2014/MYD03_2014-03-07.txt` | 303 (login redirect) | granule footprint metadata also needs an Earthdata token; `.json` directory listings work |
+| storage.googleapis.com `pangeo-data/gpm_imerg/late/chunk_time` | OK | IMERG V06 Late incl. HQprecipSource and HQobservationTime, 2000-2020 (D052) |
+| storage.googleapis.com `gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3` | OK | cloud liquid/ice water, cloud fraction (D053); the store is zarr v2 (`.zmetadata`), not v3 |
+| raw.githubusercontent `AleksanderLidtke/ConjunctionDetection` `Covariance 3LEs/25063.txt` | OK | TRMM 3LEs, Oct 2013 only (used as orbit-shape template) |
+| noaa-icoads-pds, noaa-cdr-icoads-pds (S3) | NoSuchBucket | |
+| noaa-wod-pds `2014/wod_xbt_2014.nc` | OK (444 MB) | D054 |

@@ -1,0 +1,38 @@
+{
+ "TRMM_PR:southern_branch_lat<0": {
+  "min_nadir_km": 1164.7,
+  "half_swath_km": 123.5,
+  "at(t_h,lat,lon)": [
+   22.935,
+   -0.25,
+   102.75
+  ]
+ },
+ "TRMM_PR:lat<8N_and_after_19:41": {
+  "min_nadir_km": 489.5,
+  "half_swath_km": 123.5,
+  "at(t_h,lat,lon)": [
+   22.902,
+   7.75,
+   102.0
+  ]
+ },
+ "SNPP_VIIRS:southern_branch_lat<0": {
+  "min_nadir_km": 2171.5,
+  "half_swath_km": 1520.0,
+  "at(t_h,lat,lon)": [
+   20.685,
+   -12.25,
+   90.5
+  ]
+ },
+ "SNPP_VIIRS:lat<8N_and_after_19:41": {
+  "min_nadir_km": 1986.3,
+  "half_swath_km": 1520.0,
+  "at(t_h,lat,lon)": [
+   20.585,
+   7.75,
+   93.25
+  ]
+ }
+}

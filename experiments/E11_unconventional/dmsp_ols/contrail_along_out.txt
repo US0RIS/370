@@ -1,0 +1,3 @@
+posterior P(FL>=380) = 0.29
+At DMSP pass 22:24: P(contrail forms)=0.29  P(persistent)=0.000
+Last hour 23:14-00:19: mean fraction of path with formation 0.40, with persistence 0.000

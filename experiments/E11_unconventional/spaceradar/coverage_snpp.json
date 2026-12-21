@@ -1,0 +1,26 @@
+[
+ {
+  "sensor": "SNPP VIIRS (3040 km swath)",
+  "half_swath_km": 1520.0,
+  "A_min_nadir_distance_km": 1975.4431154301392,
+  "A_at": [
+   74642.906,
+   -17.609689316569447,
+   87.83710419946911
+  ],
+  "A_posterior_mass_in_swath": 0.0,
+  "B_min_nadir_distance_km": 388.60031520713954,
+  "B_at": [
+   "direct",
+   68172.0,
+   1.6599703612733148,
+   95.0896466284965
+  ],
+  "C_min_nadir_distance_km": 313.1030741433792,
+  "C_at": [
+   68286.0,
+   1.5,
+   95.75
+  ]
+ }
+]

@@ -1,0 +1,23 @@
+TRMM PR 13.8 GHz (402 km)
+   sigma        1 m2 -> Ze  -6.5 dBZ  (below Zmin 17)
+   sigma       10 m2 -> Ze   3.5 dBZ  (below Zmin 17)
+   sigma       30 m2 -> Ze   8.2 dBZ  (below Zmin 17)
+   sigma      100 m2 -> Ze  13.5 dBZ  (below Zmin 17)
+   sigma      300 m2 -> Ze  18.2 dBZ  (DETECT Zmin 17)
+   sigma     1000 m2 -> Ze  23.5 dBZ  (DETECT Zmin 17)
+   sigma    10000 m2 -> Ze  33.5 dBZ  (DETECT Zmin 17)
+   sigma  1000000 m2 -> Ze  53.5 dBZ  (DETECT Zmin 17)
+   minimum detectable point-target sigma ~ 225 m2
+GPM KuPR 13.6 GHz
+   sigma        1 m2 -> Ze  -6.6 dBZ  (below Zmin 13)
+   sigma       10 m2 -> Ze   3.4 dBZ  (below Zmin 13)
+   sigma       30 m2 -> Ze   8.2 dBZ  (below Zmin 13)
+   sigma      100 m2 -> Ze  13.4 dBZ  (DETECT Zmin 13)
+   sigma      300 m2 -> Ze  18.2 dBZ  (DETECT Zmin 13)
+   sigma     1000 m2 -> Ze  23.4 dBZ  (DETECT Zmin 13)
+   sigma    10000 m2 -> Ze  33.4 dBZ  (DETECT Zmin 13)
+   sigma  1000000 m2 -> Ze  53.4 dBZ  (DETECT Zmin 13)
+   minimum detectable point-target sigma ~ 92 m2
+fuselage broadside peak 1.43e+06 m2 (62 dBsm); null-to-null lobe +-0.031 deg
+envelope >= 220 m2 (PR threshold) for |gamma| < 0.28 deg
+P(fuselage within detectable lobe | aircraft inside PR swath) = 0.028

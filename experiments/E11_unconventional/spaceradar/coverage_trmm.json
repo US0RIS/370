@@ -1,0 +1,50 @@
+[
+ {
+  "sensor": "TRMM PR (247 km swath)",
+  "half_swath_km": 123.5,
+  "A_min_nadir_distance_km": 2504.590486438288,
+  "A_at": [
+   82562.906,
+   -12.919736711524004,
+   99.53235841542251
+  ],
+  "A_posterior_mass_in_swath": 0.0,
+  "B_min_nadir_distance_km": 2554.426553709502,
+  "B_at": [
+   "direct",
+   70572.0,
+   11.616937720336772,
+   92.4009955516767
+  ],
+  "C_min_nadir_distance_km": 5.586699091079963,
+  "C_at": [
+   82326.0,
+   14.75,
+   99.5
+  ]
+ },
+ {
+  "sensor": "TRMM TMI (878 km swath)",
+  "half_swath_km": 439.0,
+  "A_min_nadir_distance_km": 2504.590486438288,
+  "A_at": [
+   82562.906,
+   -12.919736711524004,
+   99.53235841542251
+  ],
+  "A_posterior_mass_in_swath": 0.0,
+  "B_min_nadir_distance_km": 2554.426553709502,
+  "B_at": [
+   "direct",
+   70572.0,
+   11.616937720336772,
+   92.4009955516767
+  ],
+  "C_min_nadir_distance_km": 5.586699091079963,
+  "C_at": [
+   82326.0,
+   14.75,
+   99.5
+  ]
+ }
+]

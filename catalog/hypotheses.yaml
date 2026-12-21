@@ -201,7 +201,8 @@ hypotheses:
   plausibility_score: 0.02
   info_value_score: 0.9
   cost: low
-  status: untested
+  status: ruled_out_quantitatively
+  status_note: "E11: CALIPSO intersection probability <~1e-4"
   notes: Cheap geometric pre-check.
   eiv_per_cost: 0.009
 - id: H008
@@ -229,7 +230,8 @@ hypotheses:
   plausibility_score: 0.02
   info_value_score: 0.9
   cost: low
-  status: untested
+  status: ruled_out_conditional
+  status_note: "E11: no persistent contrail per ERA5 (see H009); conditional"
   notes: Low-sun geometry makes shadows long (km) but pixels coarse.
   eiv_per_cost: 0.0054
 - id: H009
@@ -260,7 +262,8 @@ hypotheses:
   plausibility_score: 0.08
   info_value_score: 0.95
   cost: med
-  status: untested
+  status: ruled_out_conditional
+  status_note: "E11: ERA5 gives zero contrail persistence at posterior flight levels in the last hour; conditional on ERA5 humidity"
   notes: Termination of a contrail is a unique discriminant.
   eiv_per_cost: 0.0114
 - id: H010
@@ -968,6 +971,7 @@ hypotheses:
   info_value_score: 0.9
   cost: low
   status: ruled_out_quantitatively
+  status_note: "E11: TRMM PR swath never within 2505 km of E02 posterior; GPM DPR observation start 8 Mar 21:54 UTC; CloudSat daylight-only"
   notes: Plus intersection probability ~1e-5.
   eiv_per_cost: 0.0
 - id: H038
@@ -4119,7 +4123,8 @@ hypotheses:
   plausibility_score: 0.03
   info_value_score: 0.6
   cost: low
-  status: untested
+  status: negative
+  status_note: "E11: WOD 2014 XBT casts: only Swan River Bridge (IX01), >=800 km from any end point"
   notes: Cheap first-pass with reachable WOD.
   eiv_per_cost: 0.0126
 - id: H165
@@ -4678,7 +4683,8 @@ hypotheses:
   plausibility_score: 0.04
   info_value_score: 1.0
   cost: low
-  status: untested
+  status: ruled_out_conditional
+  status_note: "E11: no supercooled cloud at end points in ERA5 (only warm Sc at 875-925 hPa); conditional on ERA5"
   notes: Novel to my knowledge; cheap ERA5 pre-screen from reachable hosts decides whether worth pursuing.
   eiv_per_cost: 0.014
 - id: H189

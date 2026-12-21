@@ -806,3 +806,47 @@ datasets:
   size_estimate: '-'
   limitations: Pass geometry only via TLEs.
   used_by_experiments: []
+- id: D052
+  name: GPM IMERG V06 Late half-hourly HQprecipSource / HQobservationTime (pangeo-data zarr)
+  description: Per 0.1 deg cell and half hour, which passive-microwave sensor supplied the HQ estimate (1 TMI, 3 AMSR2,
+    5 SSMIS, 7 MHS, 11 ATMS, 20 SAPHIR) and the observation minute. Used as a TLE-free source of satellite swath
+    geometry/timing for 7-8 Mar 2014 (TRMM, SNPP, GCOM-W1/A-Train, DMSP F16-18, NOAA-18/19, MetOp-A/B, Megha-Tropiques).
+  url_or_bucket: https://storage.googleapis.com/pangeo-data/gpm_imerg/late/chunk_time/{HQprecipSource,HQobservationTime}/{chunk}.0.0
+  access_method: anonymous HTTPS (zarr v2, blosc-lz4, chunks [8,1800,3600] int16; time = minutes since 2000-06-01 00:15, half-hour centres)
+  accessible_from_here: yes (verified 2026-12-21; chunks 30165-30168 = 2014-03-07 16:00 to 2014-03-08 02:00 UTC)
+  format: zarr v2
+  temporal_coverage: 2000-06 to ~2020 (353,360 half hours)
+  spatial_coverage: global 0.1 deg (60N-60S data)
+  provenance: secondary re-packaging (Pangeo) of NASA GPM IMERG V06 Late; codes per IMERG V06 technical documentation
+  uncertainty_notes: one sensor per cell per half hour (priority masking under-counts lower-priority sensors); observation time to 1 minute
+  size_estimate: ~4 MB per variable per 4 h
+  limitations: not an ephemeris; platform identity within multi-satellite codes (MHS, SSMIS) not resolved
+  used_by_experiments: [E11]
+- id: D053
+  name: ERA5 cloud fields (clwc, ciwc, cc, T) on 37 pressure levels, ARCO zarr
+  description: Google ARCO ERA5, used for the supercooled-liquid (fallstreak) pre-screen at the end points.
+  url_or_bucket: https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/{var}/{hour_index}.0.0.0
+  access_method: anonymous HTTPS; hour_index = hours since 1900-01-01 (2014-03-08 00 UTC = 1000896)
+  accessible_from_here: yes (verified 2026-12-21)
+  format: zarr v2 (blosc-lz4), one chunk = 1 h x 37 levels x global
+  temporal_coverage: 1940-2026
+  spatial_coverage: global 0.25 deg
+  provenance: ECMWF ERA5 (re-packaged by Google)
+  uncertainty_notes: ERA5 under-represents some supercooled liquid layers and ice-supersaturated regions
+  size_estimate: 19-85 MB per variable-hour
+  limitations: model cloud, not observed cloud
+  used_by_experiments: [E11]
+- id: D054
+  name: World Ocean Database 2014 XBT casts (ships of opportunity)
+  description: wod_xbt_2014.nc; casts 6-10 Mar 2014 in 45S-15N 75-115E used as a ship-witness screen.
+  url_or_bucket: https://noaa-wod-pds.s3.amazonaws.com/2014/wod_xbt_2014.nc
+  access_method: anonymous HTTPS (444 MB)
+  accessible_from_here: yes (downloaded 2026-12-21 to data/cache/wod/)
+  format: netCDF4 ragged array
+  temporal_coverage: 2014
+  spatial_coverage: global
+  provenance: NOAA NCEI WOD (primary compilation)
+  uncertainty_notes: '-'
+  size_estimate: 444 MB
+  limitations: XBT ships are a tiny subset of shipping; no AIS
+  used_by_experiments: [E11]
