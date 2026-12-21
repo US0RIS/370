@@ -393,7 +393,8 @@ within-family check; it is not expected to reach 1.1 (section 2).
   cause is a rare, narrow, high-likelihood basin (late east/north-east turn ending at 24-29°S) that local and tempered
   MCMC do not cross into reliably; see section 2.
 * Presets that extend B (C, E, F, H) inherit its 1000-particle `min_jump` sampler and `threads_per_worker: 1`; C and
-  E also inherit `replicas: 16, workers: 0`. F and H keep their own replica/worker counts (sweeps) and so report
+  E also inherit `replicas: 16, workers: 0`; this is intentional (decided 2026-12-21: keep C and E pooled for
+  reproducibility, at about 40 min per run on 4 cores). F and H keep their own replica/worker counts (sweeps) and so report
   single-replica results, which carry the errors above. E21 (contradictions) pins the sampler it was measured with.
 * The kinematic backward fallback is tier 0. Backward results are proposals unless re-verified forwards (MITM does
   this).
