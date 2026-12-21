@@ -111,3 +111,13 @@ See the file. Workstreams must implement or consume exactly these types:
 `Observation`, `ConstraintMode`, `Leg`, `TrajectoryParams` (batched), `StateHistory` (batched arrays),
 `ObservationModel.loglik(states, obs) -> (logL[N], residuals dict)`, `Propagator.propagate(params, t_grid) -> StateHistory`,
 `Experiment` (YAML schema), `Store` (DB API).
+
+**ADR-13 (appended 2026-12-21, solver workstream): optional backward propagation.** `TrajectoryParams` gains an
+optional field `direction: int = 1`. With `direction = -1` the program starts at `t0` (e.g. a 7th-arc point at
+00:19) and is integrated backwards in time; leg `t_end` values decrease, the last real leg has `t_end = -inf` and
+padded legs have `t_end = +inf` (in both directions a leg is skipped if its end time has already passed when it would
+start). Leg fields keep their *physical* forward-time meaning (a CTT leg with track 180° means the aircraft flew
+south; going backwards the position moves north). Fuel increases going backwards. A propagator that supports this
+sets the attribute `supports_backward = True`; one that does not must raise on `direction != 1`. The solver then
+falls back to its tier-0 kinematic reverse integrator for proposals only, and re-verifies every backward or
+meet-in-the-middle candidate forwards with the real propagator before it is reported.

@@ -1,0 +1,7 @@
+name: C_satellite_only
+preset: C
+description: Satellite-only. As B but the VIIRS observation is switched off (reference posterior without the pixel).
+extends: B
+constraints:
+  rules:
+    - {match: {kind: viirs_light}, mode: "off"}

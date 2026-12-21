@@ -1,0 +1,12 @@
+name: E_minimum_complexity
+preset: E
+description: >
+  Minimum complexity. Strong complexity prior (0.1 changes per hour) and a feasibility search that increases the
+  number of manoeuvres from 0 until the first structure satisfies all constraints at 3 sigma (the minimal-complexity
+  witness, non-probabilistic), then the SMC posterior under the strong Occam prior.
+extends: B
+model:
+  prior: {changes_per_hour: 0.1, max_events: 4}
+solver:
+  pipeline: [feasibility, smc, ranking, diagnostics]
+  feasibility: {max_events: 4, include_prob: true, stop_on_feasible: true, seeds: [0, 1], methods: [de, cmaes]}

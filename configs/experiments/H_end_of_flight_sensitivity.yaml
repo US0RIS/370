@@ -1,0 +1,29 @@
+name: H_end_of_flight_sensitivity
+preset: H
+description: >
+  End-of-flight sensitivity. As B, with tier-2 physics (flameout order, drift-down, EOF descent; physics/eof.py) and
+  one run per EOF hypothesis: uncontrolled (spiral), controlled glide, and a 50/50 mixture. EOF nuisance priors are
+  those documented in mh370engine/physics/eof.py (sources SIR18, ATSB15-17, HOL17).
+extends: B
+replicas: 1
+workers: 3
+model:
+  tier: 2
+  prior:
+    nuisance:
+      eof_imbalance: {dist: uniform, lo: 0.0, hi: 500.0}
+      eof_t_wl: {dist: uniform, lo: 20.0, hi: 180.0}
+      eof_roll_rate: {dist: uniform, lo: 0.2, hi: 1.0}
+      eof_bank_max: {dist: uniform, lo: 35.0, hi: 70.0}
+      eof_vs_max: {dist: uniform, lo: 76.2, hi: 127.0}
+      eof_vs_tau: {dist: uniform, lo: 30.0, hi: 120.0}
+      eof_ld: {dist: truncnormal, mu: 17.0, sd: 1.0, lo: 15.0, hi: 19.0}
+      eof_glide_kcas: {dist: uniform, lo: 220.0, hi: 270.0}
+      eof_glide_dpsi: {dist: normal, mu: 0.0, sd: 30.0}
+sweep:
+  variants:
+    - {label: eof_uncontrolled, set: {model.prior.nuisance.eof_family: {dist: bernoulli, p: 0.0}}}
+    - {label: eof_controlled_glide, set: {model.prior.nuisance.eof_family: {dist: bernoulli, p: 1.0}}}
+    - {label: eof_mixture_50, set: {model.prior.nuisance.eof_family: {dist: bernoulli, p: 0.5}}}
+solver:
+  pipeline: [smc, ranking, diagnostics]

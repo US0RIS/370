@@ -1,0 +1,41 @@
+# TEST CONFIG: synthetic observations + test-double propagator/models (tests/solver/fakes.py). Not MH370 data.
+name: synthetic_test
+description: synthetic hidden-truth problem for runtime tests (test doubles only)
+seed: 11
+replicas: 1
+workers: 1
+model:
+  propagator: {factory: "tests.solver.fakes:make_propagator", kwargs: {substep: 60.0}}
+  observation_models: {factory: "tests.solver.fakes:make_models"}
+  observations_factory: "tests.solver.fakes:observations_from_config"
+  observations_inline:
+    - {kind: position, id: P1, t: 1800, lat: -3.55, lon: -0.05, sigma: 6000, group: g1}
+    - {kind: position, id: P2, t: 3600, lat: -7.10, lon: -0.10, sigma: 6000, group: g2}
+    - {kind: ring, id: R3, t: 5400, center: [0.0, 0.0], radius_m: 1150000, sigma: 8000, group: g3}
+  tier: 1
+  dt: 120
+  t0: 0
+  t_end: 5400
+  prior:
+    start:
+      lat: {dist: normal, mu: 0.0, sd: 0.02}
+      lon: {dist: normal, mu: 0.0, sd: 0.02}
+      alt: 10000.0
+      trk: {dist: uniform, lo: 150, hi: 210}
+      mass: 200000.0
+      fuel: 40000.0
+    lateral_modes: {CTT: 1}
+    leg0_lat_param: {dist: uniform, lo: 150, hi: 210}
+    alt: 10000.0
+    vs: 5.0
+    changes_per_hour: 0.5
+    change_types: {course: 0.8, speed: 0.2}
+    max_events: 3
+solver:
+  pipeline: [smc, pt, feasibility, reachability, ranking, diagnostics]
+  smc: {n_particles: 300, n_mcmc: 2}
+  pt: {n_chains: 2, n_temps: 3, n_iter: 30}
+  feasibility: {max_events: 1, seeds: [0], methods: [de], max_evals_per_run: 1500, include_prob: true}
+  n_posterior_store: 50
+checkpoint: {every_units: 1, every_s: 1000}
+resources: {monitor_every_s: 1.0, gpu: false}

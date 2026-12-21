@@ -1,0 +1,16 @@
+name: G_max_coverage_avoidance
+preset: G
+description: >
+  Maximum-coverage avoidance. Satcom and radar hard at 3 sigma, physics and fuel hard, and the end point must avoid
+  EVERY searched area of every coverage class (confirmed, nominal boundary, traced, estimated; ADR-9). VIIRS kept as
+  a probabilistic mixture (p0 = 0.5). Finds whether any satcom-consistent trajectory ends outside all searched areas
+  (feasibility search) and where.
+extends: _base_mh370.yaml
+constraints:
+  rules:
+    - {match: {kind: [radar_position, bto, bfo, logon, fuel]}, mode: hard, tol_sigma: 3}
+    - {match: {kind: viirs_light}, mode: prob, meta: {p0: 0.5}}
+    - {match: {kind: coverage}, mode: hard, meta: {strict: true}}
+    - {match: {kind: coverage, meta.class: [known_gap]}, mode: "off"}
+solver:
+  pipeline: [feasibility, smc, reachability, contradiction, ranking, diagnostics]

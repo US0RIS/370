@@ -1,0 +1,48 @@
+# Shared base for presets A-H. Real data enter ONLY through the core modules (mh370engine.evidence / obs / traj);
+# nothing in this file is a measurement except references to core constants and evidence-registry ids.
+# Every prior below is a stated modelling assumption (documented in docs/engine/SOLVER.md, "Prior assumptions").
+name: base_mh370
+seed: 370
+replicas: 2
+workers: 2
+model:
+  tier: 1
+  dt: 60
+  merge_window: 240
+  t0: {anchor: RADAR-182212}            # last primary-radar fix (evidence registry id, ADR-2 example ids)
+  t_end: "+1d 00:40:00"                 # beyond the 00:19 log-on so that EOF descent and impact are simulated
+  prior:
+    start:
+      lat: {anchor: RADAR-182212, field: lat, sd_m: 3704}   # 2 NM: radar position uncertainty (assumption, widened from 1-2 NM)
+      lon: {anchor: RADAR-182212, field: lon, sd_m: 3704}
+      alt: {dist: uniform, lo: 9000, hi: 12500}             # assumption: cruise band FL295-FL410
+      trk: {dist: angle, lo: 270, hi: 330}                   # assumption: radar-era track ~296 deg (E05), widened
+      fuel: {core_ref: "mh370engine.physics.b777:FUEL_1822_BOEING", sd_ref: "mh370engine.physics.b777:FUEL_1822_SIGMA"}
+      mass: {fuel_plus_ref: "mh370engine.physics.b777:ZFW"} # mass = ZFW + fuel (consistent by construction)
+    lateral_modes: {LNAV: 1, CTT: 1, CTH: 1, CMT: 1, CMH: 1}
+    speed_modes: {MACH: 1, LRC: 1}
+    speed_ranges:
+      MACH: {dist: uniform, lo: 0.70, hi: 0.86}
+      LRC: {dist: uniform, lo: 0.97, hi: 1.03}
+    leg0_lat_param: {dist: angle, lo: 260, hi: 340}
+    alt: {dist: uniform, lo: 3000, hi: 13100}
+    vs: {dist: uniform, lo: 2.5, hi: 15.0}
+    bank: 25.0                                             # ADR-1 autopilot default
+    changes_per_hour: 0.5
+    change_types: {course: 0.55, mode: 0.10, speed: 0.15, alt: 0.20}
+    max_events: 8
+constraints:
+  rules:
+    - {match: {kind: debris}, mode: "off", note: drift modelling is out of scope of the trajectory engine}
+solver:
+  pipeline: [smc, pt, ranking, diagnostics]
+  smc: {n_particles: 4000, n_mcmc: 6, ess_target: 0.5, min_quota: 20, lat_band: 2.0, guided: true, guided_k: 8, guided_beta: 0.3}
+  pt: {n_chains: 4, n_temps: 6, beta_min: 0.02, n_iter: 600, restrict_family: true}
+  feasibility: {max_events: 3, seeds: [0, 1, 2], methods: [de, cmaes], max_evals_per_run: 40000}
+  contradiction: {max_events: 2, seeds: [0, 1, 2], methods: [de, cmaes], max_evals_per_run: 15000}
+  dedup: {threshold_m: 5000}
+  n_posterior_store: 300
+budgets: {wall_s: 86400, max_evals: 2000000000}
+resources: {max_rss_mb: 12000, max_sys_mem_pct: 90, threads_per_worker: 4, monitor_every_s: 10, gpu: true}
+checkpoint: {every_units: 5, every_s: 300, keep: 3}
+analysis: {vmax_mps: 330}

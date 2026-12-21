@@ -1,0 +1,17 @@
+name: A_strict_viirs
+preset: A
+description: >
+  Strict VIIRS. Hard: radar, BTO/BFO at 3 sigma, passage through the VIIRS pixel (no 'unrelated light' component),
+  physics, fuel, and strict exclusion of CONFIRMED searched areas (confirmed_sonar class only). Feasibility search
+  (DE/CMA-ES) + contradiction analysis are run because the hard set may be empty; SMC gives the posterior inside the
+  admissible set if it is not.
+extends: _base_mh370.yaml
+constraints:
+  rules:
+    - {match: {kind: [radar_position, bto, bfo, logon]}, mode: hard, tol_sigma: 3}
+    - {match: {kind: viirs_light}, mode: hard, tol_sigma: 3, meta: {p0: 0.0}}
+    - {match: {kind: fuel}, mode: hard, tol_sigma: 3}
+    - {match: {kind: coverage}, mode: "off"}
+    - {match: {kind: coverage, meta.class: confirmed_sonar}, mode: hard}
+solver:
+  pipeline: [smc, feasibility, reachability, contradiction, ranking, diagnostics]

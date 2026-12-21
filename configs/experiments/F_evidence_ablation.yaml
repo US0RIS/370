@@ -1,0 +1,13 @@
+name: F_evidence_ablation
+preset: F
+description: >
+  Evidence ablation. One run per removed evidence group (all active groups of preset B), plus the baseline. Shows
+  which evidence drives which conclusion. Evidences of different variants use different data and are NOT model
+  evidences to be compared against each other.
+extends: B
+replicas: 1
+workers: 4
+ablation: {mode: remove_each_group, groups: all, include_baseline: true}
+solver:
+  pipeline: [smc, ranking, diagnostics]
+  smc: {n_particles: 2000}

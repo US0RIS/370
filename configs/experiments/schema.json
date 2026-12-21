@@ -1,0 +1,1331 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "mh370engine/experiment.schema.json",
+ "title": "MH370 engine experiment",
+ "type": "object",
+ "required": [
+  "name"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "name": {
+   "type": "string"
+  },
+  "preset": {
+   "type": "string"
+  },
+  "description": {
+   "type": "string"
+  },
+  "extends": {
+   "type": "string",
+   "description": "preset id (A..H) or path of a YAML to deep-merge under this one"
+  },
+  "seed": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "replicas": {
+   "type": "integer",
+   "minimum": 1,
+   "description": "independent SMC replicas (different seeds) per run variant"
+  },
+  "workers": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "store": {
+   "type": "string"
+  },
+  "model": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "propagator": {
+     "type": "object",
+     "properties": {
+      "factory": {
+       "type": "string"
+      },
+      "kwargs": {
+       "type": "object"
+      }
+     }
+    },
+    "observation_models": {
+     "type": "object",
+     "properties": {
+      "factory": {
+       "type": "string"
+      },
+      "kwargs": {
+       "type": "object"
+      }
+     }
+    },
+    "evidence": {
+     "type": "object",
+     "properties": {
+      "loader": {
+       "type": "string"
+      },
+      "kwargs": {
+       "type": "object"
+      }
+     }
+    },
+    "observations_inline": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     },
+     "description": "synthetic observations (tests only)"
+    },
+    "observations_factory": {
+     "type": "string",
+     "description": "'module:function' turning observations_inline into Observations"
+    },
+    "tier": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 2
+    },
+    "dt": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "merge_window": {
+     "type": "number",
+     "minimum": 0
+    },
+    "t0": {
+     "oneOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "string",
+       "description": "'HH:MM:SS[.s]' on 7 Mar, '+1d HH:MM:SS' for 8 Mar, or ISO 'YYYY-MM-DDTHH:MM:SSZ'"
+      },
+      {
+       "type": "object",
+       "properties": {
+        "anchor": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "anchor"
+       ]
+      }
+     ]
+    },
+    "t_end": {
+     "oneOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "string",
+       "description": "'HH:MM:SS[.s]' on 7 Mar, '+1d HH:MM:SS' for 8 Mar, or ISO 'YYYY-MM-DDTHH:MM:SSZ'"
+      },
+      {
+       "type": "object",
+       "properties": {
+        "anchor": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "anchor"
+       ]
+      }
+     ]
+    },
+    "prior": {
+     "type": "object",
+     "properties": {
+      "start": {
+       "type": "object",
+       "properties": {
+        "lat": {
+         "oneOf": [
+          {
+           "type": "number"
+          },
+          {
+           "type": "object",
+           "properties": {
+            "dist": {
+             "enum": [
+              "normal",
+              "uniform",
+              "angle",
+              "fixed",
+              "truncnormal",
+              "bernoulli"
+             ]
+            },
+            "mu": {
+             "type": "number"
+            },
+            "sd": {
+             "type": "number",
+             "exclusiveMinimum": 0
+            },
+            "lo": {
+             "type": "number"
+            },
+            "hi": {
+             "type": "number"
+            },
+            "value": {
+             "type": "number"
+            },
+            "p": {
+             "type": "number",
+             "minimum": 0,
+             "maximum": 1
+            },
+            "anchor": {
+             "type": "string",
+             "description": "observation id whose value supplies the mean (lat/lon)"
+            },
+            "field": {
+             "type": "string"
+            },
+            "sd_m": {
+             "type": "number"
+            },
+            "core_ref": {
+             "type": "string",
+             "description": "'module:ATTR' numeric constant from the core supplying the mean"
+            },
+            "fuel_plus_ref": {
+             "type": "string",
+             "description": "mass only: mass0 = fuel0 + constant at 'module:ATTR' (e.g. ZFW)"
+            },
+            "fuel_plus": {
+             "type": "number"
+            },
+            "sd_ref": {
+             "type": "string"
+            },
+            "offset_ref": {
+             "type": "string"
+            }
+           }
+          }
+         ]
+        },
+        "lon": {
+         "oneOf": [
+          {
+           "type": "number"
+          },
+          {
+           "type": "object",
+           "properties": {
+            "dist": {
+             "enum": [
+              "normal",
+              "uniform",
+              "angle",
+              "fixed",
+              "truncnormal",
+              "bernoulli"
+             ]
+            },
+            "mu": {
+             "type": "number"
+            },
+            "sd": {
+             "type": "number",
+             "exclusiveMinimum": 0
+            },
+            "lo": {
+             "type": "number"
+            },
+            "hi": {
+             "type": "number"
+            },
+            "value": {
+             "type": "number"
+            },
+            "p": {
+             "type": "number",
+             "minimum": 0,
+             "maximum": 1
+            },
+            "anchor": {
+             "type": "string",
+             "description": "observation id whose value supplies the mean (lat/lon)"
+            },
+            "field": {
+             "type": "string"
+            },
+            "sd_m": {
+             "type": "number"
+            },
+            "core_ref": {
+             "type": "string",
+             "description": "'module:ATTR' numeric constant from the core supplying the mean"
+            },
+            "fuel_plus_ref": {
+             "type": "string",
+             "description": "mass only: mass0 = fuel0 + constant at 'module:ATTR' (e.g. ZFW)"
+            },
+            "fuel_plus": {
+             "type": "number"
+            },
+            "sd_ref": {
+             "type": "string"
+            },
+            "offset_ref": {
+             "type": "string"
+            }
+           }
+          }
+         ]
+        },
+        "alt": {
+         "oneOf": [
+          {
+           "type": "number"
+          },
+          {
+           "type": "object",
+           "properties": {
+            "dist": {
+             "enum": [
+              "normal",
+              "uniform",
+              "angle",
+              "fixed",
+              "truncnormal",
+              "bernoulli"
+             ]
+            },
+            "mu": {
+             "type": "number"
+            },
+            "sd": {
+             "type": "number",
+             "exclusiveMinimum": 0
+            },
+            "lo": {
+             "type": "number"
+            },
+            "hi": {
+             "type": "number"
+            },
+            "value": {
+             "type": "number"
+            },
+            "p": {
+             "type": "number",
+             "minimum": 0,
+             "maximum": 1
+            },
+            "anchor": {
+             "type": "string",
+             "description": "observation id whose value supplies the mean (lat/lon)"
+            },
+            "field": {
+             "type": "string"
+            },
+            "sd_m": {
+             "type": "number"
+            },
+            "core_ref": {
+             "type": "string",
+             "description": "'module:ATTR' numeric constant from the core supplying the mean"
+            },
+            "fuel_plus_ref": {
+             "type": "string",
+             "description": "mass only: mass0 = fuel0 + constant at 'module:ATTR' (e.g. ZFW)"
+            },
+            "fuel_plus": {
+             "type": "number"
+            },
+            "sd_ref": {
+             "type": "string"
+            },
+            "offset_ref": {
+             "type": "string"
+            }
+           }
+          }
+         ]
+        },
+        "trk": {
+         "oneOf": [
+          {
+           "type": "number"
+          },
+          {
+           "type": "object",
+           "properties": {
+            "dist": {
+             "enum": [
+              "normal",
+              "uniform",
+              "angle",
+              "fixed",
+              "truncnormal",
+              "bernoulli"
+             ]
+            },
+            "mu": {
+             "type": "number"
+            },
+            "sd": {
+             "type": "number",
+             "exclusiveMinimum": 0
+            },
+            "lo": {
+             "type": "number"
+            },
+            "hi": {
+             "type": "number"
+            },
+            "value": {
+             "type": "number"
+            },
+            "p": {
+             "type": "number",
+             "minimum": 0,
+             "maximum": 1
+            },
+            "anchor": {
+             "type": "string",
+             "description": "observation id whose value supplies the mean (lat/lon)"
+            },
+            "field": {
+             "type": "string"
+            },
+            "sd_m": {
+             "type": "number"
+            },
+            "core_ref": {
+             "type": "string",
+             "description": "'module:ATTR' numeric constant from the core supplying the mean"
+            },
+            "fuel_plus_ref": {
+             "type": "string",
+             "description": "mass only: mass0 = fuel0 + constant at 'module:ATTR' (e.g. ZFW)"
+            },
+            "fuel_plus": {
+             "type": "number"
+            },
+            "sd_ref": {
+             "type": "string"
+            },
+            "offset_ref": {
+             "type": "string"
+            }
+           }
+          }
+         ]
+        },
+        "mass": {
+         "oneOf": [
+          {
+           "type": "number"
+          },
+          {
+           "type": "object",
+           "properties": {
+            "dist": {
+             "enum": [
+              "normal",
+              "uniform",
+              "angle",
+              "fixed",
+              "truncnormal",
+              "bernoulli"
+             ]
+            },
+            "mu": {
+             "type": "number"
+            },
+            "sd": {
+             "type": "number",
+             "exclusiveMinimum": 0
+            },
+            "lo": {
+             "type": "number"
+            },
+            "hi": {
+             "type": "number"
+            },
+            "value": {
+             "type": "number"
+            },
+            "p": {
+             "type": "number",
+             "minimum": 0,
+             "maximum": 1
+            },
+            "anchor": {
+             "type": "string",
+             "description": "observation id whose value supplies the mean (lat/lon)"
+            },
+            "field": {
+             "type": "string"
+            },
+            "sd_m": {
+             "type": "number"
+            },
+            "core_ref": {
+             "type": "string",
+             "description": "'module:ATTR' numeric constant from the core supplying the mean"
+            },
+            "fuel_plus_ref": {
+             "type": "string",
+             "description": "mass only: mass0 = fuel0 + constant at 'module:ATTR' (e.g. ZFW)"
+            },
+            "fuel_plus": {
+             "type": "number"
+            },
+            "sd_ref": {
+             "type": "string"
+            },
+            "offset_ref": {
+             "type": "string"
+            }
+           }
+          }
+         ]
+        },
+        "fuel": {
+         "oneOf": [
+          {
+           "type": "number"
+          },
+          {
+           "type": "object",
+           "properties": {
+            "dist": {
+             "enum": [
+              "normal",
+              "uniform",
+              "angle",
+              "fixed",
+              "truncnormal",
+              "bernoulli"
+             ]
+            },
+            "mu": {
+             "type": "number"
+            },
+            "sd": {
+             "type": "number",
+             "exclusiveMinimum": 0
+            },
+            "lo": {
+             "type": "number"
+            },
+            "hi": {
+             "type": "number"
+            },
+            "value": {
+             "type": "number"
+            },
+            "p": {
+             "type": "number",
+             "minimum": 0,
+             "maximum": 1
+            },
+            "anchor": {
+             "type": "string",
+             "description": "observation id whose value supplies the mean (lat/lon)"
+            },
+            "field": {
+             "type": "string"
+            },
+            "sd_m": {
+             "type": "number"
+            },
+            "core_ref": {
+             "type": "string",
+             "description": "'module:ATTR' numeric constant from the core supplying the mean"
+            },
+            "fuel_plus_ref": {
+             "type": "string",
+             "description": "mass only: mass0 = fuel0 + constant at 'module:ATTR' (e.g. ZFW)"
+            },
+            "fuel_plus": {
+             "type": "number"
+            },
+            "sd_ref": {
+             "type": "string"
+            },
+            "offset_ref": {
+             "type": "string"
+            }
+           }
+          }
+         ]
+        }
+       },
+       "required": [
+        "lat",
+        "lon",
+        "alt",
+        "trk",
+        "mass",
+        "fuel"
+       ]
+      },
+      "lateral_modes": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "number",
+        "minimum": 0
+       }
+      },
+      "speed_modes": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "number",
+        "minimum": 0
+       }
+      },
+      "speed_ranges": {
+       "type": "object",
+       "additionalProperties": {
+        "oneOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "object",
+          "properties": {
+           "dist": {
+            "enum": [
+             "normal",
+             "uniform",
+             "angle",
+             "fixed",
+             "truncnormal",
+             "bernoulli"
+            ]
+           },
+           "mu": {
+            "type": "number"
+           },
+           "sd": {
+            "type": "number",
+            "exclusiveMinimum": 0
+           },
+           "lo": {
+            "type": "number"
+           },
+           "hi": {
+            "type": "number"
+           },
+           "value": {
+            "type": "number"
+           },
+           "p": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           },
+           "anchor": {
+            "type": "string",
+            "description": "observation id whose value supplies the mean (lat/lon)"
+           },
+           "field": {
+            "type": "string"
+           },
+           "sd_m": {
+            "type": "number"
+           },
+           "core_ref": {
+            "type": "string",
+            "description": "'module:ATTR' numeric constant from the core supplying the mean"
+           },
+           "fuel_plus_ref": {
+            "type": "string",
+            "description": "mass only: mass0 = fuel0 + constant at 'module:ATTR' (e.g. ZFW)"
+           },
+           "fuel_plus": {
+            "type": "number"
+           },
+           "sd_ref": {
+            "type": "string"
+           },
+           "offset_ref": {
+            "type": "string"
+           }
+          }
+         }
+        ]
+       }
+      },
+      "lat_param": {
+       "oneOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "dist": {
+           "enum": [
+            "normal",
+            "uniform",
+            "angle",
+            "fixed",
+            "truncnormal",
+            "bernoulli"
+           ]
+          },
+          "mu": {
+           "type": "number"
+          },
+          "sd": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "lo": {
+           "type": "number"
+          },
+          "hi": {
+           "type": "number"
+          },
+          "value": {
+           "type": "number"
+          },
+          "p": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "anchor": {
+           "type": "string",
+           "description": "observation id whose value supplies the mean (lat/lon)"
+          },
+          "field": {
+           "type": "string"
+          },
+          "sd_m": {
+           "type": "number"
+          },
+          "core_ref": {
+           "type": "string",
+           "description": "'module:ATTR' numeric constant from the core supplying the mean"
+          },
+          "fuel_plus_ref": {
+           "type": "string",
+           "description": "mass only: mass0 = fuel0 + constant at 'module:ATTR' (e.g. ZFW)"
+          },
+          "fuel_plus": {
+           "type": "number"
+          },
+          "sd_ref": {
+           "type": "string"
+          },
+          "offset_ref": {
+           "type": "string"
+          }
+         }
+        }
+       ]
+      },
+      "leg0_lat_param": {
+       "oneOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "dist": {
+           "enum": [
+            "normal",
+            "uniform",
+            "angle",
+            "fixed",
+            "truncnormal",
+            "bernoulli"
+           ]
+          },
+          "mu": {
+           "type": "number"
+          },
+          "sd": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "lo": {
+           "type": "number"
+          },
+          "hi": {
+           "type": "number"
+          },
+          "value": {
+           "type": "number"
+          },
+          "p": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "anchor": {
+           "type": "string",
+           "description": "observation id whose value supplies the mean (lat/lon)"
+          },
+          "field": {
+           "type": "string"
+          },
+          "sd_m": {
+           "type": "number"
+          },
+          "core_ref": {
+           "type": "string",
+           "description": "'module:ATTR' numeric constant from the core supplying the mean"
+          },
+          "fuel_plus_ref": {
+           "type": "string",
+           "description": "mass only: mass0 = fuel0 + constant at 'module:ATTR' (e.g. ZFW)"
+          },
+          "fuel_plus": {
+           "type": "number"
+          },
+          "sd_ref": {
+           "type": "string"
+          },
+          "offset_ref": {
+           "type": "string"
+          }
+         }
+        }
+       ]
+      },
+      "alt": {
+       "oneOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "dist": {
+           "enum": [
+            "normal",
+            "uniform",
+            "angle",
+            "fixed",
+            "truncnormal",
+            "bernoulli"
+           ]
+          },
+          "mu": {
+           "type": "number"
+          },
+          "sd": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "lo": {
+           "type": "number"
+          },
+          "hi": {
+           "type": "number"
+          },
+          "value": {
+           "type": "number"
+          },
+          "p": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "anchor": {
+           "type": "string",
+           "description": "observation id whose value supplies the mean (lat/lon)"
+          },
+          "field": {
+           "type": "string"
+          },
+          "sd_m": {
+           "type": "number"
+          },
+          "core_ref": {
+           "type": "string",
+           "description": "'module:ATTR' numeric constant from the core supplying the mean"
+          },
+          "fuel_plus_ref": {
+           "type": "string",
+           "description": "mass only: mass0 = fuel0 + constant at 'module:ATTR' (e.g. ZFW)"
+          },
+          "fuel_plus": {
+           "type": "number"
+          },
+          "sd_ref": {
+           "type": "string"
+          },
+          "offset_ref": {
+           "type": "string"
+          }
+         }
+        }
+       ]
+      },
+      "vs": {
+       "oneOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "dist": {
+           "enum": [
+            "normal",
+            "uniform",
+            "angle",
+            "fixed",
+            "truncnormal",
+            "bernoulli"
+           ]
+          },
+          "mu": {
+           "type": "number"
+          },
+          "sd": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "lo": {
+           "type": "number"
+          },
+          "hi": {
+           "type": "number"
+          },
+          "value": {
+           "type": "number"
+          },
+          "p": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "anchor": {
+           "type": "string",
+           "description": "observation id whose value supplies the mean (lat/lon)"
+          },
+          "field": {
+           "type": "string"
+          },
+          "sd_m": {
+           "type": "number"
+          },
+          "core_ref": {
+           "type": "string",
+           "description": "'module:ATTR' numeric constant from the core supplying the mean"
+          },
+          "fuel_plus_ref": {
+           "type": "string",
+           "description": "mass only: mass0 = fuel0 + constant at 'module:ATTR' (e.g. ZFW)"
+          },
+          "fuel_plus": {
+           "type": "number"
+          },
+          "sd_ref": {
+           "type": "string"
+          },
+          "offset_ref": {
+           "type": "string"
+          }
+         }
+        }
+       ]
+      },
+      "bank": {
+       "oneOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "dist": {
+           "enum": [
+            "normal",
+            "uniform",
+            "angle",
+            "fixed",
+            "truncnormal",
+            "bernoulli"
+           ]
+          },
+          "mu": {
+           "type": "number"
+          },
+          "sd": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "lo": {
+           "type": "number"
+          },
+          "hi": {
+           "type": "number"
+          },
+          "value": {
+           "type": "number"
+          },
+          "p": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "anchor": {
+           "type": "string",
+           "description": "observation id whose value supplies the mean (lat/lon)"
+          },
+          "field": {
+           "type": "string"
+          },
+          "sd_m": {
+           "type": "number"
+          },
+          "core_ref": {
+           "type": "string",
+           "description": "'module:ATTR' numeric constant from the core supplying the mean"
+          },
+          "fuel_plus_ref": {
+           "type": "string",
+           "description": "mass only: mass0 = fuel0 + constant at 'module:ATTR' (e.g. ZFW)"
+          },
+          "fuel_plus": {
+           "type": "number"
+          },
+          "sd_ref": {
+           "type": "string"
+          },
+          "offset_ref": {
+           "type": "string"
+          }
+         }
+        }
+       ]
+      },
+      "turn_dir_p": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 3,
+       "maxItems": 3
+      },
+      "changes_per_hour": {
+       "type": "number",
+       "minimum": 0
+      },
+      "change_types": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "number",
+        "minimum": 0
+       }
+      },
+      "max_events": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 40
+      },
+      "nuisance": {
+       "type": "object",
+       "additionalProperties": {
+        "oneOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "object",
+          "properties": {
+           "dist": {
+            "enum": [
+             "normal",
+             "uniform",
+             "angle",
+             "fixed",
+             "truncnormal",
+             "bernoulli"
+            ]
+           },
+           "mu": {
+            "type": "number"
+           },
+           "sd": {
+            "type": "number",
+            "exclusiveMinimum": 0
+           },
+           "lo": {
+            "type": "number"
+           },
+           "hi": {
+            "type": "number"
+           },
+           "value": {
+            "type": "number"
+           },
+           "p": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           },
+           "anchor": {
+            "type": "string",
+            "description": "observation id whose value supplies the mean (lat/lon)"
+           },
+           "field": {
+            "type": "string"
+           },
+           "sd_m": {
+            "type": "number"
+           },
+           "core_ref": {
+            "type": "string",
+            "description": "'module:ATTR' numeric constant from the core supplying the mean"
+           },
+           "fuel_plus_ref": {
+            "type": "string",
+            "description": "mass only: mass0 = fuel0 + constant at 'module:ATTR' (e.g. ZFW)"
+           },
+           "fuel_plus": {
+            "type": "number"
+           },
+           "sd_ref": {
+            "type": "string"
+           },
+           "offset_ref": {
+            "type": "string"
+           }
+          }
+         }
+        ]
+       }
+      }
+     },
+     "required": [
+      "start"
+     ]
+    }
+   }
+  },
+  "constraints": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "rules": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "match": {
+        "type": "object",
+        "description": "keys: id (glob), kind, group, model, confidence, meta.<key>; list = any-of"
+       },
+       "mode": {
+        "enum": [
+         "hard",
+         "prob",
+         "diag",
+         "off"
+        ]
+       },
+       "tol_sigma": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "sigma": {},
+       "sigma_scale": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "meta": {
+        "type": "object"
+       },
+       "note": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "match"
+      ]
+     }
+    }
+   }
+  },
+  "solver": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "pipeline": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "smc",
+       "backward",
+       "mitm",
+       "pt",
+       "feasibility",
+       "contradiction",
+       "reachability",
+       "ranking",
+       "diagnostics"
+      ]
+     }
+    },
+    "smc": {
+     "type": "object"
+    },
+    "pt": {
+     "type": "object"
+    },
+    "feasibility": {
+     "type": "object"
+    },
+    "contradiction": {
+     "type": "object"
+    },
+    "dedup": {
+     "type": "object"
+    },
+    "ranking": {
+     "type": "object"
+    },
+    "backward": {
+     "type": "object"
+    },
+    "mitm": {
+     "type": "object"
+    },
+    "n_posterior_store": {
+     "type": "integer",
+     "minimum": 0
+    }
+   }
+  },
+  "ablation": {
+   "type": "object",
+   "properties": {
+    "mode": {
+     "enum": [
+      "remove_each_group"
+     ]
+    },
+    "groups": {
+     "oneOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      {
+       "const": "all"
+      }
+     ]
+    },
+    "include_baseline": {
+     "type": "boolean"
+    }
+   }
+  },
+  "sweep": {
+   "type": "object",
+   "properties": {
+    "variants": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       },
+       "set": {
+        "type": "object"
+       }
+      },
+      "required": [
+       "label",
+       "set"
+      ]
+     }
+    }
+   }
+  },
+  "budgets": {
+   "type": "object",
+   "properties": {
+    "wall_s": {
+     "type": "number"
+    },
+    "max_evals": {
+     "type": "number"
+    },
+    "max_particles": {
+     "type": "integer"
+    }
+   }
+  },
+  "resources": {
+   "type": "object",
+   "properties": {
+    "max_rss_mb": {
+     "type": "number"
+    },
+    "max_sys_mem_pct": {
+     "type": "number"
+    },
+    "threads_per_worker": {
+     "type": "integer"
+    },
+    "nice": {
+     "type": "integer"
+    },
+    "monitor_every_s": {
+     "type": "number"
+    },
+    "gpu": {
+     "type": "boolean"
+    }
+   }
+  },
+  "checkpoint": {
+   "type": "object",
+   "properties": {
+    "every_units": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "every_s": {
+     "type": "number"
+    },
+    "keep": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "dir": {
+     "type": "string"
+    }
+   }
+  },
+  "analysis": {
+   "type": "object",
+   "properties": {
+    "vmax_mps": {
+     "type": "number"
+    }
+   }
+  }
+ }
+}

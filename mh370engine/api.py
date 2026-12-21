@@ -57,6 +57,7 @@ class Leg:
     t_end: Any            # leg end time (s); last leg may be +inf (until fuel exhaustion / end of sim)
     bank: Any = 25.0      # bank angle for the turn INTO this leg (deg)
     turn_dir: Any = 0     # 0 shortest, -1 left, +1 right
+    offset: Any = 0.0     # ADR-14 (optional): LNAV lateral offset (m, + right of the great circle)
 
 
 @dataclass
@@ -72,6 +73,7 @@ class TrajectoryParams:
     legs: list[Leg]       # length L (pad unused legs with t_end = -inf so they are skipped)
     nuisance: dict = field(default_factory=dict)  # e.g. {'bfo_bias': (N,), 'pda': (N,), 'viirs_related': (N,) bool}
     family: np.ndarray | None = None              # (N,) int family label
+    direction: int = 1    # ADR-13 (optional): +1 forward in time; -1 backward from t0 (legs keep physical meaning)
 
 
 @dataclass
@@ -94,6 +96,9 @@ class StateHistory:
     valid: np.ndarray        # (N,) bool: False if physics violated (reason in .why)
     why: np.ndarray | None = None   # (N,) object/str reason for invalid
     t_exhaust: np.ndarray | None = None   # (N,) time of MEFE (main engine fuel exhaustion), nan if none in window
+    t_impact: np.ndarray | None = None    # ADR-14 (optional): (N,) time pressure altitude reached 0 after MEFE, nan if none
+    t_flameout1: np.ndarray | None = None # ADR-14 (optional): (N,) time of the first engine flameout (tier 2), nan if none
+    flags: np.ndarray | None = None       # ADR-14 (optional): (N,) int64 bit flags (traj/propagator.py FLAG_*)
 
     def at(self, tq: float | np.ndarray) -> dict:
         """Linear interpolation of all fields at time(s) tq. Returns dict of (len(tq), N) arrays."""

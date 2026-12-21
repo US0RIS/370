@@ -1,0 +1,16 @@
+name: D_sonar_contradiction
+preset: D
+description: >
+  Sonar contradiction. VIIRS (treated as MH370, p0 = 0) + satcom as likelihoods; search coverage as DIAGNOSTIC only
+  (computed on the posterior, not weighted). Quantifies the conflict: posterior probability that the end point lies
+  in searched areas, and a contradiction analysis (deletion filter + minimal relaxation) over {radar, satcom groups,
+  VIIRS, coverage}.
+extends: _base_mh370.yaml
+constraints:
+  rules:
+    - {match: {kind: [radar_position, bto, bfo, logon, fuel]}, mode: prob}
+    - {match: {kind: viirs_light}, mode: prob, meta: {p0: 0.0}}
+    - {match: {kind: coverage}, mode: diag}
+solver:
+  pipeline: [smc, pt, contradiction, reachability, ranking, diagnostics]
+  contradiction: {include_diag: true, treat_prob_as_hard: true}

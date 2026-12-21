@@ -1,0 +1,14 @@
+name: B_probabilistic_viirs
+preset: B
+description: >
+  Probabilistic VIIRS. All measurements as full likelihoods; the VIIRS pixel as a mixture (1-p0) L_hit + p0 L_bg with
+  p0 = 0.5 (ADR-10 default prior on 'not MH370'); search coverage as a probabilistic (POD-weighted) non-detection
+  likelihood over all coverage classes. Physics is always hard.
+extends: _base_mh370.yaml
+constraints:
+  rules:
+    - {match: {kind: [radar_position, bto, bfo, logon, fuel]}, mode: prob}
+    - {match: {kind: viirs_light}, mode: prob, meta: {p0: 0.5}}
+    - {match: {kind: coverage}, mode: prob}
+solver:
+  pipeline: [smc, pt, reachability, ranking, diagnostics]

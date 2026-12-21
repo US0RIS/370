@@ -15,3 +15,10 @@ Pillow>=10                # bathymetry hillshade PNG (scripts/fetch_basemap.py)
 # tests (tests/ui): pytest, httpx (FastAPI TestClient); browser smoke test uses Node + the playwright npm package
 pytest>=8
 httpx>=0.27
+
+# --- solver / runtime / analysis (mh370engine/solver, runtime, analysis; python -m mh370engine ...) ---------------
+pyyaml>=6.0               # experiment configs
+numpy>=1.26
+scipy>=1.11               # differential evolution, special functions, Poisson tables
+jsonschema>=4.20          # experiment-config validation (configs/experiments/schema.json)
+psutil>=5.9               # CPU/RAM monitoring and resource limits (optional: monitoring degrades gracefully)
