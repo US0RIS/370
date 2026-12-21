@@ -123,3 +123,9 @@ WOD 2014 XBT casts 6–10 Mar in 45°S–15°N 75–115°E (`ship_witness/wod_xb
 * The DMSP satellite identity (F16 vs F17 vs F18) is not resolved from IMERG. It must be confirmed from the OLS archive.
 * The GPM DPR start time is a secondary citation (JAXA host blocked). The orbit-count check (≈142–144 orbits since the
   27 Feb 18:37 launch) agrees with it.
+
+## Correction (Round 3, E14)
+The NOAA/MetOp AVHRR coverage figure above (~0.0002) comes from IMERG microwave-sounder entries and is wrong for AVHRR imagery.
+- BoM/IMOS GHRSST L3U HRPT passes (NCI THREDDS) show that NOAA-18 imaged 36% of the posterior weight at 20:45–20:50 UTC.
+- F15 OLS imaged 100% at 20:29–20:36 UTC.
+See `experiments/E14_imagery_exhaustion/README.md`.

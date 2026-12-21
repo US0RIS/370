@@ -895,3 +895,94 @@ datasets:
   limitations: IMS H01/H08/I04/I06 for March 2014 not openly served; need CTBTO vDEC or national data centre
   used_by_experiments:
   - E17
+- id: D140
+  name: CSU SSM/I-SSMIS-AMSR2 Fundamental Climate Data Record V02 (NOAA CDR) incl. DMSP F15 SSM/I 2014
+  description: Per-orbit swath files with per-scan time and spacecraft sub-point lat/lon/alt. The F15 SSM/I orbits of 7-8 March
+    2014 are an independent F15 ephemeris (SSM/I and OLS share the spacecraft); used to resolve F15 OLS timing (E14). Also
+    SSMIS F16/F17/F18 and AMSR2 for 2014.
+  url_or_bucket: https://noaa-cdr-microwave-imager-brit-temp-csu-pds.s3.amazonaws.com/data/FCDR/2014/CSU_SSMI_FCDR_V02R00_F15_D20140307_S*.nc
+  access_method: anonymous HTTPS (AWS NODD)
+  accessible_from_here: yes (verified 2026-12-21; 21 F15 orbit files 7-8 Mar downloaded to data/cache/e14/ssmi/)
+  format: netCDF4
+  temporal_coverage: 1987-2025 (F15 SSM/I to at least 2014)
+  spatial_coverage: global
+  provenance: primary-derived (CSU FCDR of NOAA/DoD SSM/I TDRs)
+  uncertainty_notes: OLS nadir track vs SSM/I sub-point match median 6.4 km (validation orbits vs SPDF SSJ ephemeris 4.5-5 km)
+  size_estimate: ~6 MB per orbit
+  limitations: the 2303-0044 UTC orbit file has a gap (no ephemeris for the 23:30 OLS file; irrelevant to the corridor)
+  used_by_experiments: [E14]
+- id: D141
+  name: RSS SSMIS FCDR V07 (NOAA CDR) on AWS
+  description: RSS microwave imager FCDR; 2014 holds SSMIS F17 (F16 not found under data/2014/ prefix listing).
+  url_or_bucket: https://noaa-cdr-microwave-imager-brit-temp-rss-pds.s3.amazonaws.com/data/2014/
+  access_method: anonymous HTTPS
+  accessible_from_here: yes (listing verified 2026-12-21)
+  format: netCDF4
+  temporal_coverage: 1987-2015
+  spatial_coverage: global
+  provenance: primary-derived (RSS)
+  uncertainty_notes: '-'
+  size_estimate: '-'
+  limitations: not examined (CSU FCDR used instead)
+  used_by_experiments: []
+- id: D142
+  name: DMSP OLS night orbits, EOG 'Light Every Night' (World Bank) - F14 2003, F15 2004/2007/2014, F16 2010, F18 2013 used
+  description: tir/vis/flag/samples/li layers on a 30-arcsec grid, one file per night orbit segment. 'samples' = OLS
+    cross-track sample index (nadir = 733); 'li' = modelled LUNAR illuminance at the pixel's observation time (shown in E14).
+    STAC json gives only the filename time. Night segments are clipped at 75N/65S.
+  url_or_bucket: https://globalnightlight.s3.amazonaws.com/F152014/ (and F142003/, F152004/, F152007/, F162010/, F182013/)
+  access_method: anonymous HTTPS / COG range reads
+  accessible_from_here: yes
+  format: cloud-optimised GeoTIFF (uint8 tir/vis, uint16 flag/samples, float32 li)
+  temporal_coverage: per bucket prefix (F15 2000-2007, 2012-2017; F16 2004-2010, 2016-2017; F18 2010-2013; F14 1997-2003)
+  spatial_coverage: global night side
+  provenance: NOAA/NCEI OLS orbits processed by EOG (Colorado School of Mines)
+  uncertainty_notes: TIR DN->K scale assumed linear 190-310 K (not documented in the bucket); flag bit meanings undocumented here
+  size_estimate: ~10-60 MB per layer per orbit
+  limitations: 'gridded resample of the smooth (2.7 km) data, not fine (0.55 km) data; filename time = segment start (~ apex), not scan time'
+  used_by_experiments: [E13, E14]
+- id: D143
+  name: BoM/IMOS GHRSST AVHRR L3U per-pass SST (HRPT reception), NCI THREDDS qm43
+  description: Single-pass 0.02-deg gridded skin SST with per-pixel sst_dtime, satellite zenith angle, l2p flags, for
+    NOAA-18/19 (and MetOp-A 3-min global granules). Australian HRPT reception domain 70E-170W, 70S-20N.
+    The NOAA-18 descending pass 20:43-21:00 UTC 7 Mar 2014 imaged ~40% of the E02 posterior at 20:45-20:50 UTC.
+  url_or_bucket: https://thredds.nci.org.au/thredds/fileServer/qm43/ghrsst/v02.0fv02/Continental/L3U/ABOM-L3U_GHRSST-SSTskin-AVHRR18_D/2014/
+  access_method: anonymous HTTPS (THREDDS fileServer)
+  accessible_from_here: yes (verified 2026-12-21)
+  format: netCDF4 (GHRSST GDS2)
+  temporal_coverage: NOAA-18 2005-, NOAA-19 2009-, MetOp-A 2012-
+  spatial_coverage: 70E-170W, 70S-20N (reception-limited per pass)
+  provenance: Bureau of Meteorology (IMOS), from HRPT 1.1 km LAC
+  uncertainty_notes: cloud mask is BoM's; contrails narrower than ~1 km may not be flagged
+  size_estimate: 10-15 MB per pass
+  limitations: SST/mask only - no radiances (the matching L2P/BT files on NCI exist only for 2018+). Raw HRPT L1B would be needed for a radiometric contrail test.
+  used_by_experiments: [E14]
+- id: D144
+  name: IMOS/CSIRO MODIS L1B 5-min granules (Aqua/Terra direct broadcast), NCI THREDDS u39
+  description: MODIS L1B (1KM, HKM, QKM, GEO) for the Australian reception region; Aqua DAY granules 7-8 Mar 2014 present
+    (8 Mar, 02:25-07:20 UTC); NIGHT granules only from 2016. SNPP VIIRS L1A in the same collection only for Jan 2014.
+  url_or_bucket: https://thredds.nci.org.au/thredds/catalog/u39/public/data/modis/l1b-5min.v201909.past/aqua/day/2014/03/08/catalog.xml
+  access_method: anonymous HTTPS
+  accessible_from_here: yes (GEO files of 5 granules downloaded 2026-12-21)
+  format: HDF4 (gzip)
+  temporal_coverage: 2002-2022 (day); night 2016-2017
+  spatial_coverage: Australian direct-broadcast footprint
+  provenance: primary (direct-broadcast L1B)
+  uncertainty_notes: '-'
+  size_estimate: GEO ~23 MB/granule
+  limitations: daytime only for 2014, i.e. >= 2 h after fuel exhaustion; no HDF4 reader installed here (pyhdf/gdal-hdf4 absent) - pixels NOT examined
+  used_by_experiments: []
+- id: D145
+  name: GridSat-B1 3-hourly geostationary IR (Meteosat-7 IODC 57E, MTSAT-1R 145E for the corridor), 7-8 Mar 2014
+  description: Already listed under noaa-cdr-gridsat-b1-pds; E14 examined 18, 21 UTC 7 Mar and 00 UTC 8 Mar over 45S-15N 75-110E.
+  url_or_bucket: https://noaa-cdr-gridsat-b1-pds.s3.amazonaws.com/data/2014/GRIDSAT-B1.2014.03.0{7.18,7.21,8.00}.v02r01.nc
+  access_method: anonymous HTTPS
+  accessible_from_here: yes
+  format: netCDF4 (NB valid_range is in physical units; netCDF4-python then masks almost everything unless unpacked manually)
+  temporal_coverage: 1980-
+  spatial_coverage: 70S-70N, 0.07 deg
+  provenance: NOAA NCEI CDR (ISCCP B1)
+  uncertainty_notes: '-'
+  size_estimate: 30-55 MB per frame
+  limitations: 8 km effective, 3-hourly; aircraft/contrail undetectable; cloud context only
+  used_by_experiments: [E14]

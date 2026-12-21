@@ -1,0 +1,71 @@
+{
+ "20140307172614-ABOM-L3U_GHRSST-SSTskin-AVHRR19_D-Des-v02.0-fv02.0.nc": {
+  "platform": "NOAA-19",
+  "start": "20140307T172614Z",
+  "end": "20140307T174816Z",
+  "swath_lon_range": [
+   82.6500015258789,
+   140.50999450683594
+  ],
+  "swath_lat_range": [
+   -60.33000183105469,
+   14.270000457763672
+  ],
+  "north_box_frac_in_swath": 0.0
+ },
+ "20140307185223-ABOM-L3U_GHRSST-SSTskin-AVHRR18_D-Des-v02.0-fv02.0.nc": {
+  "platform": "NOAA-18",
+  "start": "20140307T185223Z",
+  "end": "20140307T191950Z",
+  "swath_lon_range": [
+   97.11000061035156,
+   150.02999877929688
+  ],
+  "swath_lat_range": [
+   -58.630001068115234,
+   16.90999984741211
+  ],
+  "north_box_frac_in_swath": 0.0
+ },
+ "20140307191555-ABOM-L3U_GHRSST-SSTskin-AVHRR19_D-Des-v02.0-fv02.0.nc": {
+  "platform": "NOAA-19",
+  "start": "20140307T191555Z",
+  "end": "20140307T192707Z",
+  "swath_lon_range": [
+   70.16999816894531,
+   109.97000122070312
+  ],
+  "swath_lat_range": [
+   -49.59000015258789,
+   -7.96999979019165
+  ],
+  "north_box_frac_in_swath": 0.0
+ },
+ "20140307204315-ABOM-L3U_GHRSST-SSTskin-AVHRR18_D-Des-v02.0-fv02.0.nc": {
+  "platform": "NOAA-18",
+  "start": "20140307T204315Z",
+  "end": "20140307T210027Z",
+  "swath_lon_range": [
+   73.38999938964844,
+   121.19000244140625
+  ],
+  "swath_lat_range": [
+   -53.95000076293945,
+   7.949999809265137
+  ],
+  "posterior_hits": {
+   "t_range": [
+    74695.92991723772,
+    74999.84173560915
+   ],
+   "summed_weight_rowwise": 0.4001113,
+   "clear_frac_mean": 1.0
+  },
+  "north_box_frac_in_swath": 0.009847619047619048,
+  "north_box_scan_time_s": [
+   74608.67657492925,
+   74707.6707155575
+  ],
+  "north_box_clear_frac_of_swath": 0.9858156028368794
+ }
+}

@@ -144,3 +144,18 @@ data.rda.ucar.edu, thredds.rda.ucar.edu, osdf-director.osg-htc.org
 | zenodo.org `/api/records?q=wspr spots` | OK | no March-2014 spot archive |
 | github lilani-dk/wspr-aircraft-blind-test (clone) | OK | third-party pre-registered WSPR test; contains code/results only, no 2014 spots; not used as evidence |
 | data.aad.gov.au, www.seanoe.org, www.ndbc.noaa.gov, gnss.ga.gov.au, data.gnss.ga.gov.au, gage-data.earthscope.org, data.unavco.org, cddis.nasa.gov, www.movebank.org, oceandata.sci.gsfc.nasa.gov, auspass.edu.au (443 and :8080), ws.resif.fr, superdarn.ca, www.wsprnet.org, wspr.live, www.ioc-sealevelmonitoring.org, www.nsmc.org.cn, www.mosdac.gov.in, weather.is.kochi-u.ac.jp, www.bom.gov.au, www.ncei.noaa.gov, psl.noaa.gov, downloads.psl.noaa.gov, www.ngdc.noaa.gov | **blocked (proxy connect_rejected, HTTP 403)** | one probe each; do not re-probe. AAD (IWC-SORP acoustic library: Kerguelen/Casey 2014 recorders), SEANOE (OHASISBIO), NDBC (DART), GA/EarthScope GNSS (TEC), Movebank and BoM radar remain unreachable |
+
+## Round 3 — E14 imagery-exhaustion agent (2026-12-21)
+
+| Host / endpoint | Result | Notes |
+|---|---|---|
+| noaa-cdr-microwave-imager-brit-temp-csu-pds (S3) | OK | `data/FCDR/2014/CSU_SSMI_FCDR_V02R00_F15_*` — **F15 SSM/I 2014 with per-scan spacecraft lat/lon/alt = F15 ephemeris** (D140); also SSMIS F16/F17/F18, AMSR2 |
+| noaa-cdr-microwave-imager-brit-temp-rss-pds (S3) | OK | RSS SSMIS FCDR V07, 2014 = F17 only under data/2014/ (D141) |
+| dmspssj (S3, DMSP SSJ raw + ml-ready) | OK | only 2000-2006: no F15 2014 ephemeris |
+| spdf.gsfc.nasa.gov SSJ CDFs | OK | downloaded F14 2003-03-07, F15 2004/2007-03-07, F16 2010-03-07, F18 2013-03-07 (validation ephemerides) |
+| globalnightlight.s3.amazonaws.com | OK | F14 2003, F15 2004/2007/2014, F16 2010, F18 2013 orbits (samples/li/tir/vis/flag); STAC json carries only the filename time |
+| thredds.nci.org.au | **OK now** (was blocked in round 1) | catalogs u39 (IMOS MODIS L1B 5-min, Aqua day 2014; VIIRS L1A only Jan 2014), qm43 (BoM GHRSST AVHRR L3U per pass, NOAA-18/19/MetOp-A 2014, D143), gc63/ra22 (Himawari only), MTSAT-1R SST only 2006-2010 |
+| gesdisc-cumulus-prod-protected.s3.amazonaws.com | 403 | GPM_MERGIR (half-hourly 4 km merged geo IR, includes Meteosat-7/MTSAT) needs Earthdata login |
+| eogdata.mines.edu | 200 (front page) | EOG data downloads need a free account (not created) |
+| weather.is.kochi-u.ac.jp, www.cr.chiba-u.jp, sc-web.nict.go.jp, satellite.nsmc.org.cn, www.mosdac.gov.in, data.remss.com, dataspace.copernicus.eu, www.sat.dundee.ac.uk, www.ncei.noaa.gov | blocked (proxy connect_rejected) | MTSAT-2 hourly archives (Kochi, Chiba CEReS), FY-2 (NSMC), Kalpana/INSAT-3D (MOSDAC), RSS SSM/I, Copernicus, Dundee HRPT, NCEI |
+| github.com awslabs/open-data-registry (clone) | OK | used to enumerate NODD buckets (dmspssj, CSU/RSS FCDRs, GMGSI) |

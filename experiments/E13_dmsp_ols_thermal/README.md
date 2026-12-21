@@ -43,3 +43,9 @@ median about FL390, which slightly favours contrail formation.
 
 ## Status
 Pass timing: **established**. Imagery for F16/F17: **inaccessible (request needed)**. F15: **data in hand, timing open**.
+
+## Update (Round 3, E14)
+F15 timing is now **resolved** in `experiments/E14_imagery_exhaustion/`, using the F15 SSM/I ephemeris (CSU FCDR on AWS) and an independently validated lunar-illuminance clock.
+- Orbit F15201403072006 is descending: equator at 20:30:34 UTC (98.2°E).
+- It scanned 100% of the E02 posterior at 20:29–20:36 UTC.
+- The pixels were examined. There is no candidate, and the tests had no power at the expected contrail strength.
