@@ -1,0 +1,39 @@
+('impact', 'central') ESL-CL 204.1 dB re uPa^2 s m^2, energy 3.48e+09 J
+('implosion', 'central') ESL-CL 215.5 dB re uPa^2 s m^2, energy 3.05e+06 J
+('impact', 'low') ESL-CL 179.6 dB re uPa^2 s m^2, energy 1.25e+09 J
+('implosion', 'low') ESL-CL 196.7 dB re uPa^2 s m^2, energy 2.03e+05 J
+('impact', 'high') ESL-CL 226.0 dB re uPa^2 s m^2, energy 5.44e+09 J
+('implosion', 'high') ESL-CL 231.5 dB re uPa^2 s m^2, energy 3.05e+07 J
+implosion V=0.02 m3 depth 300 m: E=6.24e+04 J  bubble T=5.6 ms
+implosion V=0.02 m3 depth 1000 m: E=2.03e+05 J  bubble T=3.1 ms
+implosion V=0.02 m3 depth 4000 m: E=8.06e+05 J  bubble T=1.6 ms
+implosion V=0.3 m3 depth 300 m: E=9.35e+05 J  bubble T=13.8 ms
+implosion V=0.3 m3 depth 1000 m: E=3.05e+06 J  bubble T=7.7 ms
+implosion V=0.3 m3 depth 4000 m: E=1.21e+07 J  bubble T=3.8 ms
+implosion V=3.0 m3 depth 300 m: E=9.35e+06 J  bubble T=29.8 ms
+implosion V=3.0 m3 depth 1000 m: E=3.05e+07 J  bubble T=16.5 ms
+implosion V=3.0 m3 depth 4000 m: E=1.21e+08 J  bubble T=8.3 ms
+Willis check 1 kg TNT at 1000 m (bubble energy ~1.7e6 J): 6.311419170110637 ms vs 6.617307410313448
+  lat     lon site  range_km imp_arr_first imp_arr_last                                   block  SEL_impact_central  SEL_impact_low  SEL_impact_high  SEL_implosion_central  SEL_implosion_low  SEL_implosion_high
+-41.0  81.480   PC      3146      00:54:48     01:15:32                     Naturaliste Plateau           83.708617       59.271642       105.646817              95.110910          76.360297          111.131510
+-41.0  81.480  KIM      4755      01:12:48     01:33:43            Broken Ridge;Exmouth Plateau           40.101344       15.664369        62.039544              51.503637          32.753024           67.524237
+-38.0  88.183   PC      2530      00:47:55     01:08:35                     Naturaliste Plateau           86.686974       62.249999       108.625174              98.089267          79.338654          114.109867
+-38.0  88.183  KIM      4092      01:05:23     01:26:14            Broken Ridge;Exmouth Plateau           42.944425       18.507450        64.882625              54.346718          35.596105           70.367318
+-37.0  89.875   PC      2368      00:46:06     01:06:45                     Naturaliste Plateau           87.508355       63.071380       109.446555              98.910648          80.160035          114.931248
+-37.0  89.875  KIM      3907      01:03:19     01:24:08            Broken Ridge;Exmouth Plateau           43.753737       19.316762        65.691937              55.156030          36.405418           71.176630
+-35.0  92.770   PC      2090      00:42:59     01:03:36                                                   93.973541       69.536566       115.911741             105.375834          86.625221          121.396434
+-35.0  92.770  KIM      3571      00:59:33     01:20:20            Broken Ridge;Exmouth Plateau           45.255701       20.818726        67.193901              56.657994          37.907381           72.678594
+-33.0  95.178   PC      1864      00:40:27     01:01:03                                                   95.216930       70.779955       117.155131             106.619223          87.868611          122.639823
+-33.0  95.178  KIM      3267      00:56:09     01:16:54            Broken Ridge;Exmouth Plateau           46.644881       22.207906        68.583082              58.047174          39.296562           74.067774
+-31.0  97.222   PC      1689      00:38:30     00:59:05                            Broken Ridge           78.720544       54.283569       100.658744              90.122837          71.372224          106.143437
+-31.0  97.222  KIM      2989      00:53:02     01:13:46            Broken Ridge;Exmouth Plateau           47.950026       23.513051        69.888226              59.352319          40.601706           75.372919
+-29.0  98.981   PC      1568      00:37:09     00:57:42                                                   96.943304       72.506329       118.881504             108.345597          89.594984          124.366197
+-29.0  98.981  KIM      2732      00:50:10     01:10:52                         Exmouth Plateau           66.685892       42.248917        88.624092              78.088185          59.337573           94.108785
+-27.0 100.506   PC      1503      00:36:25     00:56:59                                                   97.340188       72.903213       119.278389             108.742481          89.991869          124.763081
+-27.0 100.506  KIM      2497      00:47:32     01:08:12                         Exmouth Plateau           67.856446       43.419471        89.794646              79.258739          60.508126           95.279339
+-25.0 101.837   PC      1495      00:36:20     00:56:53                                                   97.392980       72.956005       119.331180             108.795273          90.044660          124.815873
+-25.0 101.837  KIM      2281      00:45:08     01:05:46 Exmouth Plateau;Wallaby/Zenith Plateaus           63.959398       39.522423        85.897598              75.361691          56.611078           91.382291
+-23.0 103.001   PC      1538      00:36:49     00:57:22                 Wallaby/Zenith Plateaus           92.123729       67.686754       114.061929             103.526022          84.775409          119.546621
+-23.0 103.001  KIM      2088      00:42:58     01:03:35 Exmouth Plateau;Wallaby/Zenith Plateaus           64.983030       40.546055        86.921230              76.385323          57.634710           92.405923
+-21.0 104.020   PC      1626      00:37:48     00:58:22                 Wallaby/Zenith Plateaus           91.591334       67.154359       113.529534             102.993627          84.243014          119.014227
+-21.0 104.020  KIM      1919      00:41:04     01:01:40 Exmouth Plateau;Wallaby/Zenith Plateaus           65.907545       41.470570        87.845745              77.309838          58.559225           93.330437

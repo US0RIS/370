@@ -1,0 +1,5 @@
+site,kind,SEL50,SEL90,pmax,bg_rms_med
+KIM,impulse,112.0,,0.7,103.8
+KIM,tphase,115.6,132.6,0.9,103.8
+PC,impulse,107.9,119.5,1.0,101.1
+PC,tphase,109.8,124.0,1.0,101.1
