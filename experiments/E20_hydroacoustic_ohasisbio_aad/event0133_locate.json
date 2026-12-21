@@ -1,0 +1,122 @@
+{
+ "fits": {
+  "tdoa_only_c1.475": {
+   "lat": 3.6,
+   "lon": 66.6,
+   "chi2": 0.0,
+   "lat_range": [
+    0.6,
+    7.1
+   ],
+   "lon_range": [
+    60.8,
+    71.5
+   ],
+   "az_from_HA01": 300.7,
+   "origin": "00:20:45"
+  },
+  "tdoa+bearing_c1.475": {
+   "lat": 3.0,
+   "lon": 67.6,
+   "chi2": 0.25,
+   "lat_range": [
+    0.6,
+    5.6
+   ],
+   "lon_range": [
+    63.3,
+    71.5
+   ],
+   "az_from_HA01": 301.0,
+   "origin": "00:22:11"
+  },
+  "tdoa_only_c1.482": {
+   "lat": 3.5,
+   "lon": 66.8,
+   "chi2": 0.01,
+   "lat_range": [
+    0.4,
+    6.9
+   ],
+   "lon_range": [
+    61.1,
+    71.8
+   ],
+   "az_from_HA01": 300.8,
+   "origin": "00:21:22"
+  },
+  "tdoa+bearing_c1.482": {
+   "lat": 3.0,
+   "lon": 67.6,
+   "chi2": 0.2,
+   "lat_range": [
+    0.5,
+    5.5
+   ],
+   "lon_range": [
+    63.5,
+    71.7
+   ],
+   "az_from_HA01": 301.0,
+   "origin": "00:22:32"
+  },
+  "tdoa_only_c1.49": {
+   "lat": 3.2,
+   "lon": 67.3,
+   "chi2": 0.0,
+   "lat_range": [
+    0.3,
+    6.8
+   ],
+   "lon_range": [
+    61.4,
+    72.0
+   ],
+   "az_from_HA01": 300.9,
+   "origin": "00:22:28"
+  },
+  "tdoa+bearing_c1.49": {
+   "lat": 2.9,
+   "lon": 67.8,
+   "chi2": 0.16,
+   "lat_range": [
+    0.4,
+    5.4
+   ],
+   "lon_range": [
+    63.7,
+    71.8
+   ],
+   "az_from_HA01": 301.1,
+   "origin": "00:23:11"
+  },
+  "tdoa_only_regions_c1.482": [
+   {
+    "lat": 6.9,
+    "lon": 61.2,
+    "chi2": 2.21,
+    "npix": 2,
+    "az_from_HA01": 299.1
+   },
+   {
+    "lat": 3.5,
+    "lon": 66.8,
+    "chi2": 0.01,
+    "npix": 334,
+    "az_from_HA01": 300.8
+   },
+   {
+    "lat": 0.4,
+    "lon": 71.8,
+    "chi2": 2.22,
+    "npix": 1,
+    "az_from_HA01": 302.5
+   }
+  ]
+ },
+ "arc_hypothesis": {
+  "lat": -26.75,
+  "lon": 100.683,
+  "origin": "01:16:48"
+ }
+}

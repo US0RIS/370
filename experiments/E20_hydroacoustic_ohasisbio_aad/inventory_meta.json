@@ -1,0 +1,119 @@
+{
+ "seanoe_46124": {
+  "title": {
+   "en": "Antarctic blue whales in the southern Indian Ocean: a multi-year and multi-site database of Z-call detections"
+  },
+  "doi": "10.17882/46124",
+  "licence": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "files": [
+   [
+    "45826.zip",
+    12695769,
+    true
+   ]
+  ]
+ },
+ "seanoe_51007": {
+  "title": {
+   "en": "Inter- and intra-annual frequency variations of large-whale calls in the southern Indian ocean"
+  },
+  "doi": "10.17882/51007",
+  "licence": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "files": [
+   [
+    "51791.pdf",
+    75793,
+    true
+   ],
+   [
+    "51792.zip",
+    301341,
+    true
+   ]
+  ]
+ },
+ "seanoe_101039": {
+  "title": {
+   "en": "Hydroacoustic catalogs along the Southwest Indian Ridge between 2016 and 2018"
+  },
+  "doi": "10.17882/101039",
+  "licence": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "files": [
+   [
+    "115945.zip",
+    5222268,
+    true
+   ],
+   [
+    "115946.docx",
+    8413167,
+    true
+   ]
+  ]
+ },
+ "aad_record": {
+  "title": "Long-term underwater acoustic recordings in the Southern Ocean 2013-2024",
+  "doi": "doi:10.26179/fhsv-ft93",
+  "licence": "CC-BY 4.0 (use_constraints)",
+  "sample_rate": "12 kHz nominal, 16-bit WAV (abstract)",
+  "downloads": [
+   [
+    "Download the Casey 2014 dataset",
+    "https://data.aad.gov.au/eds/4501/download"
+   ],
+   [
+    "Download the Kerguelen 2014 dataset",
+    "https://data.aad.gov.au/eds/4502/download"
+   ]
+  ]
+ },
+ "Kerguelen2014": {
+  "eds_id": "4502",
+  "uuid": "4ab9d372-f6e8-4fd0-bbc5-1b039400513e",
+  "bytes": 897072518492,
+  "objects": 20894,
+  "n_wav": 10445,
+  "first": "201_2014-02-10_00-18-36.wav",
+  "last": "201_2015-04-21_04-00-00.wav",
+  "visibility": "public"
+ },
+ "Casey2014": {
+  "eds_id": "4501",
+  "uuid": "0de1a2b9-80b7-44e5-8b33-be0c65dedeba",
+  "bytes": 729360154681,
+  "objects": 16945,
+  "n_wav": 8471,
+  "first": "200_2013-12-25_01-20-36.wav",
+  "last": "200_2014-12-12_23-00-00.wav",
+  "visibility": "public"
+ },
+ "BlueFinLibrary_8Mar2014_files": [
+  "ElephantIsland2014/wav/20140308_000000_AWI251-01_AU0231_250Hz.wav",
+  "ElephantIsland2014/wav/20140308_010000_AWI251-01_AU0231_250Hz.wav",
+  "ElephantIsland2014/wav/20140308_020000_AWI251-01_AU0231_250Hz.wav",
+  "ElephantIsland2014/wav/20140308_030000_AWI251-01_AU0231_250Hz.wav",
+  "ElephantIsland2014/wav/20140308_040000_AWI251-01_AU0231_250Hz.wav",
+  "ElephantIsland2014/wav/20140308_050000_AWI251-01_AU0231_250Hz.wav",
+  "ElephantIsland2014/wav/20140308_060000_AWI251-01_AU0231_250Hz.wav",
+  "ElephantIsland2014/wav/20140308_070000_AWI251-01_AU0231_250Hz.wav",
+  "ElephantIsland2014/wav/20140308_080000_AWI251-01_AU0231_250Hz.wav",
+  "ElephantIsland2014/wav/20140308_090000_AWI251-01_AU0231_250Hz.wav",
+  "ElephantIsland2014/wav/20140308_100000_AWI251-01_AU0231_250Hz.wav",
+  "ElephantIsland2014/wav/20140308_110000_AWI251-01_AU0231_250Hz.wav",
+  "ElephantIsland2014/wav/20140308_120000_AWI251-01_AU0231_250Hz.wav",
+  "ElephantIsland2014/wav/20140308_130000_AWI251-01_AU0231_250Hz.wav",
+  "ElephantIsland2014/wav/20140308_140000_AWI251-01_AU0231_250Hz.wav",
+  "ElephantIsland2014/wav/20140308_150000_AWI251-01_AU0231_250Hz.wav",
+  "ElephantIsland2014/wav/20140308_160000_AWI251-01_AU0231_250Hz.wav",
+  "ElephantIsland2014/wav/20140308_170000_AWI251-01_AU0231_250Hz.wav",
+  "ElephantIsland2014/wav/20140308_180000_AWI251-01_AU0231_250Hz.wav",
+  "ElephantIsland2014/wav/20140308_190000_AWI251-01_AU0231_250Hz.wav",
+  "ElephantIsland2014/wav/20140308_200000_AWI251-01_AU0231_250Hz.wav",
+  "ElephantIsland2014/wav/20140308_210000_AWI251-01_AU0231_250Hz.wav",
+  "ElephantIsland2014/wav/20140308_220000_AWI251-01_AU0231_250Hz.wav",
+  "ElephantIsland2014/wav/20140308_230000_AWI251-01_AU0231_250Hz.wav",
+  "MaudRise2014/wav/20140308_060000_136A0151_09.wav",
+  "casey2014/wav/200_2014-03-08_06-00-00.wav",
+  "kerguelen2014/wav/201_2014-03-08_19-00-00.wav"
+ ]
+}

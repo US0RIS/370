@@ -159,3 +159,17 @@ data.rda.ucar.edu, thredds.rda.ucar.edu, osdf-director.osg-htc.org
 | eogdata.mines.edu | 200 (front page) | EOG data downloads need a free account (not created) |
 | weather.is.kochi-u.ac.jp, www.cr.chiba-u.jp, sc-web.nict.go.jp, satellite.nsmc.org.cn, www.mosdac.gov.in, data.remss.com, dataspace.copernicus.eu, www.sat.dundee.ac.uk, www.ncei.noaa.gov | blocked (proxy connect_rejected) | MTSAT-2 hourly archives (Kochi, Chiba CEReS), FY-2 (NSMC), Kalpana/INSAT-3D (MOSDAC), RSS SSM/I, Copernicus, Dundee HRPT, NCEI |
 | github.com awslabs/open-data-registry (clone) | OK | used to enumerate NODD buckets (dmspssj, CSU/RSS FCDRs, GMGSI) |
+
+## Round 3, workstream G: non-IMOS hydroacoustics (E20), 2026-12-21
+
+| probe | result | notes |
+|---|---|---|
+| www.seanoe.org (front, `/api/criteria-list`, `/api/full-search-response`, `/api/find-by-id/<id>`) | **OK now** (was blocked in E17) | search body: `{"criteriaList":[{"field":"fullText","values":[{"name":Q,"code":Q}],"types":["QUERY_STRING"]}],"pagination":{"page":1,"size":100,"isPaginated":true},"languageEnum":"en","defaultCriteriaValues":{}}`. Searched OHASISBIO, hydroacoustic, hydrophone(s), T-wave/T-phase, Royer, Leroy, Samaran, Bazin, Kerguelen, MH370, ...: **no OHASISBIO raw waveform dataset**; only derived 46124, 51007, catalogues 101039 (2016-18), 100655/107572 (Mayotte), 115632 (2024), 118701 (IMS 2020-23) |
+| seanoe 10.17882/46124, 51007, 101039 files | OK | downloaded to data/cache/seanoe/ (D146-D148) |
+| data.aad.gov.au `/metadata/api/records?full_text=...` (needs `Accept: application/json`), `/metadata/api/records/<id>?format=json` | **OK now** (was blocked in E17) | AAS_4102_longTermAcousticRecordings (doi:10.26179/fhsv-ft93), AcousticTrends_BlueFinLibrary, ASAC_2683_PAR_* |
+| data.aad.gov.au `/eds/api/dataset/<eds_id>`, `/eds/api/dataset/<uuid>/objects?recursive=true` | OK | full file listings of Kerguelen2014 (4502) and Casey2014 (4501), BlueFinLibrary (5091) |
+| data.aad.gov.au `/eds/api/dataset/<id>/download` | **needs e-mail submission** (`showEmailForm: true`; POST with email_address returns pre-signed link) | not done (no requests / personal data submitted) |
+| public.services.aad.gov.au (AAD S3 front end) | **blocked (proxy connect_rejected 403)** | |
+| aadc-datasets.s3.amazonaws.com | 403 AccessDenied (private bucket) | |
+| s3.amazonaws.com/elevation-tiles-prod (terrarium z5) | OK | 81 tiles, coarse bathymetry (D151) |
+| api.datacite.org, campagnes.flotteoceanographique.fr (doi.org targets of OHA-SIS-BIO cruise/observatory DOIs), journals.plos.org, www.nature.com | **blocked (proxy connect_rejected 403)** | one probe each; do not re-probe |

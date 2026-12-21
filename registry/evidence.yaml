@@ -986,3 +986,98 @@ datasets:
   size_estimate: 30-55 MB per frame
   limitations: 8 km effective, 3-hourly; aircraft/contrail undetectable; cloud context only
   used_by_experiments: [E14]
+- id: D146
+  name: OHASISBIO Antarctic blue whale Z-call detections and 40-60 Hz daily noise, 2010-2015 (SEANOE)
+  description: Per-station, per-year Z-call detection times (with SNR and source-file index) and daily ambient noise for MAD, SSEIR,
+    NEAMS, NCRO, SWAMS, WKER, RAMA. For 2014 shows MAD, SSEIR (from 13 Feb), SWAMS, WKER, NCRO (from 11 Jan) recording on 8 Mar 2014,
+    including 00-03 UTC; NEAMS and RAMA have no 2014 data. Derived product only - no waveforms.
+  url_or_bucket: https://www.seanoe.org/data/00350/46124/data/45826.zip (doi:10.17882/46124)
+  access_method: anonymous HTTPS (SEANOE JSON API /api/find-by-id/46124 lists files)
+  accessible_from_here: yes (downloaded 2026-12-21, sha256 27efbc3b...c299)
+  format: CSV (decimal commas in detection files)
+  temporal_coverage: 2010-2015
+  spatial_coverage: southern Indian Ocean 4-46 S, 50-83 E
+  provenance: Leroy, Royer, Bonnel, Samaran (CNRS/Univ. Brest LGO); licence CC-BY-NC 4.0
+  uncertainty_notes: julian day 1 = 1 Jan; whale-call detector, not a transient detector
+  size_estimate: 12.7 MB
+  limitations: no raw audio; cannot test impact/implosion; used to establish which recorders ran on 8 Mar 2014
+  used_by_experiments: [E20]
+- id: D147
+  name: OHASISBIO daily noise levels (10-13, 30-33, 64-73, 91-101 Hz) and call-frequency series 2007, 2010-2015 (SEANOE)
+  description: Daily mean noise PSD per site (MAD, SSEIR, NEAMS, NCRO, WKER, SWAMS) - 8 Mar 2014 present for all but NEAMS.
+  url_or_bucket: https://www.seanoe.org/data/00399/51007/data/51792.zip (doi:10.17882/51007)
+  access_method: anonymous HTTPS
+  accessible_from_here: yes (downloaded 2026-12-21)
+  format: CSV (semicolon, decimal commas) + PDF description
+  temporal_coverage: 2006-11 to 2015-12
+  spatial_coverage: southern Indian Ocean
+  provenance: Leroy, Royer, Samaran, Bonnel; CC-BY-NC 4.0
+  uncertainty_notes: daily means; a transient would need in-band SEL >~130-144 dB re 1 uPa^2 s to show
+  size_estimate: 0.3 MB
+  limitations: daily resolution - useless for transient detection; used for background / projected thresholds (E20)
+  used_by_experiments: [E20]
+- id: D148
+  name: OHASISBIO network geometry 2016-2018 (station positions, depths, sensitivities) in SWIR hydroacoustic catalogues (SEANOE)
+  description: Network_Geometry files list MAD 26.084S 58.140E 1260 m; S-SEIR 33.514S 70.867E; SW-AMS 42.989S 74.850E; WKER 46.602S
+    60.547E; MAD-W, MAD-E, NE-AMS, S-SWIR, RTJ, ELAN (2017-18), plus IMS H01W1 34.893S 114.154E and H08S1. Also T-wave event catalogues
+    for SWIR swarms 2016-2018. Used as (unverified) proxies for the 2014 positions of the same named sites.
+  url_or_bucket: https://www.seanoe.org/data/00898/101039/data/115945.zip (doi:10.17882/101039)
+  access_method: anonymous HTTPS
+  accessible_from_here: yes (downloaded 2026-12-21)
+  format: zip of RTF/ASCII + DOCX description
+  temporal_coverage: 2016-06 to 2018-10
+  spatial_coverage: Indian Ocean
+  provenance: Ingale, Bazin, Royer (Geo-Ocean Brest); CC-BY-NC 4.0
+  uncertainty_notes: positions are of 2016-18 deployments, not 2014
+  size_estimate: 13.6 MB
+  limitations: no 2014 catalogue; NCRO (North Crozet) not listed
+  used_by_experiments: [E20]
+- id: D149
+  name: AAD IWC-SORP long-term moored acoustic recordings - Kerguelen2014 (MAR 201) and Casey2014 (MAR 200)
+  description: Continuous 12 kHz 16-bit WAV, hourly files. Kerguelen2014 from 2014-02-10 00:18 to 2015-04-21 (10,445 WAV, 897 GB);
+    Casey2014 from 2013-12-25 to 2014-12-12 (8,471 WAV, 729 GB). Files 201_/200_2014-03-08_00..03-00-00.wav exist (86.4 MB each).
+    Positions not in open metadata (proxies from AAS 2683 sites, 62.6S 81.26E and 63.8S 111.75E).
+  url_or_bucket: https://data.aad.gov.au/eds/4502/download, https://data.aad.gov.au/eds/4501/download (doi:10.26179/fhsv-ft93); listing
+    via https://data.aad.gov.au/eds/api/dataset/<uuid>/objects?recursive=true
+  access_method: metadata and file listing anonymous JSON; DOWNLOAD requires submitting an e-mail address (EDS download form, POST
+    returns pre-signed link) - not done; file host public.services.aad.gov.au blocked by proxy; s3 aadc-datasets private
+  accessible_from_here: listing yes; data NO (2026-12-21)
+  format: WAV + per-file .meta
+  temporal_coverage: 2013-12 to 2015-04 (these two deployments; collection 2013-2024)
+  spatial_coverage: southern Kerguelen Plateau (Mawson route), Casey route, 62-64 S
+  provenance: Miller, Milnes, Whiteside (Australian Antarctic Division); CC-BY 4.0 with IWC-SORP acknowledgement
+  uncertainty_notes: RTC timing (no drift info seen); near-bottom moorings in the polar surface-duct regime
+  size_estimate: 86.4 MB per hour
+  limitations: projected 17-50 dB short of thresholds for central MH370 scenarios even if obtained
+  used_by_experiments: [E20]
+- id: D150
+  name: AAD IWC-SORP annotated Antarctic blue/fin whale library (AcousticTrends_BlueFinLibrary)
+  description: Subsampled 250-2000 Hz WAV for 11 site-years incl. kerguelen2014, casey2014, ElephantIsland2014, MaudRise2014,
+    RossSea2014. Kerguelen/Casey subsets do NOT include 8 Mar 00-03 UTC (nearest 8 Mar 19:00 / 06:00); Elephant Island 2014 does
+    (Atlantic sector, irrelevant geometry).
+  url_or_bucket: https://data.aad.gov.au/eds/5091/download (doi:10.26179/5e6056035c01b)
+  access_method: same e-mail-form download as D149
+  accessible_from_here: listing yes; data no
+  format: WAV + Raven selection tables
+  temporal_coverage: 2005-2017 (subsampled)
+  spatial_coverage: Antarctic, circumpolar
+  provenance: Miller et al. 2020/2021; CC-BY 4.0
+  uncertainty_notes: '-'
+  size_estimate: 13.3 GB
+  limitations: no target-window coverage at Indian Ocean sites
+  used_by_experiments: [E20]
+- id: D151
+  name: Tilezen/Mapzen terrarium elevation tiles (AWS Open Data, s3://elevation-tiles-prod)
+  description: Global PNG-encoded elevation; ocean from ETOPO1/GEBCO-derived grids at low zoom. Used at zoom 5 (~4 km) for SOFAR-path
+    blockage (E20), because GEBCO/NCEI ETOPO are blocked.
+  url_or_bucket: https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png
+  access_method: anonymous HTTPS
+  accessible_from_here: yes (81 tiles, 2026-12-21)
+  format: PNG (elev = R*256 + G + B/256 - 32768 m)
+  temporal_coverage: static
+  spatial_coverage: global
+  provenance: Tilezen joerd composite (secondary compilation of ETOPO1, GEBCO, SRTM etc.)
+  uncertainty_notes: coarse; seamount crests under-resolved
+  size_estimate: ~100 kB per tile
+  limitations: secondary; not a substitute for GEBCO 2023 in a propagation model
+  used_by_experiments: [E20]

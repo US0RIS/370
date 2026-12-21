@@ -2140,7 +2140,7 @@ hypotheses:
   info_value_score: 0.9
   cost: med
   status: untested
-  status_note: "E17: OHASISBIO not on any reachable host (seanoe.org connect_rejected)"
+  status_note: "E20: seanoe.org reachable but holds only derived 2014 products (no raw waveforms); raw 2014 OHASISBIO data must be requested from IUEM Brest. Projected 4-14 dB better than Perth Canyon over 33-40S; 01:33 event re-located to Carlsberg Ridge (~3.5N 66.8E), not MH370."
   notes: Novel to my knowledge; high value per cost if data obtainable.
   eiv_per_cost: 0.015
 - id: H084
