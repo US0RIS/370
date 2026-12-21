@@ -1,0 +1,128 @@
+{
+ "LNAV": {
+  "Cocos (II.COCO / IM.I06)": {
+   "min_km_q05": 280.9101221893902,
+   "min_km_median": 457.4026904825297,
+   "min_km_q95": 558.2793784884097,
+   "frac_within_100km": 0.005333333333333333,
+   "frac_within_300km": 0.071,
+   "time_utc_median_h": 21.16747388888889
+  },
+  "Christmas I. (AU.XMIS)": {
+   "min_km_q05": 1256.7569855303059,
+   "min_km_median": 1410.2206067305808,
+   "min_km_q95": 1482.4341016624523,
+   "frac_within_100km": 0.0,
+   "frac_within_300km": 0.0,
+   "time_utc_median_h": 20.884140555555557
+  },
+  "Diego Garcia (II.DGAR / IM.I52)": {
+   "min_km_q05": 2163.3372811085273,
+   "min_km_median": 2254.9796048739586,
+   "min_km_q95": 2384.1295786115484,
+   "frac_within_100km": 0.0,
+   "frac_within_300km": 0.0,
+   "time_utc_median_h": 20.900807222222223
+  },
+  "Cape Leeuwin H01": {
+   "min_km_q05": 1793.3414900569321,
+   "min_km_median": 2174.6643195285815,
+   "min_km_q95": 2513.728180933982,
+   "frac_within_100km": 0.0,
+   "frac_within_300km": 0.0,
+   "time_utc_median_h": 0.10080722222222249
+  },
+  "Shannon IS04": {
+   "min_km_q05": 1992.4401425714755,
+   "min_km_median": 2379.1427259757647,
+   "min_km_q95": 2716.800911072565,
+   "frac_within_100km": 0.0,
+   "frac_within_300km": 0.0,
+   "time_utc_median_h": 0.10080722222222249
+  }
+ },
+ "CTT": {
+  "Cocos (II.COCO / IM.I06)": {
+   "min_km_q05": 190.0688091498632,
+   "min_km_median": 414.83178619192614,
+   "min_km_q95": 544.2215660474487,
+   "frac_within_100km": 0.015666666666666666,
+   "frac_within_300km": 0.178,
+   "time_utc_median_h": 21.300807222222222
+  },
+  "Christmas I. (AU.XMIS)": {
+   "min_km_q05": 1168.5387986553349,
+   "min_km_median": 1375.9331697976995,
+   "min_km_q95": 1473.7909486875524,
+   "frac_within_100km": 0.0,
+   "frac_within_300km": 0.0,
+   "time_utc_median_h": 21.050807222222222
+  },
+  "Diego Garcia (II.DGAR / IM.I52)": {
+   "min_km_q05": 2178.1017702650342,
+   "min_km_median": 2287.650467833636,
+   "min_km_q95": 2443.5929729467525,
+   "frac_within_100km": 0.0,
+   "frac_within_300km": 0.0,
+   "time_utc_median_h": 20.934140555555555
+  },
+  "Cape Leeuwin H01": {
+   "min_km_q05": 1705.284411588976,
+   "min_km_median": 2044.714652694157,
+   "min_km_q95": 2430.179588644227,
+   "frac_within_100km": 0.0,
+   "frac_within_300km": 0.0,
+   "time_utc_median_h": 0.16747388888888892
+  },
+  "Shannon IS04": {
+   "min_km_q05": 1894.2456294675203,
+   "min_km_median": 2249.040617289651,
+   "min_km_q95": 2634.343626440351,
+   "frac_within_100km": 0.0,
+   "frac_within_300km": 0.0,
+   "time_utc_median_h": 0.16747388888888892
+  }
+ },
+ "CTH": {
+  "Cocos (II.COCO / IM.I06)": {
+   "min_km_q05": 549.0955588915845,
+   "min_km_median": 588.4277988152311,
+   "min_km_q95": 625.3894064215084,
+   "frac_within_100km": 0.0,
+   "frac_within_300km": 0.0,
+   "time_utc_median_h": 20.484140555555555
+  },
+  "Christmas I. (AU.XMIS)": {
+   "min_km_q05": 1475.4614949124923,
+   "min_km_median": 1494.3200404228805,
+   "min_km_q95": 1507.6239369732632,
+   "frac_within_100km": 0.0,
+   "frac_within_300km": 0.0,
+   "time_utc_median_h": 20.000807222222225
+  },
+  "Diego Garcia (II.DGAR / IM.I52)": {
+   "min_km_q05": 2073.013794683934,
+   "min_km_median": 2129.7758926648316,
+   "min_km_q95": 2172.807531818948,
+   "frac_within_100km": 0.0,
+   "frac_within_300km": 0.0,
+   "time_utc_median_h": 20.66747388888889
+  },
+  "Cape Leeuwin H01": {
+   "min_km_q05": 2226.876410770203,
+   "min_km_median": 2397.6812557405897,
+   "min_km_q95": 2671.0706646450617,
+   "frac_within_100km": 0.0,
+   "frac_within_300km": 0.0,
+   "time_utc_median_h": 23.81747388888889
+  },
+  "Shannon IS04": {
+   "min_km_q05": 2431.1604845213933,
+   "min_km_median": 2602.1535466378746,
+   "min_km_q95": 2874.9060456049365,
+   "frac_within_100km": 0.0,
+   "frac_within_300km": 0.0,
+   "time_utc_median_h": 23.81747388888889
+  }
+ }
+}

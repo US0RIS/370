@@ -124,3 +124,23 @@ data.rda.ucar.edu, thredds.rda.ucar.edu, osdf-director.osg-htc.org
 | git clone rpinho/mh370-armada-residual-map-2026 | OK | no primary coverage data beyond the CAPTION KML outline; not used |
 | s3 ausseabed-public-bathymetry `L3/4421-30_mh370_2017_eCat100315/bathymetry_150m_all_3857.tif` | OK | 280 MB COG; read overview ×4 for 84–106°E, 42–22°S |
 | GitHub code search: "Appendix 1.6E", Trent 892 fuel tables, MH370 fuel flow | OK | leads listed above; mkmyhre/mh370-analysis-tool fuel doc cites an mh370report.com PDF of App. 1.6E (host not probed) |
+
+## Round 3, workstream C: overlooked evidence (E17), 2026-12-21
+
+| probe | result | notes |
+|---|---|---|
+| service.earthscope.org `fdsnws/station` (Indian Ocean, 2014-03-07/09, hydrophone/infrasound/barometer channels) | OK | lists IM/AU H01W1-3, IM H08N/S, IM/AU I04H*, I06H*, IM I52H*, II.COCO/II.DGAR/G.RER LDI |
+| service.earthscope.org `fdsnws/dataselect` IM/AU H01W1, IM H08S1, IM/AU I04H1, I06H1, I52H1, 2014-03-08 | **HTTP 204 (no data)** | also 204 for H01W1 2005-01-01 and 2020-01-01, I06H1 2020-01-01: not openly served at all |
+| service.earthscope.org dataselect IM I52H1 BDF | 204 on 2014-03-01, -03-07, -03-08, -03-09, -03-20, -03-25, -04-01; 200 on 2014-04-10, -05-01, 2015, 2016 | the IS52 open archive starts in early April 2014 |
+| service.earthscope.org dataselect II.COCO LDI | 200 | 1-Hz barometer, open |
+| service.iris.edu | HTTP 301 (redirect to earthscope) | use service.earthscope.org |
+| service.earthscope.org `fdsnws/availability` | 404 "This service has been retired" | |
+| imos-data S3 `IMOS/ANMN/Acoustic/metadata/update.*.csv` | OK | deployments active 7-8 Mar 2014: 3250 (Kimberley), 3274 and 3275 (Portland), 3315 and 3376 (Perth Canyon) |
+| imos-data S3 `PAPOR/3274/2014030x/raw/` | OK | 96 files/day; 336 downloaded (E17 M1) |
+| imos-data S3 `PAPOR/3275/` | **no objects** | the second Portland logger is not in the bucket |
+| noaa-reanalyses-pds S3 `observations/reanalysis/conv/{convbufr,prepbufr}/2014/03/` | OK | **GDAS GTS dumps for March 2014** (sfcshp, aircft, aircar, adpsfc, adpupa, satwnd, ...): 16 files downloaded |
+| github.com/NOAA-EMC/NCEPLIBS-bufr (clone, build with gfortran from apt) | OK | `debufr` decodes the dumps |
+| apt (gfortran) | OK | package mirror reachable |
+| zenodo.org `/api/records?q=wspr spots` | OK | no March-2014 spot archive |
+| github lilani-dk/wspr-aircraft-blind-test (clone) | OK | third-party pre-registered WSPR test; contains code/results only, no 2014 spots; not used as evidence |
+| data.aad.gov.au, www.seanoe.org, www.ndbc.noaa.gov, gnss.ga.gov.au, data.gnss.ga.gov.au, gage-data.earthscope.org, data.unavco.org, cddis.nasa.gov, www.movebank.org, oceandata.sci.gsfc.nasa.gov, auspass.edu.au (443 and :8080), ws.resif.fr, superdarn.ca, www.wsprnet.org, wspr.live, www.ioc-sealevelmonitoring.org, www.nsmc.org.cn, www.mosdac.gov.in, weather.is.kochi-u.ac.jp, www.bom.gov.au, www.ncei.noaa.gov, psl.noaa.gov, downloads.psl.noaa.gov, www.ngdc.noaa.gov | **blocked (proxy connect_rejected, HTTP 403)** | one probe each; do not re-probe. AAD (IWC-SORP acoustic library: Kerguelen/Casey 2014 recorders), SEANOE (OHASISBIO), NDBC (DART), GA/EarthScope GNSS (TEC), Movebank and BoM radar remain unreachable |

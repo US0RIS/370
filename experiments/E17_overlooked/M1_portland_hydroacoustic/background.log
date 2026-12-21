@@ -1,0 +1,5 @@
+{'tonal': 320, 'candidate': 85, 'lf_only': 84, 'other': 45, 'harmonic': 36, 'airgun': 4, 'local': 3} hours 24.6
+cand>= 6 1.63 /h
+cand>= 9 0.61 /h
+cand>= 12 0.16 /h
+airgun by period {'C08-09': 4}

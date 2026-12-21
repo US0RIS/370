@@ -500,6 +500,7 @@ hypotheses:
   info_value_score: 0.5
   cost: high
   status: untested
+  status_note: "E17 M2 (GDAS AMDAR/AIREP): known airliners near the route: LH779 (E-AMDAR) ~25-35 min ahead over Penang-VAMPI-MEKAR area 17:13-17:55; AFZA02 (ZA AMDAR) through the 18:22-19:41 corridor ~1 h behind; after 19:41 2.6 % of posterior paths pass within 100 km of an AMDAR report. No sighting reports are known; candidate witnesses only"
   notes: Memory of crews after 12 years unreliable; ATC logs may record queries.
   eiv_per_cost: 0.0005
 - id: H019
@@ -726,6 +727,7 @@ hypotheses:
   info_value_score: 0.35
   cost: med
   status: untested
+  status_note: "E17: www.bom.gov.au and thredds.nci.org.au blocked; BMKG/TMD/IMD archives not public"
   notes: Unconventional; weather radar archives in SE Asia are often retained. Altitude from elevation angle is the unique
     contribution.
   eiv_per_cost: 0.0087
@@ -749,6 +751,7 @@ hypotheses:
   info_value_score: 0.7
   cost: med
   status: untested
+  status_note: "E17: not publicly archived; agency request only"
   notes: High value if a radar existed within ~400 km of the 18:22-19:41 track.
   eiv_per_cost: 0.007
 - id: H029
@@ -1541,6 +1544,7 @@ hypotheses:
   info_value_score: 0.7
   cost: low
   status: previously_studied
+  status_note: "E17: WSPR spot archives unreachable (wsprnet.org, db1.wspr.live, wspr.live blocked); not independently testable here. External pre-registered test exists (third-party, not adopted as evidence)"
   status_reference: R. Godfrey 'GDTAAA' WSPR analyses (2021-2022, self-published); critiques on independent blogs; no peer-reviewed
     validation known to me
   notes: I rate this as effectively ruled out by the link budget; the positive control has not been demonstrated in a blind
@@ -1764,6 +1768,7 @@ hypotheses:
   info_value_score: 0.2
   cost: med
   status: untested
+  status_note: "E17: nearest open seismometers to the post-18:22 route (GE.LHMI ~160 km from the 18:22 fix; COCO >= 190 km for 95 % of posterior) are far beyond jet-noise coupling range"
   notes: Novel; only the Malaysian peninsula segment.
   eiv_per_cost: 0.004
 - id: H070
@@ -1792,6 +1797,7 @@ hypotheses:
   info_value_score: 0.7
   cost: low
   status: ruled_out_quantitatively
+  status_note: "E17: Cocos IS06 data not served (HTTP 204); posterior closest approach to Cocos median 415-460 km (1-2 % within 100 km) at ~21:10-21:20"
   notes: Unless a track passed directly over Cocos.
   eiv_per_cost: 0.0001
 - id: H071
@@ -2014,6 +2020,7 @@ hypotheses:
   info_value_score: 0.95
   cost: med
   status: previously_studied
+  status_note: "E17: EarthScope lists IM/AU H01W1-3 metadata but dataselect returns HTTP 204 (no data) for 2014-03-08 (and 2005/2020 test dates). Inaccessible here; needs CTBTO vDEC"
   status_reference: 'Curtin University CMST (A. Duncan, A. Gavrilov et al.) hydroacoustic analysis reports 2014 (and later
     updates): candidate event ~01:30 UTC 8 Mar on HA01 and IMOS Perth Canyon logger, judged unlikely to be MH370'
   notes: Re-analysis access needs vDEC.
@@ -2039,6 +2046,7 @@ hypotheses:
   info_value_score: 0.95
   cost: med
   status: previously_studied
+  status_note: "E17: EarthScope lists IM H08N1-3/S1-3 metadata; dataselect HTTP 204 for Mar 2014. Inaccessible here"
   status_reference: 'Curtin University CMST (A. Duncan, A. Gavrilov et al.) hydroacoustic analysis reports 2014 (and later
     updates): candidate event ~01:30 UTC 8 Mar on HA01 and IMOS Perth Canyon logger, judged unlikely to be MH370; Kadri et
     al. (2017) Sci. Rep. on acoustic-gravity waves (verify)'
@@ -2075,6 +2083,7 @@ hypotheses:
   info_value_score: 0.6
   cost: low
   status: previously_studied
+  status_note: "E06 negative (Perth Canyon blind search). E17: third IMOS receiver Portland 3274 added (31-41 S paths); pre-registered blind S_I/S_M null, p = 1.0; no candidate in any window"
   status_reference: 'Curtin University CMST (A. Duncan, A. Gavrilov et al.) hydroacoustic analysis reports 2014 (and later
     updates): candidate event ~01:30 UTC 8 Mar on HA01 and IMOS Perth Canyon logger, judged unlikely to be MH370'
   notes: Data REACHABLE (verified; one file downloaded and header parsed; Curtin MATLAB reader NL_load_logger_data_new.m is
@@ -2105,7 +2114,8 @@ hypotheses:
   plausibility_score: 0.05
   info_value_score: 0.7
   cost: low
-  status: untested
+  status: negative
+  status_note: "E06: Kimberley 3250 blind search negative; paths from the southern arc blocked/30-60 dB short"
   notes: Not mentioned in Curtin public reports to my knowledge. Water depth metadata field reads '1' (likely missing) - check.
   eiv_per_cost: 0.028
 - id: H083
@@ -2130,6 +2140,7 @@ hypotheses:
   info_value_score: 0.9
   cost: med
   status: untested
+  status_note: "E17: OHASISBIO not on any reachable host (seanoe.org connect_rejected)"
   notes: Novel to my knowledge; high value per cost if data obtainable.
   eiv_per_cost: 0.015
 - id: H084
@@ -2208,6 +2219,7 @@ hypotheses:
   info_value_score: 0.8
   cost: low
   status: ruled_out_quantitatively
+  status_note: "E17: IS04 and IS06 waveforms HTTP 204 at EarthScope for Mar 2014; IS52 served only from early Apr 2014. Physics rule-out stands"
   notes: Nearest IS06 Cocos is ~1500+ km from most candidates.
   eiv_per_cost: 0.0
 - id: H087
@@ -2255,6 +2267,7 @@ hypotheses:
   info_value_score: 0.8
   cost: low
   status: ruled_out_quantitatively
+  status_note: "E17 M3: bottom-pressure attenuation exp(-kh) ~ 1e-25 for 500 m waves at 4.5 km depth; naive energy-scaled long-wave bound <= 0.3 mm vs ~1 mm noise; www.ndbc.noaa.gov blocked"
   notes: ''
   eiv_per_cost: 0.0
 - id: H089
@@ -2363,6 +2376,7 @@ hypotheses:
   info_value_score: 0.8
   cost: low
   status: ruled_out_quantitatively
+  status_note: "E17 M3: acoustic energy to atmosphere ~3e7 J (1 % of KE) = 8e-6 x Beirut 2020; scaled TEC <= 1e-3 TECU vs ~0.02 noise; GNSS hosts (gnss.ga.gov.au, gage-data.earthscope.org, cddis.nasa.gov) blocked"
   notes: ''
   eiv_per_cost: 0.0
 - id: H093
@@ -2444,6 +2458,7 @@ hypotheses:
   info_value_score: 0.4
   cost: low
   status: untested
+  status_note: "E06/E17: no qualifying impact-window detection at Perth Canyon or Portland, so no doublet analysis possible"
   notes: Discriminant feature rather than a separate detection.
   eiv_per_cost: 0.042
 - id: H096
@@ -2502,7 +2517,8 @@ hypotheses:
   plausibility_score: 0.2
   info_value_score: 0.65
   cost: low
-  status: untested
+  status: negative
+  status_note: "E06 (Perth Canyon, Kimberley) and E17 (Portland 3274, 31-41 S) pre-registered implosion-train searches: null (p = 1.0). Sensitivity-limited: central-case levels 10-40 dB below measured SEL50"
   notes: 'TOP candidate: novel, cheap, data verified reachable.'
   eiv_per_cost: 0.1105
 - id: H098
@@ -2578,6 +2594,7 @@ hypotheses:
   info_value_score: 0.6
   cost: low
   status: untested
+  status_note: "E17: recommended next (cheap): extend the E04b island-station stack to 00:20-02:00 with additional open stations G.PAF, G.CRZF, AU.MAW, G.DRV, II.PALK, GE.HMDM/KAAM (EarthScope inventory)"
   notes: ''
   eiv_per_cost: 0.009
 - id: H101
@@ -2698,7 +2715,8 @@ hypotheses:
   plausibility_score: 0.15
   info_value_score: 0.6
   cost: low
-  status: untested
+  status: negative
+  status_note: "E06/E17: no implosion detections to analyse"
   notes: Novel discriminant.
   eiv_per_cost: 0.063
 - id: H106
@@ -4124,7 +4142,7 @@ hypotheses:
   info_value_score: 0.6
   cost: low
   status: negative
-  status_note: "E11: WOD 2014 XBT casts: only Swan River Bridge (IX01), >=800 km from any end point"
+  status_note: "E11: WOD 2014 XBT casts: only Swan River Bridge (IX01), >=800 km from any end point; E11 XBT + E17 GDAS sfcshp (all GTS ship reports 7 Mar 09Z-8 Mar 09Z): 69 ship reports in region during 18:22-00:19; none within 100 km of any posterior track position (closest 198 km); nearest ship to any end point >= 1,222 km"
   notes: Cheap first-pass with reachable WOD.
   eiv_per_cost: 0.0126
 - id: H165
@@ -4215,6 +4233,7 @@ hypotheses:
   info_value_score: 0.5
   cost: low
   status: ruled_out_quantitatively
+  status_note: "E17: superdarn.ca blocked; physics rule-out stands"
   notes: ''
   eiv_per_cost: 0.0
 - id: H169
@@ -4599,6 +4618,7 @@ hypotheses:
   info_value_score: 0.1
   cost: low
   status: untested
+  status_note: "E17 M2: decoded GDAS aircft/aircar dumps; 153 AMDAR/ACARS flights in 50S-25N 55-125E; flights airborne in the VIIRS/MODIS/DMSP windows listed as known-position positive controls (sat_window_flights.csv)"
   notes: Supporting.
   supporting_dataset: true
   eiv_per_cost: 0.012
@@ -4943,6 +4963,7 @@ hypotheses:
   info_value_score: 0.4
   cost: med
   status: untested
+  status_note: "E17: Movebank blocked (www.movebank.org)"
   notes: Highly unconventional; very low expected value.
   eiv_per_cost: 0.0002
 - id: H200
@@ -5031,6 +5052,7 @@ hypotheses:
   info_value_score: 0.6
   cost: med
   status: untested
+  status_note: "E17: only seismometers (GE.HMDM, GE.KAAM, IN.MNC) are on EarthScope; no open hydrophones"
   notes: ''
   eiv_per_cost: 0.0002
 - id: H204
@@ -5126,6 +5148,7 @@ hypotheses:
   info_value_score: 0.9
   cost: med
   status: untested
+  status_note: "E17: no 2014 lightning data on any reachable host (wwlln.net blocked; no open 2014 bucket)"
   notes: Novel to my knowledge.
   eiv_per_cost: 0.0006
 - id: H208

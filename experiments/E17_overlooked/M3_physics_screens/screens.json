@@ -1,0 +1,14 @@
+{
+ "impact_KE_J": 3480000000.0,
+ "impact_KE_t_TNT": 0.8317399617590823,
+ "dart_bottom_attenuation_L50m": 2.5837846182410035e-246,
+ "dart_bottom_attenuation_L500m": 2.7620124435223593e-25,
+ "dart_bottom_attenuation_L5000m": 0.003500439396667034,
+ "dart_eta_upper_bound_m": 0.00029495762407505253,
+ "dart_noise_floor_m_typical": 0.001,
+ "E_air_J": 34800000.0,
+ "ratio_to_beirut": 7.5612723796280205e-06,
+ "tec_scaled_TECU_linear": 2.268381713888406e-06,
+ "tec_scaled_TECU_sqrt": 0.0008249330361711318,
+ "tec_noise_TECU": 0.02
+}

@@ -1,0 +1,28 @@
+{
+ "n_reports_in_region_window": {
+  "drifting_buoy": 1179,
+  "AMDAR": 634,
+  "ACARS": 304,
+  "ship": 69,
+  "aircraft_other": 14,
+  "PIREP": 2,
+  "AIREP": 1
+ },
+ "n_track_reports_within_200km_of_any_path": {
+  "drifting_buoy": 12,
+  "AMDAR": 5,
+  "ship": 1
+ },
+ "max_f100_any_report": 0.1,
+ "posterior_frac_paths_within_100km_of_some_report": 0.1535,
+ "posterior_frac_within_100km_by_kind": {
+  "ship": 0.0,
+  "AMDAR": 0.0255,
+  "AIREP": 0.0,
+  "ACARS": 0.0,
+  "aircraft_other": 0.0,
+  "drifting_buoy": 0.1405
+ },
+ "endpoint_nearest_ship_km_median_over_reports": 1222.1894247298824,
+ "endpoint_frac_paths_with_ship_within_100km": 0.0
+}
