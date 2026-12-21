@@ -1,0 +1,808 @@
+# MH370 evidence registry - data sources surveyed 2026-12-21 by the data-acquisition agent.
+# accessible_from_here reflects what was actually verified from this sandbox (allowlisted network).
+# See registry/access_log.md for every probe. Local copies are hashed in data/raw/SHA256SUMS.
+datasets:
+- id: D001
+  name: Inmarsat SU logs (redacted May-2014 release, CSV transcription)
+  description: Inmarsat/DCA Malaysia 27-May-2014 signalling-unit log for 9M-MRO (BTO/BFO), transcribed to CSV by
+    BigDataMalaysia; PDF original as CNN mirror.
+  url_or_bucket: data/raw/inmarsat_*_BigDataMalaysia.csv, data/raw/flight.370.data.logs.pdf (pre-existing); github.com/BigDataMalaysia/MH370_Inmarsat
+  access_method: already in workspace; git clone
+  accessible_from_here: yes (pre-existing in data/raw; not re-verified in this survey)
+  format: CSV, PDF
+  temporal_coverage: 2014-03-07 ~00:50 to 2014-03-08 00:19:37 UTC
+  spatial_coverage: n/a (aircraft-satellite link via IOR-3F1, Perth GES)
+  provenance: primary (Inmarsat, released by Malaysia DCA); CSV is a secondary transcription
+  uncertainty_notes: BTO noise ~29-62 us (ATSB); BFO noise ~4-5 Hz plus bias; redacted fields (C/N0, power) missing
+    in this release.
+  size_estimate: ~0.4 MB
+  limitations: Redacted; the full log is D002.
+  used_by_experiments: []
+- id: D002
+  name: Full SITA/Inmarsat SU log incl. C/N0, Rx power (parquet)
+  description: 7196-row SU log, 28 columns incl. rx_power_dbm, c_no, frequency_offset_hz, burst_timing_offset_microseconds,
+    channel names, SU contents, 2014-03-07 00:51 onward (also earlier/other flights' logons on same AES).
+  url_or_bucket: https://raw.githubusercontent.com/gmkf7vfyfb-web/MH370-Revisited/HEAD/data/sita_su_log.parquet
+  access_method: raw.githubusercontent.com HTTPS GET
+  accessible_from_here: yes - downloaded to data/raw/satcom/sita_su_log_full_gmkf.parquet and opened with pandas/pyarrow
+    (7196 x 28)
+  format: Apache Parquet
+  temporal_coverage: 2014-03-07 00:51 UTC to 2014-03-08 (end of log)
+  spatial_coverage: n/a
+  provenance: secondary transcription by a 2026 GitHub project of the full Inmarsat/SITA log (the full log was published
+    with the 2018 Malaysian SIR appendices); original producer Inmarsat
+  uncertainty_notes: Transcription fidelity not independently verified against the official appendix PDF (SIR 2018
+    not reachable). Cross-check BTO/BFO rows against D001 before use.
+  size_estimate: 157 kB
+  limitations: Provenance chain undocumented in repo; treat as secondary until checked.
+  used_by_experiments: []
+- id: D003
+  name: SITA data workbook with C/N0, BTO, BFO, Rx dBm (HuggingFace)
+  description: Excel workbooks 'SITA data with CNo BTO BFO rx dBm' and 'MH370 calcs.xlsx' plus a meta-analysis PDF,
+    mirrored on HuggingFace by a researcher.
+  url_or_bucket: https://huggingface.co/datasets/peteabiome/flight-mh370-revisited-data (also peteabiome/mh370-dissertation-spreadsheets,
+    1.9 GB of xlsx)
+  access_method: huggingface.co /resolve/main/<path> (public, not gated)
+  accessible_from_here: partial - file tree listed via HF API (sizes verified); not downloaded (88-352 MB xlsx)
+  format: XLSX, CSV, PDF
+  temporal_coverage: 2014-03-07/08
+  spatial_coverage: n/a
+  provenance: secondary (researcher workbooks derived from Inmarsat/SITA log)
+  uncertainty_notes: Contains researcher annotations/calculations mixed with data.
+  size_estimate: 0.57 GB (+1.9 GB spreadsheets repo)
+  limitations: Large; spreadsheet provenance unclear.
+  used_by_experiments: []
+- id: D004
+  name: Inmarsat-3F1 (NORAD 23839) TLE, epoch 2014-03-07 23:13 UTC
+  description: Space-Track historical element set for INMARSAT 3-F1 (1996-020A) covering 7-8 Mar 2014, saved by
+    Paul Sladen in 2014 (same elements repeated 3x).
+  url_or_bucket: https://github.com/sladen/inmarsat-9m-mro (file sat23839.txt)
+  access_method: GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/sladen/inmarsat-9m-mro
+  accessible_from_here: yes - cloned; copied to data/raw/tle/inmarsat3f1_23839_sladen_20140307.txt
+  format: TLE text
+  temporal_coverage: epoch 14066.96754476 (2014-03-07T23:13:15 UTC); stated validity 2014-03-07..08
+  spatial_coverage: GEO ~64.5E, incl 1.637 deg
+  provenance: primary orbit product (USSTRATCOM/Space-Track) via secondary mirror (Sladen 2014)
+  uncertainty_notes: SGP4/TLE for GEO is typically good to a few km; Inmarsat's own ephemeris (D005) is far better
+    for BTO/BFO work (BFO is sensitive to satellite velocity at mm/s level).
+  size_estimate: 0.8 kB
+  limitations: Single epoch only.
+  used_by_experiments: []
+- id: D005
+  name: Inmarsat-3F1 position/velocity table (ATSB Jun-2014 Table 4 = Ashton et al. 2015 Table)
+  description: Satellite ECEF position (km) and velocity (km/s) at 11 key times 16:30-00:20 UTC, plus (df_sat +
+    df_AFC) BFO correction table and KLIA BTO calibration table, transcribed by P. Sladen.
+  url_or_bucket: https://github.com/sladen/inmarsat-9m-mro/tree/master/atsb (table-4-satellite-location-and-velocity-ecef.csv
+    etc.)
+  access_method: git clone (see D004)
+  accessible_from_here: yes - copied to data/raw/inmarsat3f1/atsb_jun2014_table4_*.csv, table2_bto_calibration;
+    values cross-checked against Ashton et al. Table copied in gmkf build.py (identical)
+  format: CSV
+  temporal_coverage: 2014-03-07 16:30 to 2014-03-08 00:20 UTC
+  spatial_coverage: GEO
+  provenance: primary values from Inmarsat, published by ATSB (June 2014 'MH370 Definition of Underwater Search
+    Areas') and Ashton et al. 2014; secondary transcription
+  uncertainty_notes: Positions given to 0.1 km, velocities to 1e-5 km/s; interpolation needed between epochs (Hermite
+    recommended).
+  size_estimate: 2 kB
+  limitations: Sparse (11 epochs). ATSB June 2014 PDF itself not found on allowed hosts.
+  used_by_experiments: []
+- id: D006
+  name: Inmarsat-3F1 5-minute ECEF positions (IORSatellitePositions.csv)
+  description: 5-minute satellite ECEF positions (m) and ranges to Perth GES and KLIA, 16:00-16:30 shown (file is
+    short).
+  url_or_bucket: https://raw.githubusercontent.com/pktrigg/mh370/HEAD/IORSatellitePositions.csv
+  access_method: raw.githubusercontent.com GET
+  accessible_from_here: yes - downloaded to data/raw/inmarsat3f1/IORSatellitePositions_pktrigg.csv
+  format: CSV
+  temporal_coverage: 2014-03-07 16:00-16:30 UTC (7 rows)
+  spatial_coverage: GEO
+  provenance: secondary (GitHub repo pktrigg/mh370; author and source not stated) - matches ATSB Table 4 at 16:30
+  uncertainty_notes: Source not documented.
+  size_estimate: <1 kB
+  limitations: Only 30 minutes.
+  used_by_experiments: []
+- id: D007
+  name: Derived Inmarsat-3F1 ephemerides (PAR5 / 1-s parquet / Hermite interpolation)
+  description: '(a) i3f1_ephemeris.json: PAR5 parametric ephemeris (Rydberg) 16:00-00:30 UTC, claims 58 m vs GMAT;
+    (b) inmarsat3f1_ephemeris.parquet: 1-s ECEF state 2014-03-07 00:00 to 03-08 01:00 (90001 rows), method undocumented;
+    (c) satellite-ephemeris-inmarsat.csv: Hermite interpolation of ATSB Table 4 to each SATCOM epoch.'
+  url_or_bucket: raw.githubusercontent.com/mkmyhre/mh370-analysis-tool/HEAD/src/data/i3f1_ephemeris.json ; raw.githubusercontent.com/gmkf7vfyfb-web/MH370-Revisited/HEAD/data/inmarsat3f1_ephemeris.parquet
+    ; gmkf7vfyfb-web/flight-mh370-revisited 'Claude Science Project Sep 29/engine/data/satellite-ephemeris-inmarsat.csv'
+  access_method: raw.githubusercontent.com GET
+  accessible_from_here: yes - (a),(b) downloaded to data/raw/inmarsat3f1/; (c) downloaded to scratch only (reproducible
+    from D005)
+  format: JSON, Parquet, CSV
+  temporal_coverage: 2014-03-07/08
+  spatial_coverage: GEO
+  provenance: derived (third-party models)
+  uncertainty_notes: Use only for cross-checks; regenerate own ephemeris from D005 (+D004).
+  size_estimate: 2 MB
+  limitations: (b) provenance unknown; values at 00:00 differ from ATSB 16:00 state, as expected for an inclined
+    GEO orbit.
+  used_by_experiments: []
+- id: D008
+  name: March-2014 TLEs for 120+ imaging/SAR/recon satellites (Space-Track bulk, regenerated lines)
+  description: 6574 + 2736 element sets, 1-28 Mar 2014, incl. Terra (25994), Landsat 7 (25682), Landsat 8 (39084),
+    WorldView-1/2, GeoEye-1, Pleiades-1A/B, SPOT-5/6, RADARSAT-2, TerraSAR-X, COSMO-SkyMed 1-4, THEOS, Gaofen-1,
+    Yaogan series, Flock-1, plus amateur (McCants/SeeSat) sets for some classified objects; with validation notes.
+  url_or_bucket: https://raw.githubusercontent.com/gmkf7vfyfb-web/flight-mh370-revisited/HEAD/Claude%20Science%20Project%20Sep%2029/results/satellite-coverage-2014-03/data/tle-2014-03.csv
+    (+ -extra, -missing, -nearest-offwindow, tle-validation.md)
+  access_method: raw.githubusercontent.com GET
+  accessible_from_here: 'yes - downloaded to data/raw/tle/*_gmkf.csv; parsed: 85 objects in main file, 35 in extra'
+  format: CSV with TLE line1/line2
+  temporal_coverage: 2014-02-27 to 2014-03-28
+  spatial_coverage: global (LEO)
+  provenance: 'secondary: lines regenerated from parsed fields of the Space-Track bulk export on HuggingFace (juliensimon/space-track-tle-history,
+    data/tle_2014.parquet); original producer 18th SPS/Space-Track'
+  uncertainty_notes: Angles stored float32 (<=2e-5 deg), nddot/elset/rev set to 0 - negligible for SGP4. Typical
+    SGP4 LEO error ~1 km at epoch, growing 1-3 km/day along-track.
+  size_estimate: 5.3 MB
+  limitations: Does NOT include the weather/science satellites requested (Suomi NPP 37849, Aqua 27424, NOAA-15/18/19,
+    MetOp-A/B, DMSP F15-F19, CALIPSO, CloudSat, Jason-2, SARAL, CryoSat-2, GPM, FY-3). Only Terra and Landsat 8
+    of the requested list are present.
+  used_by_experiments: []
+- id: D009
+  name: Space-Track full TLE history 1959-2026 (HuggingFace mirror, gated)
+  description: Yearly parquet files of all Space-Track GP element sets; tle_2014.parquet would supply every requested
+    satellite (SNPP, Aqua, Terra, NOAA-15/18/19, MetOp-A/B, DMSP, CALIPSO, CloudSat, Jason-2, SARAL, CryoSat-2,
+    GPM, FY-3, Inmarsat-3F1) for 7-8 Mar 2014.
+  url_or_bucket: https://huggingface.co/datasets/juliensimon/space-track-tle-history (data/tle_2014.parquet)
+  access_method: HF authenticated download (dataset gating = 'auto' -> free HF account + accepted terms + HF token)
+  accessible_from_here: no - API lists files but /resolve and paths-info return 'Access to dataset ... is restricted.
+    You must have access to it and be authenticated'
+  format: Parquet
+  temporal_coverage: 1959-2026
+  spatial_coverage: global
+  provenance: secondary mirror of primary Space-Track data (CC-BY-4.0 per card)
+  uncertainty_notes: As for Space-Track TLEs.
+  size_estimate: unknown (2014 file probably 100s of MB)
+  limitations: Needs a user-provided HF token (HF_TOKEN). This is the single highest-value unlock for item 1.
+  used_by_experiments: []
+- id: D010
+  name: GridSat-B1 geostationary IR/VIS/WV climate grids (incl. Meteosat-7 IODC, MTSAT-2)
+  description: 3-hourly, 0.07 deg global (70S-70N) ISCCP-B1-derived IR window (11 um), IR water vapour, visible;
+    satellite-ID field shows which GEO contributed. Covers Andaman Sea and the whole 7th arc.
+  url_or_bucket: s3://noaa-cdr-gridsat-b1-pds/data/2014/GRIDSAT-B1.2014.03.07.{00..21}.v02r01.nc ; listing https://noaa-cdr-gridsat-b1-pds.s3.amazonaws.com/?list-type=2&prefix=data/2014/GRIDSAT-B1.2014.03.07
+  access_method: anonymous HTTPS GET https://noaa-cdr-gridsat-b1-pds.s3.amazonaws.com/<key>
+  accessible_from_here: yes - listed all 8 files for 2014-03-07 (e.g. ...2014.03.07.18.v02r01.nc 35,610,438 B);
+    range-read header = HDF5/netCDF4
+  format: netCDF4
+  temporal_coverage: 1980-2026, 3-hourly (00,03,...,21 UTC)
+  spatial_coverage: global 70S-70N
+  provenance: primary-derived CDR (NOAA NCEI, Knapp et al.)
+  uncertainty_notes: 3-hourly snapshots only (16:00-00:19 flight covered by 18, 21, 00 UTC slots); 8-km nominal
+    IR resolution remapped; contrails rarely resolvable.
+  size_estimate: 30-55 MB per file; ~0.3 GB/day
+  limitations: No 15/30-min native Meteosat-7/MTSAT-2 data.
+  used_by_experiments: []
+- id: D011
+  name: ISCCP-H cloud properties (HXG 0.1 deg pixel-level, HGG/HGH/HGM gridded)
+  description: '3-hourly ISCCP-H products built from GEO (Meteosat-7, MTSAT-2) and AVHRR radiances: cloud mask,
+    cloud-top pressure/temperature, optical depth.'
+  url_or_bucket: s3://noaa-cdr-cloud-properties-isccp-pds/data/isccp/{hxg,hgg,hgh,hgm}/201403/ (e.g. data/isccp/hxg/201403/ISCCP.HXG.v01r00.GLOBAL.2014.03.07.1800.GPC.10KM.CS1120211232.EQ0.10.nc);
+    also data/isccp-basic/
+  access_method: anonymous S3 HTTPS
+  accessible_from_here: yes - listed HXG 2014-03-07 18:00 and HGG 2014-03 files (HGG ~16 MB)
+  format: netCDF4
+  temporal_coverage: 1983-2017+, 3-hourly
+  spatial_coverage: global
+  provenance: derived CDR (NOAA NCEI ISCCP-H)
+  uncertainty_notes: Retrieval-level cloud products; night-time optical depth not available.
+  size_estimate: HGG ~16 MB/3h; HXG larger
+  limitations: 3-hourly.
+  used_by_experiments: []
+- id: D012
+  name: PATMOS-x AVHRR radiances & clouds v6 (per-satellite daily asc/des 0.1 deg)
+  description: AVHRR channels 1-5 reflectance/brightness temperature and cloud products gridded per orbit node;
+    available 2014-03-07 for NOAA-18, NOAA-19, MetOp-A, MetOp-B (asc + des). Not available for NOAA-15/16, Aqua,
+    Terra, SNPP in this bucket.
+  url_or_bucket: s3://noaa-cdr-patmosx-radiances-and-clouds-pds/data/2014/patmosx_v06r00_{NOAA-18,NOAA-19,METOP-A,METOP-B}_{asc,des}_d20140307_c20210702.nc
+  access_method: anonymous S3 HTTPS
+  accessible_from_here: yes - listed all 8 files for 2014-03-07 (482-575 MB each); header = HDF5
+  format: netCDF4
+  temporal_coverage: 1981-present, daily per satellite/node
+  spatial_coverage: global 0.1 deg
+  provenance: derived CDR from AVHRR GAC (NOAA/UW-CIMSS)
+  uncertainty_notes: Each grid cell holds one overpass per node; scan time variable needed to match to flight timeline.
+    GAC 4-km sampling.
+  size_estimate: ~4 GB for 7-Mar (8 files); same for 8-Mar
+  limitations: Large; not raw L1b (no AVHRR L1b/HRPT/LAC on allowed hosts).
+  used_by_experiments: []
+- id: D013
+  name: CMORPH v1.0 CDR precipitation (30-min, 8 km)
+  description: Satellite-blended precipitation, 60S-60N, half-hourly 8 km; also hourly/daily 0.25 deg.
+  url_or_bucket: s3://noaa-cdr-precip-cmorph-pds/data/30min/8km/2014/03/07/CMORPH_V1.0_ADJ_8km-30min_20140307HH.nc
+  access_method: anonymous S3 HTTPS
+  accessible_from_here: yes - listed 2014-03-07 hourly files (~1.44 MB each), header = HDF5
+  format: netCDF4
+  temporal_coverage: 1998-present
+  spatial_coverage: 60S-60N
+  provenance: derived CDR (NOAA CPC)
+  uncertainty_notes: Microwave-morphed; weak drizzle missed.
+  size_estimate: ~35 MB/day
+  limitations: Not cloud imagery. (GPCP daily, PERSIANN also in noaa-cdr-precip-* buckets.)
+  used_by_experiments: []
+- id: D014
+  name: ERA5 hourly reanalysis (NCAR copy) - pressure levels, surface, vertical integrals
+  description: 'ERA5 0.25 deg hourly: e5.oper.an.pl (pressure levels), e5.oper.an.sfc, e5.oper.an.vinteg, e5.oper.fc.sfc.*,
+    invariant.'
+  url_or_bucket: s3://nsf-ncar-era5/e5.oper.an.pl/201403/ (and e5.oper.an.sfc/201403/, ...)
+  access_method: anonymous S3 HTTPS
+  accessible_from_here: yes - already known; top-level prefixes re-listed this session. No wave stream in this bucket.
+  format: netCDF4
+  temporal_coverage: 1940-present hourly
+  spatial_coverage: global 0.25 deg
+  provenance: derived reanalysis (ECMWF/Copernicus; NCAR RDA ds633.0)
+  uncertainty_notes: Upper-level wind error ~2-3 m/s typical over SIO.
+  size_estimate: ~GBs per variable-month
+  limitations: No ocean waves/Stokes drift (see D016).
+  used_by_experiments: []
+- id: D015
+  name: ARCO-ERA5 (Google) analysis-ready zarr incl. ocean waves, Stokes drift, SST
+  description: Full ERA5 1h 0.25 deg zarr with 277 variables incl. u/v/temperature on 37 levels, 10 m wind, sea_surface_temperature,
+    significant_height_of_combined_wind_waves_and_swell, mean_wave_direction, u/v_component_stokes_drift, total_cloud_cover;
+    model-level store also present.
+  url_or_bucket: gs://gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3 (https://storage.googleapis.com/gcp-public-data-arco-era5/...)
+  access_method: anonymous GCS (xarray.open_zarr with gcsfs anon, or HTTPS per chunk); listing via storage.googleapis.com/storage/v1/b/gcp-public-data-arco-era5/o
+  accessible_from_here: 'yes - variable list enumerated (277 vars); .zattrs read: valid_time 1940-01-01 to 2026-09-30'
+  format: Zarr v2
+  temporal_coverage: 1940-2026 hourly
+  spatial_coverage: global 0.25 deg
+  provenance: derived reanalysis (ECMWF ERA5; Google ARCO)
+  uncertainty_notes: Wave/Stokes fields at 0.5 deg native wave grid regridded.
+  size_estimate: petabyte store; MH370 subset (Mar-Jul 2014, SIO, 10 vars) ~ few GB
+  limitations: Needs zarr/gcsfs (pip installable).
+  used_by_experiments: []
+- id: D016
+  name: NOAA OISST v2.1 daily SST
+  description: Daily 0.25 deg optimum-interpolation SST (AVHRR-based) with anomaly and ice.
+  url_or_bucket: s3://noaa-cdr-sea-surface-temp-optimum-interpolation-pds/data/v2.1/avhrr/201403/oisst-avhrr-v02r01.201403DD.nc
+  access_method: anonymous S3 HTTPS
+  accessible_from_here: yes - downloaded 2014-03-07 and 03-08 to data/raw/ocean/oisst/ (1.66 MB each)
+  format: netCDF4
+  temporal_coverage: 1981-09 to present daily
+  spatial_coverage: global 0.25 deg
+  provenance: derived CDR (NOAA NCEI)
+  uncertainty_notes: ~0.3-0.5 K vs buoys.
+  size_estimate: 1.7 MB/day
+  limitations: Daily, smoothed.
+  used_by_experiments: []
+- id: D017
+  name: SeaFlux OSB CDR (WHOI) 3-hourly SST/turbulent fluxes
+  description: SEAFLUX-OSB-CDR v2 daily files with 3-hourly SST and surface fluxes, 0.25 deg.
+  url_or_bucket: s3://noaa-cdr-sea-surface-temp-whoi-pds/data/2014/SEAFLUX-OSB-CDR_V02R00_SST_D20140307_C20160824.nc
+  access_method: anonymous S3 HTTPS
+  accessible_from_here: yes - listed 2014 files (~14 MB/day), header = HDF5
+  format: netCDF4
+  temporal_coverage: 1988-2021
+  spatial_coverage: global ocean
+  provenance: derived CDR (WHOI/NOAA)
+  uncertainty_notes: Not verified in detail.
+  size_estimate: 14 MB/day
+  limitations: Secondary need.
+  used_by_experiments: []
+- id: D018
+  name: MUR SST (JPL) analysis-ready zarr on AWS
+  description: 1 km daily multi-scale ultra-high-resolution SST, zarr.
+  url_or_bucket: s3://mur-sst/zarr-v1/ (analysed_sst, analysis_error, mask, sea_ice_fraction)
+  access_method: anonymous S3 (zarr)
+  accessible_from_here: partial - listed zarr-v1 store and .zattrs; time range for 2014 not verified (attrs show
+    last granule 2020-01-16)
+  format: Zarr
+  temporal_coverage: 2002-06 to 2020-01 (expected)
+  spatial_coverage: global 0.01 deg
+  provenance: derived (NASA JPL MUR L4)
+  uncertainty_notes: Interpolated; check time index before use.
+  size_estimate: TB store
+  limitations: Not verified for March 2014.
+  used_by_experiments: []
+- id: D019
+  name: Argo profiles (GDAC sandbox mirror) - Indian Ocean daily geo files
+  description: Daily multi-float profile files for the Indian Ocean plus per-DAC float files.
+  url_or_bucket: s3://argo-gdac-sandbox/pub/geo/indian_ocean/2014/03/201403DD_prof.nc ; per-float under pub/dac/
+  access_method: anonymous S3 HTTPS
+  accessible_from_here: yes - downloaded 20140307 and 20140308 Indian Ocean files to data/raw/ocean/argo/ (4.0,
+    5.3 MB)
+  format: netCDF (Argo format)
+  temporal_coverage: 1997-present
+  spatial_coverage: Indian Ocean
+  provenance: primary in-situ (Argo, via GDAC)
+  uncertainty_notes: Use QC flags; real-time vs delayed-mode mix.
+  size_estimate: ~4-5 MB/day
+  limitations: Profiles every 10 days per float; sparse.
+  used_by_experiments: []
+- id: D020
+  name: World Ocean Database 2014 (CTD, XBT, profiling float, drifting buoy, moored buoy)
+  description: WOD yearly ragged-array files by instrument type.
+  url_or_bucket: s3://noaa-wod-pds/2014/wod_{ctd,xbt,pfl,drb,mrb,apb,osd,gld}_2014.nc
+  access_method: anonymous S3 HTTPS
+  accessible_from_here: yes - listed (e.g. wod_drb_2014.nc 138 MB, wod_xbt_2014.nc 445 MB, wod_pfl_2014.nc 2.16
+    GB)
+  format: netCDF ragged array
+  temporal_coverage: '2014'
+  spatial_coverage: global
+  provenance: primary in-situ compiled by NOAA NCEI
+  uncertainty_notes: Standard WOD QC flags.
+  size_estimate: 7 GB total for 2014
+  limitations: Need subsetting locally.
+  used_by_experiments: []
+- id: D021
+  name: Global Drifter Program hourly dataset v2.01 (NOAA/AOML, Elipot et al.)
+  description: Hourly positions, velocities, SST of SVP drifters 1979-2023 (ragged array), incl. drogue status -
+    the key validation set for MH370 debris-drift / windage models.
+  url_or_bucket: s3://noaa-oar-hourly-gdp-pds/latest/gdp-v2.01.1.{nc,parquet,zarr/} ; ncei/gdp_hourly.nc ; experimental/gdp6h_ragged_sep23.zarr
+  access_method: anonymous S3 HTTPS (zarr allows partial reads)
+  accessible_from_here: yes - listed; README read (gdp-v2.01.1.nc 15.8 GB, parquet 8.2 GB, zarr store available)
+  format: netCDF4 / Parquet / Zarr
+  temporal_coverage: 1979-2023
+  spatial_coverage: global
+  provenance: primary in-situ (NOAA GDP), processed by Univ. Miami/AOML
+  uncertainty_notes: Undrogued drifters have different windage (~1%); check drogue flag.
+  size_estimate: 8-16 GB full; zarr subset small
+  limitations: 6-hourly QC'd ERDDAP (erddap.aoml.noaa.gov) blocked; use this.
+  used_by_experiments: []
+- id: D022
+  name: Weather station hourly obs (NOAA ISD) incl. Cocos (Keeling) and Christmas Island
+  description: Integrated Surface Database hourly synoptic/METAR obs; e.g. data/2014/969960-99999-2014.gz (Cocos),
+    969950-99999-2014.gz (Christmas Is.); also GHCN-D and GSOD buckets.
+  url_or_bucket: s3://noaa-isd-pds/data/2014/ (isd-history.csv for station list); s3://noaa-ghcn-pds ; s3://noaa-gsod-pds
+  access_method: anonymous S3 HTTPS
+  accessible_from_here: yes - listed Cocos/Christmas 2014 files (510-690 kB)
+  format: ISD fixed-width gz
+  temporal_coverage: '2014'
+  spatial_coverage: station points (Andaman/Sumatra/WA/islands)
+  provenance: primary in-situ (NOAA NCEI)
+  uncertainty_notes: Standard.
+  size_estimate: <1 MB/station-year
+  limitations: Point data; useful for weather context and ERA5 validation.
+  used_by_experiments: []
+- id: D023
+  name: Landsat 7/8 Collection-1 scenes (Google Cloud public mirror) + scene index
+  description: 'L1 GeoTIFF scenes. Filtered index 6-15 Mar 2014: NO open-ocean scenes in 0-45S/80-110E (only Java/Sumatra
+    coast, path 120 & 127, 7-8 Mar). Andaman/Malacca/Gulf of Thailand: L8 path 127 rows 49-60 on 2014-03-08 03:25-03:30
+    UTC (covers Gulf of Thailand/east Malay Peninsula, close to IGARI 6.94N 103.58E), L7 path 128 on 03-07, L8 path
+    134 (Andaman Sea 91-94E, 9-17N) on 03-09.'
+  url_or_bucket: gs://gcp-public-data-landsat/LC08/01/PPP/RRR/<PRODUCT_ID>/ ; index https://storage.googleapis.com/gcp-public-data-landsat/index.csv.gz
+    ; alt mirror gs://earthengine-public/landsat/
+  access_method: anonymous GCS HTTPS
+  accessible_from_here: yes - streamed full index (767 MB gz), filtered; subset saved to data/derived/landsat_scenes_20140306-15_mh370_regions.csv
+    (148 scenes)
+  format: GeoTIFF + MTL
+  temporal_coverage: 1972-2021 (Collection 1 frozen 2022-01)
+  spatial_coverage: land/coastal WRS-2 scenes
+  provenance: primary (USGS Landsat)
+  uncertainty_notes: 15-30 m; daytime only (~03 UTC local morning).
+  size_estimate: ~1 GB per L8 scene
+  limitations: Landsat does not image open ocean; daytime only. usgs-landsat (AWS) is requester-pays (AccessDenied
+    anonymously).
+  used_by_experiments: []
+- id: D024
+  name: MH370 search bathymetry & sonar mosaics (Geoscience Australia via AusSeabed public bucket)
+  description: 'L3: 150 m bathymetry of the 2014-17 search (bathymetry_150m_all_3857.tif, 280 MB); Fugro AUV 5 m
+    (1.17 GB), Fugro deep-tow 5 m (5.38 GB), Go Phoenix SAS 5 m (0.85 GB) WGS84 GeoTIFFs. L2: raw/processed shipborne
+    multibeam (GA-4421 ''Equator'', 20140006S ''GP1483'' 7z = 320 GB, 20140019S/20150001S ''GP-1500'').'
+  url_or_bucket: s3://ausseabed-public-bathymetry/L3/4421-30_mh370_2017_eCat100315/bathymetry_150m_all_3857.tif
+    ; L3/Fugro_AUV_5m/ ; L3/Fugro_DT_5m/ ; L3/GoPhoenix_SAS_5m/ ; L2/GA-4421_MH370Search_Equator/ ; L2/20140006S_MH370WreckageSearchShipborneAustralia_GP1483/
+  access_method: anonymous S3 HTTPS (range reads / COG)
+  accessible_from_here: yes - listed all prefixes with sizes; range-read first 64 kB of the 150 m GeoTIFF (valid
+    little-endian TIFF)
+  format: GeoTIFF (L3), CARIS HIPS/7z (L2)
+  temporal_coverage: survey 2014-2017
+  spatial_coverage: 7th arc search area ~25-40S, 85-105E
+  provenance: primary (Geoscience Australia / Fugro / Phoenix International for ATSB)
+  uncertainty_notes: 5 m mosaics are sonar-derived products; coverage gaps exist (see ATSB 2017 Ops report).
+  size_estimate: L3 ~7.7 GB; L2 >330 GB
+  limitations: Ocean Infinity 2018/2025-26 data not public. GA portals (marine.ga.gov.au, ecat.ga.gov.au) blocked.
+  used_by_experiments: []
+- id: D025
+  name: 'Seismic waveforms 8 Mar 2014 (mirrored miniSEED): II.DGAR, G.AIS, II.COCO, 3E temp. network'
+  description: II.DGAR (Diego Garcia) BH1/BH2/BHZ 00:10-02:10 UTC; G.AIS (Amsterdam Is.) BHZ full day; II.COCO (Cocos)
+    BHZ full day 40 Hz; 3E.{COLR,DARY,FORE,NPRK,OLIV}..HHZ 00:00-03:00 100 Hz; with StationXML/RESP.
+  url_or_bucket: https://raw.githubusercontent.com/gmkf7vfyfb-web/flight-mh370-revisited/HEAD/Dec%2017%20to%20Claude/reference-inputs/seismology/
+  access_method: raw.githubusercontent.com GET
+  accessible_from_here: yes - downloaded to data/raw/seismic/; read with ObsPy (ids/times/sample rates verified)
+  format: miniSEED, StationXML, RESP
+  temporal_coverage: 2014-03-07T23:59 to 2014-03-09T00:01 (varies by station)
+  spatial_coverage: Indian Ocean island stations + Western Australia
+  provenance: primary waveforms (IRIS/IDA, GEOSCOPE, FDSN) via secondary mirror
+  uncertainty_notes: Mirror integrity not checksum-verified against IRIS (blocked).
+  size_estimate: 23 MB
+  limitations: Only 4 station sets; IRIS/GEOFON/ORFEUS services blocked here.
+  used_by_experiments: []
+- id: D026
+  name: FDSN waveform services (IRIS, GEOFON, ORFEUS, IPGP, AusPass, USGS)
+  description: Primary seismic archives for any station in the region (e.g. II, IU, GE, G, AU networks).
+  url_or_bucket: service.iris.edu, ds.iris.edu, geofon.gfz-potsdam.de, orfeus-eu.org, ws.ipgp.fr, earthquake.usgs.gov
+  access_method: FDSN web services
+  accessible_from_here: no - proxy rejects (HTTP 403 connect_rejected)
+  format: miniSEED
+  temporal_coverage: '2014'
+  spatial_coverage: global
+  provenance: primary
+  uncertainty_notes: '-'
+  size_estimate: '-'
+  limitations: Allowlisting service.iris.edu would unlock most island stations.
+  used_by_experiments: []
+- id: D027
+  name: Hydroacoustic data (CTBTO IMS HA01 Cape Leeuwin, HA08 Diego Garcia; Curtin/IMOS RCS loggers)
+  description: Raw IMS hydrophone data are not public; Curtin CMST 2014 analysis and IMOS passive-acoustic loggers
+    analysed in Royer/Kadri papers. Only digitised/derived products are on GitHub (royer2016 spectrogram bands,
+    cmst2014_digitised_traces, picks_all, IMOS wav snippets imos-3250.wav / imos-3315.wav in grp06/mh370-atlas).
+  url_or_bucket: github.com/gmkf7vfyfb-web/MH370-Revisited data/hydroacoustics/ ; github.com/grp06/mh370-atlas public/media/imos-*.wav
+    ; cmst.curtin.edu.au (blocked) ; ctbto.org (blocked)
+  access_method: git clone (derived only)
+  accessible_from_here: partial - derived/digitised files listed on GitHub; primary data not available
+  format: parquet/csv/wav
+  temporal_coverage: 2014-03-08 00:00-02:00 UTC window
+  spatial_coverage: Indian Ocean basin
+  provenance: primary data restricted (CTBTO/IMOS); available items are derived by third parties
+  uncertainty_notes: Digitised-from-figure values carry digitisation error.
+  size_estimate: small
+  limitations: Request IMS data via CTBTO vDEC; IMOS data via AODN (not reachable).
+  used_by_experiments: []
+- id: D028
+  name: Factual Information - Safety Investigation for MH370 (Malaysia ICAO Annex 13 team, 8 Mar 2015)
+  description: 585-page factual report incl. radar narrative, ACARS, fuel, appendices.
+  url_or_bucket: 'https://raw.githubusercontent.com/cnbeining/MH370-Factual-Information-Reading-Instruction/HEAD/FactualInformation.pdf
+    (identical-content copy: huming0618/mh370-data sources/mot_factual.pdf)'
+  access_method: raw.githubusercontent.com GET
+  accessible_from_here: yes - data/raw/docs/factual_information_2015.pdf (8.4 MB, 585 pp)
+  format: PDF
+  temporal_coverage: published 2015-03-08
+  spatial_coverage: n/a
+  provenance: primary (Malaysian MOT investigation team)
+  uncertainty_notes: '-'
+  size_estimate: 8.4 MB
+  limitations: Not the 2018 SIR.
+  used_by_experiments: []
+- id: D029
+  name: Safety Investigation Report MH370 (Malaysian ICAO Annex 13 team, 2 Jul 2018) + appendices
+  description: Final report incl. full SATCOM log appendix and radar figures.
+  url_or_bucket: mh370.gov.my / mot.gov.my (official) - both blocked; no GitHub/HF/S3 mirror found (code + repo
+    search)
+  access_method: none found
+  accessible_from_here: 'no'
+  format: PDF
+  temporal_coverage: published 2018-07-02
+  spatial_coverage: n/a
+  provenance: primary
+  uncertainty_notes: '-'
+  size_estimate: ~1500 pp
+  limitations: Allowlist mh370.gov.my or mot.gov.my to obtain.
+  used_by_experiments: []
+- id: D030
+  name: ATSB - The Operational Search for MH370 (3 Oct 2017)
+  description: 440-page final ATSB search report (radar summary, search coverage, drift, debris).
+  url_or_bucket: https://raw.githubusercontent.com/pktrigg/mh370/HEAD/operational-search-for-mh370_final_3oct2017.pdf
+    (also mkmyhre/mh370-analysis-tool src/data/)
+  access_method: raw.githubusercontent.com GET
+  accessible_from_here: yes - data/raw/docs/atsb_operational_search_2017.pdf (41.7 MB, 440 pp)
+  format: PDF
+  temporal_coverage: published 2017-10-03
+  spatial_coverage: n/a
+  provenance: primary (ATSB)
+  uncertainty_notes: '-'
+  size_estimate: 41.7 MB
+  limitations: '-'
+  used_by_experiments: []
+- id: D031
+  name: ATSB - MH370 Definition of Underwater Search Areas / Flight Path Analysis Update (30 Jul 2015)
+  description: 64-page ATSB update (search-area definition, BTO/BFO, end-of-flight).
+  url_or_bucket: https://raw.githubusercontent.com/mkmyhre/mh370-analysis-tool/HEAD/src/data/ae2014054_mh370__search_areas_30jul2015%20(1).pdf
+  access_method: raw.githubusercontent.com GET
+  accessible_from_here: yes - data/raw/docs/atsb_search_areas_30jul2015.pdf (8.0 MB, 64 pp)
+  format: PDF
+  temporal_coverage: published 2015-07-30
+  spatial_coverage: n/a
+  provenance: primary (ATSB)
+  uncertainty_notes: '-'
+  size_estimate: 8 MB
+  limitations: June 2014, Aug 2014 and Dec 2015 editions and the 2016 First Principles Review NOT found on allowed
+    hosts (atsb.gov.au blocked).
+  used_by_experiments: []
+- id: D032
+  name: 'ATSB factsheets: Considerations on defining the search area (26 May 2014); BTO characteristics (23 Dec
+    2014)'
+  description: Short ATSB factsheets.
+  url_or_bucket: https://raw.githubusercontent.com/pktrigg/mh370/HEAD/MH370_Considerations%20on%20defining_FactSheet.pdf
+    ; .../mh370_burst_timing_offset_dec2014.pdf
+  access_method: raw.githubusercontent.com GET
+  accessible_from_here: yes - data/raw/docs/atsb_considerations_factsheet.pdf (5 pp), atsb_bto_dec2014.pdf (4 pp)
+  format: PDF
+  temporal_coverage: '2014'
+  spatial_coverage: n/a
+  provenance: primary (ATSB)
+  uncertainty_notes: '-'
+  size_estimate: 2.2 MB
+  limitations: '-'
+  used_by_experiments: []
+- id: D033
+  name: ATSB - MH370 Search and debris examination update (2 Nov 2016)
+  description: 27-page debris examination update (flaperon/flap, trailing-edge damage, end-of-flight).
+  url_or_bucket: https://raw.githubusercontent.com/pktrigg/mh370/HEAD/ae-2014-054_debris-update_2nov2016.pdf
+  access_method: raw.githubusercontent.com GET
+  accessible_from_here: yes - data/raw/docs/atsb_debris_update_2nov2016.pdf (3.0 MB, 27 pp)
+  format: PDF
+  temporal_coverage: '2016-11-02'
+  spatial_coverage: n/a
+  provenance: primary (ATSB)
+  uncertainty_notes: '-'
+  size_estimate: 3 MB
+  limitations: Individual ATSB debris examination reports (per item) not found.
+  used_by_experiments: []
+- id: D034
+  name: DSTG - Bayesian Methods in the Search for MH370 (Davey, Gordon, Holland, Rutten, Williams; Springer 2016)
+    + 3 Dec 2015 report
+  description: Open-access book (124 pp) and earlier 128-page DSTG report; BTO/BFO models, radar prior at 18:01,
+    particle filter, posterior.
+  url_or_bucket: https://raw.githubusercontent.com/pktrigg/mh370/HEAD/978-981-10-0379-0.pdf ; gmkf7vfyfb-web/flight-mh370-revisited
+    'Archive Sep 29 loose files/downloads/MH370/Bayesian_Methods_MH370_Search_3Dec2015.pdf'
+  access_method: raw.githubusercontent.com GET
+  accessible_from_here: yes - data/raw/docs/dstg_bayesian_methods_2016.pdf (6.9 MB, 124 pp), dstg_bayesian_methods_3dec2015.pdf
+    (9.2 MB, 128 pp)
+  format: PDF
+  temporal_coverage: 2015-2016
+  spatial_coverage: n/a
+  provenance: primary (DSTG)
+  uncertainty_notes: '-'
+  size_estimate: 16 MB
+  limitations: Radar 10-s series referenced but not published.
+  used_by_experiments: []
+- id: D035
+  name: Ashton et al., 'The Search for MH370', J. Navigation 68(1):1-22 (Inmarsat; CC-BY)
+  description: Inmarsat BTO/BFO methodology paper with satellite state table and last radar position (18:22 UTC
+    near MEKAR N06 30 E096 30).
+  url_or_bucket: https://raw.githubusercontent.com/pktrigg/mh370/HEAD/the-search-for-mh370.pdf ; doi:10.1017/S037346331400068X
+    (doi.org redirects to cambridge.org, which is blocked)
+  access_method: raw.githubusercontent.com GET
+  accessible_from_here: yes - data/raw/docs/ashton_jnav_2014.pdf (1.3 MB, 22 pp)
+  format: PDF
+  temporal_coverage: '2014'
+  spatial_coverage: n/a
+  provenance: primary (Inmarsat authors)
+  uncertainty_notes: '-'
+  size_estimate: 1.3 MB
+  limitations: '-'
+  used_by_experiments: []
+- id: D036
+  name: CSIRO - The search for MH370 and ocean surface drift, Part III (Griffin & Oke, 26 Jun 2017)
+  description: CSIRO drift report EP174155 (32 pp).
+  url_or_bucket: gmkf7vfyfb-web/flight-mh370-revisited 'Archive ISO Pre Sept 28/.../pleiades-bran2016-forward-inversion/paper/csiro-ocean-drift-part-iii.pdf'
+    via raw.githubusercontent.com
+  access_method: raw.githubusercontent.com GET
+  accessible_from_here: yes - data/raw/docs/csiro_drift_part3.pdf (1.9 MB)
+  format: PDF
+  temporal_coverage: '2017'
+  spatial_coverage: n/a
+  provenance: primary (CSIRO for ATSB)
+  uncertainty_notes: '-'
+  size_estimate: 1.9 MB
+  limitations: Parts I (Dec 2016) and II (Apr 2017) and the Part IV/flaperon tests not found.
+  used_by_experiments: []
+- id: D037
+  name: Holland, 'MH370 Burst Frequency Offset Analysis and Implications on Descent Rate at End-of-Flight' (DSTG,
+    arXiv:1702.02432)
+  description: 10-page paper on final BFOs (00:19:29, 00:19:37).
+  url_or_bucket: https://arxiv.org/pdf/1702.02432 (verified 200) ; also pktrigg/mh370 1702.02432.pdf
+  access_method: raw.githubusercontent.com GET
+  accessible_from_here: yes - data/raw/docs/holland_bfo_descent_arxiv1702.02432.pdf (2.0 MB)
+  format: PDF
+  temporal_coverage: 2017-2018
+  spatial_coverage: n/a
+  provenance: primary (DSTG author)
+  uncertainty_notes: '-'
+  size_estimate: 2 MB
+  limitations: '-'
+  used_by_experiments: []
+- id: D038
+  name: Published radar fixes table (extracted from primary documents)
+  description: 'Times and published positions: 17:21:13 last SSR (~3.2 NM after IGARI); 17:52:35 last KL ATCC PSR
+    (south of Penang); 18:01:49 end of DSTG 10-s military series; 18:02:59 over Pulau Perak; 18:22:12 last military
+    PSR ~10 NM beyond MEKAR on N571 (Factual 2015; ATSB 2017); Ashton 2014: 18:22 near MEKAR at N06 30 E096 30.'
+  url_or_bucket: 'data/raw/radar/published_radar_fixes.csv (built in this survey) ; sladen/inmarsat-9m-mro radar/README
+    (Lido-hotel slide captions: 02:02H Perak Is. 279R 89 nm, 02:22H 295R 200 nm from Butterworth AB)'
+  access_method: local file
+  accessible_from_here: 'yes'
+  format: CSV
+  temporal_coverage: 2014-03-07 17:21-18:22 UTC
+  spatial_coverage: Gulf of Thailand - Malacca Strait - Andaman Sea
+  provenance: derived from primary documents (quotations); one numeric position (Ashton)
+  uncertainty_notes: 'Ashton position given only to whole arc-minutes; the 18:22 fix is a long-range PSR return
+    (DSTG: likely poor accuracy, not used quantitatively).'
+  size_estimate: 2 kB
+  limitations: 'The military radar lat/lon series is not public. Third-party coordinate guesses exist (e.g. MH370-Revisited
+    data/mh370_radar.csv: r1822 6.5779N 96.341E; r1801 5.624829N 99.048157E) - unsourced, not adopted.'
+  used_by_experiments: []
+- id: D039
+  name: Pre-diversion ADS-B / FR24 track of MH370 (Sladen compilation)
+  description: Combined ADS-B positions from FlightRadar24, FlightAware, Planefinder, RadarBox for 16:42-17:21 UTC.
+  url_or_bucket: https://github.com/sladen/inmarsat-9m-mro/tree/master/ads-b
+  access_method: git clone
+  accessible_from_here: yes - data/raw/adsb/sladen_all-combined.csv, fr24-time-ads-b-extracted.json, README
+  format: CSV, JSON
+  temporal_coverage: 2014-03-07 16:42-17:21 UTC
+  spatial_coverage: KLIA to IGARI
+  provenance: secondary (commercial ADS-B aggregators scraped 2014)
+  uncertainty_notes: Aggregator timestamps/positions may be interpolated; see README.
+  size_estimate: 20 kB
+  limitations: No data after transponder loss.
+  used_by_experiments: []
+- id: D040
+  name: MH370 debris finds table (third-party compilation)
+  description: Debris items with discovery dates, coordinates, official classification.
+  url_or_bucket: https://raw.githubusercontent.com/gmkf7vfyfb-web/MH370-Revisited/HEAD/data/debris_finds.csv
+  access_method: raw.githubusercontent.com GET
+  accessible_from_here: yes - data/raw/docs/debris_finds_gmkf.csv
+  format: CSV
+  temporal_coverage: 2015-2017 finds
+  spatial_coverage: western Indian Ocean shores
+  provenance: secondary compilation (cites Malaysia/ATSB item numbers)
+  uncertainty_notes: Verify against ATSB/Malaysia debris reports.
+  size_estimate: 9 kB
+  limitations: Secondary.
+  used_by_experiments: []
+- id: D041
+  name: MODIS L1B/L2 and VIIRS SDR/DNB (NASA LAADS DAAC)
+  description: 'Relevant granules identified by others: VIIRS 18:54 UTC and MODIS 19:05/19:10 UTC 7 Mar 2014 night
+    passes (lilani-dk/mh370-contrail-test data/night-granules.txt); need Earthdata token.'
+  url_or_bucket: ladsweb.modaps.eosdis.nasa.gov (+ urs.earthdata.nasa.gov); s3://modis-pds (AccessDenied; 2017+
+    only); s3://noaa-nesdis-snpp-pds (no 2014)
+  access_method: Earthdata-token HTTPS
+  accessible_from_here: no - LAADS and URS hosts blocked by proxy; no AWS/GCS mirror of 2014 MODIS/VIIRS found
+  format: HDF4/HDF5/netCDF4
+  temporal_coverage: 2000-/2012-
+  spatial_coverage: global swaths
+  provenance: primary (NASA)
+  uncertainty_notes: '-'
+  size_estimate: ~2 GB for the relevant 36 granules
+  limitations: Allowlist ladsweb.modaps.eosdis.nasa.gov + urs.earthdata.nasa.gov and provide an Earthdata token.
+  used_by_experiments: []
+- id: D042
+  name: Native Meteosat-7 (IODC) and MTSAT-2 full-resolution imagery; NOAA CLASS AVHRR L1b; GIBS tiles
+  description: High-cadence GEO imagery (30 min Meteosat-7 at 57E; hourly MTSAT-2 at 145E) and AVHRR HRPT/GAC L1b.
+  url_or_bucket: data.eumetsat.int, www.eumetsat.int, www.jma.go.jp, www.avl.class.noaa.gov, gibs.earthdata.nasa.gov
+  access_method: portal/API
+  accessible_from_here: no - all blocked; only GridSat-B1/ISCCP (3-hourly) and PATMOS-x reachable
+  format: various
+  temporal_coverage: '2014'
+  spatial_coverage: Indian Ocean
+  provenance: primary
+  uncertainty_notes: '-'
+  size_estimate: '-'
+  limitations: EUMETSAT Data Store requires account.
+  used_by_experiments: []
+- id: D043
+  name: Satellite altimetry (Jason-2, SARAL, CryoSat-2) along-track via RADS / AVISO; gridded SSH/geostrophic currents
+  description: Along-track SSH for eddy fields on 7th arc; gridded DUACS SSH/currents.
+  url_or_bucket: 'www.star.nesdis.noaa.gov/pub/sod/lsa/rads (blocked); www.aviso.altimetry.fr (blocked); gs://pangeo-cmems-duacs
+    (requester-pays: ''no user project provided'')'
+  access_method: HTTPS / requester-pays GCS
+  accessible_from_here: no (pangeo-cmems-duacs would work with a GCP billing project)
+  format: netCDF / zarr
+  temporal_coverage: 1993-
+  spatial_coverage: global
+  provenance: primary/derived (NOAA/CNES/CMEMS)
+  uncertainty_notes: '-'
+  size_estimate: '-'
+  limitations: Provide GCP project for requester-pays, or allowlist RADS host.
+  used_by_experiments: []
+- id: D044
+  name: 'Ocean current reanalyses/models: BRAN2020 (CSIRO, used for official MH370 drift), HYCOM, OSCAR, GLORYS12,
+    ECCO'
+  description: Daily 3-D currents for drift modelling.
+  url_or_bucket: thredds.nci.org.au (BRAN2020), ncss.hycom.org / tds.hycom.org, PO.DAAC (OSCAR; s3://podaac-ops-cumulus-protected
+    AccessDenied), data.marine.copernicus.eu (GLORYS), gs://pangeo-ecco-eccov4r3 (requester-pays)
+  access_method: THREDDS/OPeNDAP, CMEMS toolbox, Earthdata
+  accessible_from_here: no - all blocked or auth/requester-pays
+  format: netCDF/zarr
+  temporal_coverage: '2014'
+  spatial_coverage: global/regional
+  provenance: derived (model/reanalysis)
+  uncertainty_notes: '-'
+  size_estimate: tens of GB for SIO 2014-2016
+  limitations: 'Best single unlock: thredds.nci.org.au (BRAN2020). Fallback available here: drifter climatology
+    (GDP) + ERA5 Stokes/wind.'
+  used_by_experiments: []
+- id: D045
+  name: AIS ship tracks (March 2014, Indian Ocean)
+  description: No public global AIS archive for 2014 found on allowed hosts (HF search found only inland-vessel
+    sets; MarineCadastre is US waters only; Global Fishing Watch needs API key).
+  url_or_bucket: n/a
+  access_method: n/a
+  accessible_from_here: no - none found
+  format: '-'
+  temporal_coverage: '-'
+  spatial_coverage: '-'
+  provenance: '-'
+  uncertainty_notes: '-'
+  size_estimate: '-'
+  limitations: Commercial (exactEarth/Spire) only.
+  used_by_experiments: []
+- id: D046
+  name: ADS-B archives for other aircraft (OpenSky Network)
+  description: OpenSky historical data has negligible SE Asia/Indian Ocean coverage in 2014; host blocked anyway.
+  url_or_bucket: opensky-network.org
+  access_method: Trino/impala with account
+  accessible_from_here: no - blocked
+  format: '-'
+  temporal_coverage: 2013- (sparse)
+  spatial_coverage: mostly Europe/US
+  provenance: primary
+  uncertainty_notes: '-'
+  size_estimate: '-'
+  limitations: Not useful for this event.
+  used_by_experiments: []
+- id: D047
+  name: Lightning (WWLLN; TRMM LIS)
+  description: WWLLN global strokes (licensed, not public); TRMM LIS orbital lightning (NASA GHRC, Earthdata).
+  url_or_bucket: wwlln.net (blocked); ghrc.nsstc.nasa.gov / Earthdata (not reachable)
+  access_method: license / Earthdata
+  accessible_from_here: 'no'
+  format: '-'
+  temporal_coverage: '2014'
+  spatial_coverage: global / 35S-35N
+  provenance: primary
+  uncertainty_notes: '-'
+  size_estimate: '-'
+  limitations: No lightning archive reachable.
+  used_by_experiments: []
+- id: D048
+  name: WSPR amateur-radio spot database
+  description: Used by some MH370 'passive radar' claims.
+  url_or_bucket: www.wsprnet.org, db1.wspr.live
+  access_method: HTTPS/ClickHouse
+  accessible_from_here: no - both blocked
+  format: CSV
+  temporal_coverage: 2008-
+  spatial_coverage: global
+  provenance: primary (amateur)
+  uncertainty_notes: Scientific validity for aircraft detection disputed.
+  size_estimate: '-'
+  limitations: '-'
+  used_by_experiments: []
+- id: D049
+  name: IMS infrasound and CTBTO data
+  description: IMS infrasound/hydroacoustic stations (IS52 Diego Garcia, IS07 Warramunga, HA01, HA08) - restricted
+    to vDEC users.
+  url_or_bucket: www.ctbto.org (blocked)
+  access_method: vDEC agreement
+  accessible_from_here: 'no'
+  format: '-'
+  temporal_coverage: '2014'
+  spatial_coverage: global
+  provenance: primary (restricted)
+  uncertainty_notes: '-'
+  size_estimate: '-'
+  limitations: Not public.
+  used_by_experiments: []
+- id: D050
+  name: Sentinel-1/2 imagery
+  description: Sentinel-1A launched 3 Apr 2014; Sentinel-2A 2015. No coverage of 7-8 Mar 2014 exists.
+  url_or_bucket: n/a
+  access_method: n/a
+  accessible_from_here: no - does not exist for the date
+  format: '-'
+  temporal_coverage: '-'
+  spatial_coverage: '-'
+  provenance: '-'
+  uncertainty_notes: '-'
+  size_estimate: '-'
+  limitations: S1A data from April 2014 onward could serve late-March/April debris searches only via Copernicus
+    hosts (blocked).
+  used_by_experiments: []
+- id: D051
+  name: Commercial optical imagery of 2014 'debris' sightings (WorldView-2, Pleiades, THEOS, Gaofen)
+  description: The published sighting images themselves are proprietary; satellite pass timing can be validated
+    with D008 TLEs.
+  url_or_bucket: n/a (DigitalGlobe/Airbus/GISTDA/CNSA)
+  access_method: commercial
+  accessible_from_here: 'no'
+  format: '-'
+  temporal_coverage: 16-26 Mar 2014
+  spatial_coverage: ~44-46S, 89-91E etc.
+  provenance: primary (commercial)
+  uncertainty_notes: '-'
+  size_estimate: '-'
+  limitations: Pass geometry only via TLEs.
+  used_by_experiments: []

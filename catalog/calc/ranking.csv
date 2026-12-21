@@ -1,0 +1,210 @@
+id,name,phase,status,cost,feasibility,plausibility,info_value,eiv_per_cost,data_reachable_from_allowed_hosts
+H097,Sinking implosions in IMOS Perth Canyon/Kimberley open data,sinking,untested,low,0.85,0.2,0.65,0.1105,True
+H045,SDU OCXO frequency drift as a cabin/equipment-bay thermometer,RF,untested,low,0.9,0.3,0.35,0.0945,False
+H039,Burst Timing Offset (BTO) range rings,RF,previously_studied,low,1.0,1.0,0.6,0.09,False
+H040,Burst Frequency Offset (BFO) Doppler,RF,previously_studied,low,1.0,1.0,0.6,0.09,False
+H043,00:19 log-on after fuel exhaustion (APU-powered SDU reboot),descent,previously_studied,low,1.0,1.0,0.6,0.09,False
+H041,"BFO of unanswered ground-to-air telephone calls (18:39, 23:14 UTC)",RF,previously_studied,low,1.0,1.0,0.5,0.075,False
+H044,Final BFOs imply high descent rate (00:19:29-00:19:37),descent,previously_studied,low,1.0,1.0,0.5,0.075,False
+H108,Side-scan / synthetic-aperture sonar detection of the debris field,seabed,previously_studied,low,0.8,1.0,0.6,0.072,False
+H105,Implosion sequence statistics as depth-time sinking gauge,sinking,untested,low,0.7,0.15,0.6,0.063,True
+H078,End-of-flight mode: uncontrolled spiral vs piloted glide/ditching,descent,previously_studied,low,0.8,1.0,0.5,0.06,False
+H046,BFO short-term scatter as turbulence/manoeuvre indicator,RF,untested,low,0.9,0.3,0.2,0.054,False
+H138,Beached debris (flaperon at Reunion Jul 2015; >30 items in E. Africa/Mascarenes),debris,previously_studied,low,0.7,1.0,0.5,0.0525,False
+H095,Water-entry cavity collapse as secondary acoustic pulse,impact,untested,low,0.7,0.15,0.4,0.042,True
+H098,"Deep implosions of high-pressure gas bottles (crew O2, raft/slide inflation, hydraulic accumulators)",sinking,untested,low,0.7,0.1,0.6,0.042,True
+H150,Argo float surface drift as drift-model positive control,debris,untested,low,0.9,1.0,0.15,0.0405,True
+H042,18:25 log-on transient (SDU power-up and oscillator warm-up),RF,previously_studied,low,0.8,1.0,0.3,0.036,False
+H140,Flaperon leeway from replica drift trials,debris,previously_studied,low,0.6,1.0,0.4,0.036,False
+H183,"Radiosonde humidity for contrail persistence (Cocos, Learmonth, Perth)",other,untested,low,0.6,1.0,0.2,0.036,True
+H047,Rx Power and C/No fields of the unredacted GES log as antenna-gain/attitude indicator,RF,untested,med,0.25,0.6,0.7,0.035,False
+H005,Linear contrail in polar-orbiter split-window IR (BTD 11-12 um),cruise,untested,med,0.5,0.2,0.95,0.0317,True
+H117,Ocean Infinity 2025 search coverage (negative information update),seabed,previously_studied,low,0.5,1.0,0.4,0.03,False
+H192,End-of-flight Rx power / C/No trend (00:19:29-00:19:37) as attitude indicator,descent,untested,low,0.2,0.5,0.3,0.03,False
+H082,Impact pulse in IMOS Kimberley passive acoustic logger (open data),impact,untested,low,0.8,0.05,0.7,0.028,True
+H141,Absence of debris on Western Australian beaches,debris,previously_studied,low,0.6,1.0,0.3,0.027,False
+H084,Impact T-phase on island/coastal seismometers,impact,untested,low,0.3,0.1,0.8,0.024,False
+H023,Malaysian military primary radar track (17:30-18:22 UTC),cruise,previously_studied,low,0.5,1.0,0.3,0.0225,False
+H143,Barnacle species and size (Lepas anatifera vs L. australis) as temperature/age clock,debris,previously_studied,low,0.5,1.0,0.3,0.0225,False
+H134,Aerial and surface search sightings (Mar-Apr 2014),debris,previously_studied,low,0.6,0.5,0.4,0.018,False
+H148,Personal effects and cabin interior items beached,debris,previously_studied,low,0.5,0.8,0.3,0.018,False
+H208,Absence of debris on Sumatra/Java coasts (northern-origin test),debris,untested,low,0.3,0.3,0.2,0.018,False
+H209,Young-contrail ice via night-time 3.7-11 um brightness-temperature difference,cruise,untested,med,0.45,0.12,0.9,0.0162,False
+H081,Impact pulse in IMOS Perth Canyon passive acoustic logger (open data),impact,previously_studied,low,0.85,0.2,0.6,0.0153,True
+H049,ACARS over VHF: last message 17:07 UTC,RF,previously_studied,low,1.0,1.0,0.1,0.015,False
+H050,Absence of SATCOM ACARS after 17:07 and failed ground-to-air uplinks,RF,previously_studied,low,1.0,1.0,0.1,0.015,False
+H083,Impact pulse in OHASISBIO autonomous hydrophones (southern Indian Ocean),impact,untested,med,0.2,0.25,0.9,0.015,False
+H139,Reverse drift modelling of debris (multiple groups),debris,previously_studied,med,0.6,1.0,0.5,0.015,False
+H184,"GNSS radio-occultation humidity profiles (COSMIC, GRAS)",other,untested,low,0.5,1.0,0.1,0.015,False
+H076,Fuel-burn / performance consistency with BTO (endurance limit),other,previously_studied,low,0.8,1.0,0.4,0.0144,False
+H096,Implosion of trapped-air volumes in fuselage/cargo during sinking (HA01/HA08),sinking,untested,med,0.15,0.3,0.95,0.0142,False
+H001,"Navigation, beacon and strobe lights in VIIRS Day/Night Band",cruise,untested,med,0.4,0.15,0.7,0.014,False
+H188,Fallstreak hole / canal cloud from final descent through supercooled cloud,descent,untested,low,0.35,0.04,1.0,0.014,True
+H131,"Pleiades 23 March 2014 objects (DST Group reanalysis, 2017)",debris,previously_studied,low,0.5,0.3,0.6,0.0135,False
+H165,Search-deployed drift buoys (SLDMB) as drift-model controls,debris,untested,low,0.3,1.0,0.15,0.0135,False
+H164,Ship positions near the 7th arc from VOS/ICOADS and WOD XBT casts (unwitting witnesses),other,untested,low,0.7,0.03,0.6,0.0126,True
+H052,ADS-B ground receivers (last at 17:21 UTC),RF,previously_studied,low,0.8,1.0,0.1,0.012,False
+H101,Sinking implosions on OHASISBIO moorings,sinking,untested,med,0.2,0.2,0.9,0.012,False
+H185,Meteorological reports from other aircraft (AMDAR),other,untested,low,0.4,1.0,0.1,0.012,False
+H009,Contrail-induced cirrus visible in morning daytime imagery,cruise,untested,med,0.45,0.08,0.95,0.0114,False
+H006,"Contrail in geostationary split-window imagery (INSAT-3D, FY-2, MTSAT-2)",cruise,untested,med,0.35,0.1,0.9,0.0105,True
+H007,Contrail or aircraft intersected by CALIPSO CALIOP night curtain,cruise,untested,low,0.5,0.02,0.9,0.009,False
+H077,ERA5 winds/temperatures along track (meteorological consistency),other,previously_studied,low,1.0,1.0,0.2,0.009,True
+H100,Sinking implosions recorded as T-phases on island seismometers,sinking,untested,low,0.3,0.05,0.6,0.009,False
+H027,Ground weather radars painting MH370 as a hard-target echo (Malaysia/Thailand),cruise,untested,med,0.15,0.5,0.35,0.0087,False
+H011,Engine hot-section emission in 3.7-4 um channels,cruise,untested,med,0.4,0.08,0.8,0.0085,False
+H144,Biofilm eDNA / metabarcoding of archived debris,debris,untested,med,0.15,0.4,0.4,0.008,False
+H145,UV photodegradation/bleaching asymmetry of debris,debris,untested,med,0.2,0.6,0.2,0.008,False
+H120,Landsat-8/7 acquisitions over the arc (slick/debris),debris,untested,low,0.95,0.01,0.8,0.0076,True
+H048,Ionospheric scintillation imprint on SATCOM bursts,RF,untested,med,0.3,0.3,0.25,0.0075,False
+H142,Lepas barnacle shell geochemistry (temperature history),debris,previously_studied,med,0.3,1.0,0.5,0.0075,False
+H010,Contrail illuminated by airglow/moonlight in VIIRS DNB,cruise,untested,low,0.4,0.03,0.6,0.0072,False
+H028,Indonesian BMKG weather radar (Banda Aceh / Sabang) hard-target echo,cruise,untested,med,0.1,0.3,0.7,0.007,False
+H119,Slick in MODIS/VIIRS sunglint imagery (8-10 Mar),impact,untested,med,0.35,0.06,1.0,0.007,False
+H132,Floating debris in SAR imagery,debris,untested,med,0.3,0.1,0.7,0.007,False
+H057,Crew mobile phone registration near Penang (~17:52 UTC),RF,previously_studied,low,0.3,1.0,0.15,0.0067,False
+H130,Floating debris in very-high-resolution optical imagery (Mar 2014),debris,previously_studied,med,0.4,0.5,0.6,0.006,False
+H008,Contrail shadow on lower cloud at dawn,cruise,untested,low,0.3,0.02,0.9,0.0054,False
+H151,Global Drifter Program drifters as drift analogues,debris,previously_studied,low,0.4,1.0,0.3,0.0054,False
+H149,"Remote-island beaches (Amsterdam/St Paul, Kerguelen, Crozet, Rodrigues, Cocos)",debris,untested,med,0.2,0.2,0.4,0.0053,False
+H094,Fracture/damage forensics of recovered debris (impact attitude and speed),impact,previously_studied,med,0.3,1.0,0.3,0.0045,False
+H136,Planet Flock-1 Dove / SkySat-1 incidental imagery,debris,untested,low,0.2,0.03,0.7,0.0042,False
+H069,Jet engine noise on regional seismometers during overflight,cruise,untested,med,0.3,0.2,0.2,0.004,False
+H118,"Residual fluid slick (hydraulic fluid, oil, residual fuel) in SAR",impact,untested,med,0.3,0.04,1.0,0.004,False
+H146,"Sediment, foraminifera and sand trapped in honeycomb cavities",debris,untested,med,0.2,0.4,0.15,0.004,False
+H179,Southern Ocean whale-research acoustic recorders (AAD / IWC-SORP),impact,untested,med,0.15,0.1,0.8,0.004,False
+H187,Dissipation trail (distrail) cut through thin cirrus,cruise,untested,med,0.4,0.03,0.9,0.0036,False
+H186,"Hyperspectral IR sounders (IASI, AIRS, CrIS) detecting young contrail ice",cruise,untested,med,0.3,0.05,0.7,0.0035,False
+H003,Landing / wing-inspection lights during low-altitude leg,cruise,untested,med,0.4,0.05,0.5,0.0033,False
+H063,"Other L-band geostationary satellites receiving the SDU uplink (Thuraya-3, Inmarsat-4F1)",RF,untested,med,0.05,0.2,1.0,0.0033,False
+H109,Wreck in hull-mounted multibeam backscatter from transit cruises,seabed,untested,med,0.2,0.05,0.9,0.003,False
+H053,"Experimental space-based ADS-B receivers (PROBA-V, GOMX-1)",RF,untested,low,0.1,0.03,0.95,0.0029,False
+H121,Slick-induced sigma0 bloom in radar altimeter waveforms,impact,untested,low,0.3,0.01,0.9,0.0027,False
+H180,"Other acoustic loggers off NW Australia (AIMS/industry: Scott Reef, Browse, Exmouth)",impact,untested,med,0.1,0.1,0.7,0.0023,False
+H017,Aircraft lights crossing all-sky meteor/airglow cameras (Malaysia-Thailand segment),cruise,untested,med,0.15,0.1,0.4,0.002,False
+H079,Impact hydroacoustic pulse at IMS HA01 Cape Leeuwin,impact,previously_studied,med,0.15,0.25,0.95,0.0018,False
+H022,In-flight cargo/battery fire thermal signature,cruise,untested,low,0.4,0.01,0.4,0.0016,False
+H029,Penang/KL civil approach primary radars,cruise,previously_studied,med,0.2,0.8,0.2,0.0016,False
+H175,ISS crew handheld photography / ISS-mounted cameras,cruise,untested,low,0.4,0.005,0.7,0.0014,False
+H177,Marine seismic survey streamers in the eastern Indian Ocean,impact,untested,med,0.1,0.05,0.8,0.0013,False
+H064,HF data link / HF voice emissions,RF,untested,low,0.1,0.02,0.6,0.0012,False
+H080,Impact hydroacoustic pulse at IMS HA08 Diego Garcia,impact,previously_studied,med,0.15,0.15,0.95,0.0011,False
+H032,Cocos (Keeling) / Christmas Island wind-finding or ATC radars,cruise,untested,med,0.1,0.03,0.8,0.0008,False
+H051,VHF voice contact attempt by another aircraft (~17:30 UTC),RF,previously_studied,low,0.2,0.5,0.05,0.0008,False
+H060,WSPR amateur HF link anomalies (aircraft forward scatter),RF,previously_studied,low,0.4,0.02,0.7,0.0008,False
+H152,Debris snagged by longline/purse-seine fishing gear,debris,untested,med,0.1,0.05,0.5,0.0008,False
+H137,Debris glints in MODIS 250 m sunglint,debris,untested,med,0.3,0.01,0.7,0.0007,False
+H085,Acoustic-gravity waves from impact (compressible-ocean modes),impact,previously_studied,med,0.15,0.1,0.8,0.0006,False
+H194,HJ-1A/B wide-swath 30 m optical imagery (slick/debris),debris,untested,med,0.1,0.02,0.9,0.0006,False
+H207,Aircraft-triggered lightning strike located by lightning networks,cruise,untested,med,0.2,0.01,0.9,0.0006,False
+H018,Visual sighting by crews of other aircraft (Andaman Sea / Bay of Bengal),cruise,untested,high,0.1,0.1,0.5,0.0005,False
+H019,Yacht sighting of burning aircraft (Kate Tee report),cruise,previously_studied,low,0.2,0.05,0.3,0.0005,False
+H036,Spaceborne SAR incidental image of the aircraft in flight,cruise,untested,low,0.2,0.003,0.9,0.0005,False
+H068,Airborne weather-radar interference spokes on ground X-band radars,RF,untested,med,0.05,0.1,0.3,0.0005,False
+H167,"Amateur astrophotography, webcams and dashcams (Malaysia/Thailand/Sumatra)",cruise,untested,med,0.1,0.05,0.3,0.0005,False
+H197,GNSS signal occultation/diffraction by the aircraft at ground CORS stations,cruise,untested,med,0.1,0.03,0.5,0.0005,False
+H058,Handset registration attempts on Indonesian (Aceh) or Thai cell towers,RF,untested,high,0.05,0.1,0.8,0.0004,False
+H135,Crowdsourced imagery review (Tomnod),debris,previously_studied,med,0.2,0.1,0.4,0.0004,False
+H034,Airborne weather radar (X-band) emissions intercepted by ESM/ELINT,RF,untested,high,0.02,0.2,0.8,0.0003,False
+H072,"Ground witness reports of loud low aircraft (Kota Bharu, Marang)",cruise,previously_studied,low,0.2,0.1,0.1,0.0003,False
+H153,Fishing vessel positions (VMS/AIS) as unreported witnesses,debris,untested,high,0.1,0.05,0.6,0.0003,False
+H154,Seabird aggregations over floating debris (FAD effect),debris,untested,high,0.1,0.05,0.5,0.0003,False
+H024,Thai military radar (Surat Thani area),cruise,previously_studied,high,0.1,0.8,0.2,0.0002,False
+H178,Naval undersea surveillance / sonobuoys,impact,untested,high,0.01,0.2,0.95,0.0002,False
+H199,Albatross / seabird GPS-tracking studies as accidental debris detectors,debris,untested,med,0.15,0.01,0.4,0.0002,False
+H203,Maldives/Sri Lanka coastal hydrophones and island recorders,impact,untested,med,0.05,0.02,0.6,0.0002,False
+H025,"Indonesian air-defence radars (Sabang, Lhokseumawe, Medan)",cruise,previously_studied,high,0.05,0.3,0.5,0.0001,False
+H033,Ship X/S-band marine radar recorded in VDR,cruise,untested,high,0.02,0.05,0.7,0.0001,False
+H070,Engine noise on IMS infrasound arrays,cruise,ruled_out_quantitatively,low,0.3,0.02,0.7,0.0001,False
+H091,Li-ion battery cargo thermal runaway at the surface,impact,ruled_out_quantitatively,low,0.3,0.01,0.9,0.0001,False
+H102,Wreck striking the seabed (acoustic thud),sinking,ruled_out_quantitatively,low,0.6,0.02,0.5,0.0001,True
+H104,Surface boil / slick of upwelling air and fluids after sinking,sinking,ruled_out_quantitatively,low,0.3,0.02,0.9,0.0001,False
+H156,Debris accumulation in Indian Ocean subtropical garbage patch,debris,untested,high,0.05,0.1,0.2,0.0001,False
+H189,Mechanical hole punched in stratocumulus by the final dive,descent,ruled_out_quantitatively,low,0.4,0.01,0.9,0.0001,False
+H198,Satellite phones carried by passengers (Iridium/Thuraya),RF,untested,high,0.05,0.02,0.9,0.0001,False
+H002,Aircraft lights in DMSP OLS low-light imagery,cruise,ruled_out_quantitatively,med,0.2,0.02,0.7,0.0,False
+H004,Cabin window light escaping upward,cruise,ruled_out_quantitatively,med,0.3,0.01,0.6,0.0,False
+H012,Cold airframe occultation in 11 um imagery,cruise,ruled_out_quantitatively,med,0.4,0.02,0.8,0.0,False
+H013,Exhaust water vapour in 6.7 um water-vapour channel,cruise,ruled_out_quantitatively,low,0.3,0.01,0.8,0.0,False
+H014,Engine NOx plume in OMI tropospheric NO2,cruise,ruled_out_quantitatively,low,0.3,0.0,0.5,0.0,False
+H015,Soot/sulfate aerosol of exhaust in CALIOP or MODIS AOD,cruise,ruled_out_quantitatively,low,0.3,0.0,0.5,0.0,False
+H016,Specular sun glint from aircraft skin at dawn (geostationary VIS),cruise,ruled_out_quantitatively,low,0.3,0.0,0.9,0.0,False
+H020,Maldives (Kuda Huvadhoo) low-flying aircraft sighting,cruise,ruled_out_quantitatively,low,0.5,0.0,0.2,0.0,False
+H021,"Oil-rig worker sighting of burning object (Songa Mercur, off Vietnam)",cruise,ruled_out_quantitatively,low,0.5,0.0,0.2,0.0,False
+H026,Indian Andaman & Nicobar radars,cruise,previously_studied,high,0.05,0.1,0.5,0.0,False
+H030,Jindalee Operational Radar Network (JORN) OTH radar,cruise,previously_studied,high,0.02,0.05,0.9,0.0,False
+H031,Diego Garcia / naval radars,cruise,ruled_out_quantitatively,low,0.5,0.0,0.5,0.0,False
+H035,Radio-altimeter (4.2-4.4 GHz) emissions,RF,ruled_out_quantitatively,high,0.05,0.02,0.5,0.0,False
+H037,Spaceborne cloud radar (CloudSat / TRMM PR / GPM DPR) hard-target return,cruise,ruled_out_quantitatively,low,0.5,0.0,0.9,0.0,False
+H038,Lidar (CALIOP) direct hit on the aircraft,cruise,ruled_out_quantitatively,low,0.5,0.0,0.9,0.0,False
+H054,Mode S / IFF replies to interrogations after 17:21,RF,previously_studied,high,0.05,0.03,0.6,0.0,False
+H055,406 MHz ELT detection by COSPAS-SARSAT,impact,previously_studied,low,0.9,0.0,0.3,0.0,False
+H056,121.5 MHz homing signal heard by overflying aircraft,impact,ruled_out_quantitatively,low,0.9,0.0,0.3,0.0,False
+H059,Passenger device cloud/app last-seen records,RF,previously_studied,high,0.05,0.05,0.8,0.0,False
+H061,Passive HF/VHF bistatic radar by amateur or research receivers,RF,ruled_out_quantitatively,med,0.1,0.01,0.5,0.0,False
+H062,"Radio telescope passive radar / RFI logs (MWA, ASKAP)",RF,ruled_out_quantitatively,low,0.5,0.0,0.8,0.0,False
+H065,Precipitation-static (p-static) discharges detected by lightning networks,RF,ruled_out_quantitatively,low,0.5,0.0,0.5,0.0,False
+H066,"VHF atmospheric radar (Kototabang EAR, 47 MHz) aircraft echo",RF,ruled_out_quantitatively,low,0.3,0.0,0.5,0.0,False
+H067,L-band radiometer RFI (SMOS / Aquarius) from SATCOM uplink,RF,ruled_out_quantitatively,low,0.3,0.0,0.6,0.0,False
+H071,Sonic boom,cruise,ruled_out_quantitatively,low,1.0,0.0,0.5,0.0,False
+H073,Atmospheric gravity waves / TIDs from aircraft wake,cruise,ruled_out_quantitatively,low,0.5,0.0,0.5,0.0,False
+H074,Aircraft magnetic field at ground magnetometers,cruise,ruled_out_quantitatively,low,0.5,0.0,0.5,0.0,False
+H075,Aircraft noise entering the ocean (Snell's window) at hydrophones,cruise,ruled_out_quantitatively,low,0.5,0.0,0.5,0.0,False
+H086,Impact infrasound at IMS arrays,impact,ruled_out_quantitatively,low,0.3,0.01,0.8,0.0,False
+H087,Impact seismic body/surface waves,impact,ruled_out_quantitatively,low,0.5,0.0,0.8,0.0,False
+H088,Impact-generated surface waves at DART buoys / tide gauges,impact,ruled_out_quantitatively,low,0.5,0.0,0.8,0.0,False
+H089,Impact splash/spray plume in imagery,impact,ruled_out_quantitatively,low,0.5,0.0,0.9,0.0,False
+H090,Impact fireball / fuel fire,impact,ruled_out_quantitatively,low,0.2,0.01,0.95,0.0,False
+H092,Ionospheric TEC disturbance from impact,impact,ruled_out_quantitatively,low,0.5,0.0,0.8,0.0,False
+H093,High-speed dive aerodynamic noise / in-air break-up acoustic,descent,ruled_out_quantitatively,low,0.3,0.0,0.7,0.0,False
+H099,Composite honeycomb and sealed-cell crackle during descent,sinking,ruled_out_quantitatively,low,0.5,0.0,0.3,0.0,False
+H103,Air release and bubble-plume noise during sinking,sinking,ruled_out_quantitatively,low,0.5,0.0,0.3,0.0,False
+H106,Underwater locator beacons (37.5 kHz) on FDR/CVR,seabed,previously_studied,low,0.5,0.0,0.9,0.0,False
+H107,ULB pings on any 2014 long-term recorder,seabed,ruled_out_quantitatively,low,0.5,0.0,0.9,0.0,True
+H110,Wreck magnetic anomaly,seabed,ruled_out_quantitatively,low,0.3,0.0,0.9,0.0,False
+H111,"Wreck magnetic signature in satellite magnetometry (Swarm, launched Nov 2013)",seabed,ruled_out_quantitatively,low,0.5,0.0,0.9,0.0,False
+H112,Wreck gravity anomaly (GRACE),seabed,ruled_out_quantitatively,low,0.5,0.0,0.9,0.0,False
+H113,Galvanic corrosion electric field (underwater electric potential),seabed,untested,high,0.1,0.0,0.5,0.0,False
+H114,"Chemical leaching plume (metals, hydrocarbons, Li) near wreck",seabed,ruled_out_quantitatively,high,0.2,0.0,0.5,0.0,False
+H115,Deep-sea scavenger / fauna aggregation at wreck,seabed,ruled_out_quantitatively,high,0.2,0.0,0.5,0.0,False
+H116,Sediment resuspension plume from wreck landing,seabed,ruled_out_quantitatively,high,0.2,0.0,0.5,0.0,False
+H122,Slick damping in ASCAT scatterometer,impact,ruled_out_quantitatively,low,0.5,0.0,0.8,0.0,False
+H123,Slick emissivity change in passive microwave,impact,ruled_out_quantitatively,low,0.5,0.0,0.8,0.0,False
+H124,Slick thermal-IR emissivity/temperature contrast,impact,ruled_out_quantitatively,low,0.5,0.0,0.8,0.0,False
+H125,Impact foam / whitewater patch,impact,ruled_out_quantitatively,low,0.5,0.0,0.9,0.0,False
+H126,Impact mixing perturbing SST or ocean colour,impact,ruled_out_quantitatively,low,0.8,0.0,0.9,0.0,True
+H127,Purple hydraulic fluid (Skydrol) colour anomaly,impact,ruled_out_quantitatively,low,0.8,0.0,0.9,0.0,True
+H128,Bioluminescence stimulated by impact/sinking,impact,ruled_out_quantitatively,low,0.5,0.0,0.9,0.0,False
+H129,Fish kill and seabird aggregation after impact,impact,ruled_out_quantitatively,low,0.2,0.0,0.5,0.0,False
+H133,Sub-pixel debris in MODIS/VIIRS,debris,ruled_out_quantitatively,low,0.5,0.0,0.8,0.0,False
+H147,Floating mangosteen cargo (~4.5 t per manifest reports),debris,ruled_out_quantitatively,low,0.2,0.0,0.5,0.0,False
+H155,Drifting FAD echosounder buoys detecting debris,debris,ruled_out_quantitatively,med,0.2,0.0,0.3,0.0,False
+H157,Dissolved hydrocarbons from residual fuel/oil,sinking,ruled_out_quantitatively,low,0.5,0.0,0.8,0.0,True
+H158,Lithium/cobalt/nickel release from batteries,seabed,ruled_out_quantitatively,low,0.5,0.0,0.5,0.0,False
+H159,Halon 1301 / fire-suppressant release to atmosphere,impact,ruled_out_quantitatively,low,0.5,0.0,0.5,0.0,False
+H160,Atmospheric kerosene VOC / CO2 from fuel burn,cruise,ruled_out_quantitatively,low,0.5,0.0,0.5,0.0,False
+H161,"Tritium (self-luminous exit signs, if fitted)",seabed,ruled_out_quantitatively,low,0.3,0.0,0.5,0.0,False
+H162,Radioactive components (depleted-uranium counterweights),seabed,ruled_out_quantitatively,low,0.5,0.0,0.3,0.0,False
+H163,Organic cargo/remains nutrient pulse triggering plankton growth,seabed,ruled_out_quantitatively,low,0.5,0.0,0.5,0.0,True
+H166,Desert Fireball Network / meteor cameras,cruise,ruled_out_quantitatively,low,0.5,0.0,0.8,0.0,False
+H168,SuperDARN Kerguelen HF radar,cruise,ruled_out_quantitatively,low,0.5,0.0,0.5,0.0,False
+H169,"Ionosondes (Cocos, Learmonth)",cruise,ruled_out_quantitatively,low,0.5,0.0,0.5,0.0,False
+H170,"Meteor radars (e.g., Kototabang) aircraft echoes",cruise,ruled_out_quantitatively,low,0.5,0.0,0.5,0.0,False
+H171,Satellite-laser-ranging station aircraft-avoidance radar (Yarragadee),cruise,ruled_out_quantitatively,low,0.5,0.0,0.5,0.0,False
+H172,Space-surveillance radars/telescopes,cruise,ruled_out_quantitatively,low,0.3,0.0,0.5,0.0,False
+H173,Missile early-warning IR satellites (DSP/SBIRS),impact,previously_studied,high,0.02,0.01,0.9,0.0,False
+H174,GNSS reflectometry (TechDemoSat-1),debris,ruled_out_quantitatively,low,0.0,0.0,0.5,0.0,False
+H176,TRMM Lightning Imaging Sensor catching strobe flashes,cruise,ruled_out_quantitatively,low,0.5,0.0,0.8,0.0,False
+H181,RHUM-RUM ocean-bottom seismometers,impact,ruled_out_quantitatively,low,0.0,0.0,0.5,0.0,False
+H182,IMOS ocean gliders,impact,ruled_out_quantitatively,low,0.5,0.0,0.3,0.0,True
+H190,Contrail radiative signature in CERES broadband fluxes,cruise,ruled_out_quantitatively,low,0.5,0.0,0.5,0.0,False
+H191,Inmarsat-3F1 spacecraft receive AGC/telemetry,RF,ruled_out_quantitatively,low,0.1,0.0,0.5,0.0,False
+H193,Internal waves generated by sinking wreck,sinking,ruled_out_quantitatively,low,0.5,0.0,0.5,0.0,False
+H195,HF ocean radar (IMOS ACORN),impact,ruled_out_quantitatively,low,0.5,0.0,0.5,0.0,True
+H196,Wave buoys and deep-water wave moorings off WA,impact,ruled_out_quantitatively,low,0.5,0.0,0.5,0.0,True
+H200,Submarine telecom cables as distributed sensors,impact,ruled_out_quantitatively,low,0.0,0.0,0.5,0.0,False
+H201,Consumer/amateur weather-station barometers under the flight path,cruise,ruled_out_quantitatively,low,0.5,0.0,0.3,0.0,False
+H202,Ground lidar networks (MPLNET) seeing contrail,cruise,ruled_out_quantitatively,low,0.5,0.0,0.5,0.0,False
+H204,Ship hull-mounted echo sounders/ADCPs ensonifying the sinking wreck,sinking,ruled_out_quantitatively,high,0.1,0.0,0.9,0.0,False
+H205,Argo float profile perturbed by impact/sinking,sinking,ruled_out_quantitatively,low,0.9,0.0,0.8,0.0,True
+H206,GOCE gravity gradiometry,seabed,ruled_out_quantitatively,low,0.0,0.0,0.5,0.0,False

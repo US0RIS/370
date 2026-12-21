@@ -1,0 +1,14 @@
+# Prioritised experiment backlog (expected information value per unit cost)
+
+| # | experiment | why | data / access | status |
+|---|---|---|---|---|
+| B1 | Fuel-endurance likelihood for E02 (Trent 892 fuel flow vs Mach/FL/temperature, 43.8 t at 17:07, exhaustion ≈ 00:17) | removes the main known southward bias of BTO/BFO-only ensembles | Boeing performance data not public; use published approximations (ATSB/Boeing summaries, IG tables) and propagate their uncertainty | next |
+| B2 | Search-coverage likelihood: fold the 2014–17 and 2018 sonar footprints (AusSeabed L3 tiles) with detection probability into the end-point posterior | turns E02 into a "where is unsearched mass" map | `s3://ausseabed-public-bathymetry` (reachable) | next |
+| B3 | **IMOS Perth Canyon (3376) and Kimberley (3250) passive-acoustic loggers, 7–9 March: sinking-implosion sequence search** (catalog H097/H105/H095/H082) | implosions of a sinking airframe repeat over minutes, so they partly evade the 300 s/900 s duty cycle. Depth-dependent signature; positive controls from known airgun, earthquake and whale calls in the same files | `s3://imos-data` (reachable, ~1 GB/station/day, Curtin reader in bucket) | high priority |
+| B4 | Rx power / C/N0 in the SU log as a heading and attitude constraint (antenna gain pattern of the side-mounted HGA) (H047/H192) | independent of BFO, and the data are local. Needs validation on the 16:42–17:07 tracked segment first | `data/raw/satcom/sita_su_log_full_gmkf.parquet` (secondary transcription; verify vs redacted log) | high priority |
+| B5 | BFO residual trend / burst-to-burst scatter as oscillator temperature and manoeuvre indicator (H045/H046) | local data | local | queued |
+| B6 | Re-examine the VIIRS-DNB pixel with raw SDR, using co-imaged known airliners as positive controls (ADS-B for 2014 not public; use flight schedules) | the critical test the claim still lacks | needs `ladsweb.modaps.eosdis.nasa.gov` + Earthdata token | blocked |
+| B7 | Satellite-pass coverage of every trajectory in E02 (VIIRS, MODIS, AVHRR, DMSP-OLS, FY-3, Meteosat-7, MTSAT-2) | sets which instrument could have seen what, when | needs 2014 TLEs: Space-Track/CelesTrak or HF token for gated mirror | blocked |
+| B8 | GridSat-B1 / PATMOS-x sunrise (≈23:30–00:30 UTC) contrail/cloud-hole screen near the 7th arc south of 35°S (E03 says persistent contrails possible only there) | cheap, reachable | `s3://noaa-cdr-*` (reachable) | queued |
+| B9 | Debris drift likelihood (CSIRO-style back-tracking) | independent latitude constraint | ocean currents blocked (BRAN on thredds.nci.org.au); GDP drifters reachable for empirical drift statistics | partial |
+| B10 | Second-satellite capture of uplink bursts (Inmarsat-4 F1 at 143.5°E, Thuraya) (H063) | would turn each arc into a point | proprietary; documentation-only request | proposal |

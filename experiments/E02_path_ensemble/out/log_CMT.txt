@@ -1,0 +1,36 @@
+[CMT] it0 n=100000 ESS=6 maxLL=-14.78 best={'lat0': np.float64(8.777), 'param': np.float64(168.991), 'mach': np.float64(0.745), 'fl': np.float64(274.167), 'bto0_err': np.float64(24.345)}
+[CMT] it1 n=100000 ESS=31 maxLL=-10.96 best={'lat0': np.float64(10.037), 'param': np.float64(167.247), 'mach': np.float64(0.755), 'fl': np.float64(265.596), 'bto0_err': np.float64(33.512)}
+[CMT] it2 n=100000 ESS=9401 maxLL=-10.93 best={'lat0': np.float64(10.379), 'param': np.float64(166.55), 'mach': np.float64(0.755), 'fl': np.float64(265.925), 'bto0_err': np.float64(34.061)}
+[CMT] it3 n=100000 ESS=13477 maxLL=-10.89 best={'lat0': np.float64(10.41), 'param': np.float64(166.582), 'mach': np.float64(0.756), 'fl': np.float64(266.22), 'bto0_err': np.float64(32.138)}
+[CMT] it4 n=200000 ESS=9071 maxLL=-10.95 best={'lat0': np.float64(10.116), 'param': np.float64(166.943), 'mach': np.float64(0.754), 'fl': np.float64(268.74), 'bto0_err': np.float64(38.423)}
+{
+ "mode": "CMT",
+ "N": 200000,
+ "ESS": 9070.750280084929,
+ "maxLL": -10.945539372100296,
+ "chi2_min": 21.89107874420059,
+ "n_meas": 13,
+ "use2314": true,
+ "log_evidence": -23.601217932711457,
+ "best": {
+  "lat0": 10.116193264567691,
+  "param": 166.94295365052764,
+  "mach": 0.7544241885012801,
+  "fl": 268.7395120718541,
+  "bto0_err": 38.42314931504094
+ },
+ "end_lat_q": [
+  -30.42859552506198,
+  -27.133663531795097,
+  -25.15395718947853,
+  -23.585341555293184,
+  -22.89425067208908
+ ],
+ "end_lon_q": [
+  97.92887612674429,
+  100.60572318306687,
+  101.89518475726183,
+  102.80572362653704,
+  103.19479007330968
+ ]
+}

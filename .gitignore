@@ -1,0 +1,5 @@
+data/cache/
+*.nc
+*.h5
+__pycache__/
+data/raw/docs/atsb_operational_search_2017.pdf

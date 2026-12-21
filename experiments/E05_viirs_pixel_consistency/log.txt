@@ -1,0 +1,10 @@
+raw LNAV param=185.45 mach=0.835 FL=410 chi2=10.45
+raw CTT param=185.85 mach=0.775 FL=260 chi2=10.21
+raw CMT param=185.30 mach=0.720 FL=310 chi2=37.93
+raw CTH param=183.60 mach=0.740 FL=250 chi2=28.03
+raw CMH param=180.95 mach=0.720 FL=430 chi2=168.64
+parallax LNAV param=186.35 mach=0.785 FL=260 chi2=8.74
+parallax CTT param=186.25 mach=0.775 FL=250 chi2=9.28
+parallax CMT param=185.85 mach=0.720 FL=300 chi2=42.26
+parallax CTH param=184.10 mach=0.745 FL=250 chi2=29.16
+parallax CMH param=181.10 mach=0.720 FL=430 chi2=168.94
