@@ -1,0 +1,27 @@
+4032 injections; thresholds {'IMPACT': 73.755, 'SINKING': 73.755}
+   test   lat  ESL50  ESL90  p_at_max
+ IMPACT -42.0  260.0  270.0       1.0
+ IMPACT -40.0  260.0  270.0       1.0
+ IMPACT -38.0  260.0  270.0       1.0
+ IMPACT -36.0  260.0  270.0       1.0
+ IMPACT -34.0  260.0  260.0       1.0
+ IMPACT -32.0  280.0  280.0       1.0
+ IMPACT -30.0  280.0  280.0       1.0
+ IMPACT -28.0  270.0  270.0       1.0
+ IMPACT -26.0  270.0  270.0       1.0
+ IMPACT -24.0  260.0  260.0       1.0
+ IMPACT -22.0  260.0  270.0       1.0
+ IMPACT -20.0  270.0  280.0       1.0
+SINKING -42.0  270.0  270.0       1.0
+SINKING -40.0  260.0  270.0       1.0
+SINKING -38.0  260.0  270.0       1.0
+SINKING -36.0  260.0  270.0       1.0
+SINKING -34.0  260.0  270.0       1.0
+SINKING -32.0  280.0  280.0       1.0
+SINKING -30.0  280.0  280.0       1.0
+SINKING -28.0  270.0  270.0       1.0
+SINKING -26.0  270.0  270.0       1.0
+SINKING -24.0  260.0  260.0       1.0
+SINKING -22.0  260.0  270.0       1.0
+SINKING -20.0  270.0  270.0       1.0
+{'impact_central': np.float64(204.1), 'implosion_central': np.float64(215.5), 'impact_low': np.float64(179.6), 'implosion_low': np.float64(196.7), 'impact_high': np.float64(226.0), 'implosion_high': np.float64(231.5)}

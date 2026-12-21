@@ -1,0 +1,15 @@
+event,range_km,landfrac,arrival_pred,status,mw,file,file_start_utc,covered_from_s,covered_to_s,peak_t_rel_s,peak_snr_db,SEL_5_200,TL,block,block_mid,site_mid,ESL_est,quality
+20140201T2013,5662,0.0,2014-02-01T21:17:18.685784Z,no recording spans the predicted onset,,,,,,,,,,,,,,
+20140220T2311,3363,0.0,2014-02-20T23:49:36.558206Z,ok,4.9,5306949A.DAT,2014-02-20T23:50:03.022506Z,27.0,333.0,27.0,18.3,130.0,106.4,,0.0,10.0,246.4,T-phase coda only (onset 27 s before recording start): SEL is a lower bound
+20140223T2121,2467,0.472,2014-02-23T21:49:02.619332Z,ok,4.89,530A6CFA.DAT,2014-02-23T21:50:03.812675Z,61.7,366.7,161.7,22.2,128.3,102.1,,0.0,10.0,240.3,"contaminated (blocky tonal signals, ship/whale); path 47 % over land: not usable"
+20140315T0937,3451,0.0,2014-03-15T10:16:19.418024Z,no recording spans the predicted onset,,,,,,,,,,,,,,
+20140315T1420,4228,0.021,2014-03-15T15:08:36.535825Z,ok,5.05,53246C0D.DAT,2014-03-15T15:05:03.213486Z,-212.8,93.2,-33.8,11.8,127.0,110.2,Naturaliste Plateau,5.0,10.0,252.3,"no T-phase at the predicted time (bump 35 s early, within background): not usable"
+20140315T1457,4217,0.010380622837370242,2014-03-15T15:44:30.160807Z,no recording spans the predicted onset,,,,,,,,,,,,,,
+20140315T1927,5327,0.0,2014-03-15T20:27:45.624493Z,no recording spans the predicted onset,,,,,,,,,,,,,,
+20140315T2322,5322,0.0,2014-03-16T00:22:06.599763Z,ok,4.9,5324EE21.DAT,2014-03-16T00:20:02.391368Z,-123.7,182.3,91.3,37.7,138.2,114.8,,0.0,10.0,263.1,"clean emergent T-phase, onset captured (anchor)"
+20140325T1036,3942,0.0,2014-03-25T11:20:43.239199Z,ok,4.97,53316651.DAT,2014-03-25T11:20:03.481321Z,-39.3,266.7,13.7,10.8,130.6,109.0,Broken Ridge,17.5,10.0,267.1,"contaminated (repetitive 30-s calls, whales): not usable"
+20140331T0714,2907,0.0,2014-03-31T07:47:08.017950Z,no recording spans the predicted onset,,,,,,,,,,,,,,
+20140410T0403,4196,0.0,2014-04-10T04:50:40.430202Z,ok,4.97,534622E9.DAT,2014-04-10T04:50:03.713522Z,-36.2,268.8,7.8,12.8,129.5,110.1,Broken Ridge,17.5,10.0,267.1,"contaminated (10-s periodic pulses, airgun survey): not usable"
+20140418T1333,2570,0.05309734513274336,2014-04-18T14:02:33.784490Z,no recording spans the predicted onset,,,,,,,,,,,,,,
+20140428T0520,2558,0.051,2014-04-28T05:49:27.847880Z,ok,5.01,535DEBF8.DAT,2014-04-28T05:50:03.033341Z,35.7,341.7,171.7,3.7,132.2,102.5,Exmouth Plateau,14.0,10.0,258.7,no clear T-phase; path over land/Exmouth Plateau: not usable
+20140428T1243,5395,0.0,2014-04-28T13:44:37.798546Z,no recording spans the predicted onset,,,,,,,,,,,,,,

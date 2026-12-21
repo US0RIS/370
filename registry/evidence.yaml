@@ -1081,3 +1081,48 @@ datasets:
   size_estimate: ~100 kB per tile
   limitations: secondary; not a substitute for GEBCO 2023 in a propagation model
   used_by_experiments: [E20]
+- id: D152
+  name: 'EarthScope FDSN seismic waveforms, island/coastal stations around the 7th arc, 7-9 Mar 2014 (+ Feb-Apr 2014 control windows)'
+  description: 'Vertical channels of II.COCO.10, AU.XMIS, G.AIS, G.PAF, G.CRZF.10, G.RODM, AU.GIRL, AU.MTKN, AU.CARL, S1.AUMAZ, AU.MUN, S1.AUBUS, AU.RKGY, S1.AUALB, GE.UGM, II.KAPI, II.DGAR, G.RER, AU.MAW, IU.CASY, II.PALK.10, II.MSEY, IN.MNC, IU.NWAO; full days 7-9 Mar 2014 and 14 earthquake windows; StationXML responses. New in E19 compared with E04/E04b: PAF, CRZF, MTKN, CARL, AUMAZ, MUN, RKGY, UGM, KAPI, MAW, CASY, PALK, MSEY, MNC, NWAO, DGAR full day.'
+  url_or_bucket: https://service.earthscope.org/fdsnws/dataselect/1/query?net=..&sta=..&loc=..&cha=..&start=..&end=.. ; station service level=response
+  access_method: anonymous HTTPS (FDSN)
+  accessible_from_here: 'yes for the 24 stations listed (HTTP 200, >= 98 % coverage 8 Mar 00-03 UTC; downloaded 2026-12-21 to data/cache/seismic_e19/). HTTP 204 (no data) for G.ROCAM, G.DRV, MR.MRIV, PS.KSI, S1.AUCAR (Mar 2014), G.CRZF loc 00, II.PALK loc 00 (8 Mar), and all GE stations except UGM (CISI, SMRI, JAGI, MNAI, MMRI, SOEI, LHMI, GSI, KAAM, HMDM): metadata only; waveforms at GEOFON/IPGP (blocked)'
+  format: miniSEED, StationXML
+  temporal_coverage: 2014-03-07 to 2014-03-09 (full days); control windows Feb-Apr 2014
+  spatial_coverage: Indian Ocean islands, WA coast, Java, Sulawesi, Antarctica, Sri Lanka, Seychelles, Lakshadweep
+  provenance: primary (network operators via EarthScope DMC)
+  uncertainty_notes: S1 records carry float32 sampling rates (99.99999 Hz), rounded; S1.AUBUS has ~78 short (20-70 s) gaps per day
+  size_estimate: 721 MB (incl. derived 1-s power series)
+  limitations: GE (Indonesia, Maldives) and several G stations not served; 3-8 Hz noise ranges 2.7 (NWAO) to 1,311 nm/s (CARL, urban)
+  used_by_experiments:
+  - E19
+- id: D153
+  name: Global CMT monthly NDK catalog files Feb-Apr 2014 (GitHub mirror in obspyDMT)
+  description: GCMT NDK (PDE/SWEQ hypocentre, origin time, moment tensor, scalar moment) used to select 14 positive-control earthquakes for E19 by rule (depth <= 35 km, 50-3 S, 55-120 E).
+  url_or_bucket: https://raw.githubusercontent.com/kasra-hosseini/obspyDMT/master/obspyDMT/gcmt_catalog/NEW_MONTHLY/{feb14,mar14,apr14}.ndk
+  access_method: anonymous HTTPS (GitHub raw)
+  accessible_from_here: 'yes (2026-12-21; data/cache/seismic_e19/catalog/; sha256 feb14 a089ff4a..., mar14 cca59c5b..., apr14 7f73194c...)'
+  format: NDK text
+  temporal_coverage: Feb-Apr 2014
+  spatial_coverage: global
+  provenance: secondary mirror of the Global CMT Project catalog (primary at globalcmt.org, not probed); USGS, ISC, EMSC and GEOFON event services blocked
+  uncertainty_notes: GCMT completeness ~Mw 4.8-5; no smaller events available
+  size_estimate: 64-96 kB per month
+  limitations: no events below ~Mw 4.7, so the positive controls are ~3 magnitude units above the MH370-equivalent sources
+  used_by_experiments:
+  - E19
+- id: D154
+  name: IMOS Perth Canyon logger 3376 recordings at the predicted T-phase times of E19 control earthquakes (Feb-Apr 2014)
+  description: 7 files (307 s each) spanning predicted T onsets of GCMT control events. One clean T-phase (2014-03-15 23:22 Mid-Indian Ridge Mw 4.90, 5,322 km; SEL 138.2 dB re 1 uPa^2 s, 5-200 Hz) is the acoustic anchor (ESL ~263 dB, E06 TL scale) for the E19 sensitivity; the others are whale, airgun or ship contaminated or capture only coda.
+  url_or_bucket: https://imos-data.s3.amazonaws.com/IMOS/ANMN/Acoustic/PAPCA/3376/{YYYYMMDD}/raw/*.DAT
+  access_method: anonymous HTTPS (S3)
+  accessible_from_here: yes (downloaded 2026-12-21 to data/cache/imos/raw/3376_e19/)
+  format: Curtin CMST .DAT (E06 imos_reader.py, E06 calibration)
+  temporal_coverage: 2014-02-20, 02-23, 03-15, 03-16, 03-25, 04-10, 04-28
+  spatial_coverage: point (Perth Canyon)
+  provenance: primary (IMOS / Curtin CMST)
+  uncertainty_notes: E06 clock drift model extrapolated to Feb-Apr (< 6 s); 1/3 duty cycle
+  size_estimate: 3.7 MB per file
+  limitations: single anchor event; ESL depends on the E06 TL/site-loss model (+-10-15 dB)
+  used_by_experiments:
+  - E19

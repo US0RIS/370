@@ -1,0 +1,40 @@
+station,tier,note,arc_min_km,days_requested,days_returned,ctl_requested,ctl_returned,sps,cov_7Mar,cov_8Mar,cov_9Mar,cov_8Mar_0000_0300,n_segments_3d,sensitivity_counts_per_m_s,noise_rms_3_8Hz_nm_s_median_ctl,dead_or_flat
+II.COCO.10.BHZ,A,Cocos (Keeling) I.; used in E04/E04b,1192,3,3,14,14,40.0,1.0,1.0,1.0,1.0,1.0,2010540000.0,252.5,False
+AU.XMIS..BHZ,A,Christmas I.; used in E04b,1066,3,3,14,13,40.0,1.0,1.0,1.0,1.0,1.0,2506580000.0,28.958,False
+G.AIS.00.BHZ,A,Amsterdam I.; used in E04/E04b,490,3,3,14,14,20.0,1.0,1.0,1.0,1.0,1.0,2516610000.0,47.872,False
+G.PAF.00.BHZ,A,Kerguelen (Port-aux-Francais); NEW,1279,3,3,14,13,20.0,1.0,1.0,1.0,1.0,1.0,5922500000.0,3.542,False
+G.CRZF.10.BHZ,A,"Crozet (Ile de la Possession); NEW; loc 00 returns HTTP 204 for Mar 2014, loc 10 served",2440,3,3,14,8,20.0,1.0,1.0,1.0,1.0,1.0,4140630000.0,73.55,False
+G.RODM.00.BHZ,A,Rodrigues; used in E04b,2921,3,3,14,13,20.0,1.0,1.0,1.0,1.0,1.0,2516610000.0,57.956,False
+G.ROCAM.00.BHZ,A,Rodrigues (second site); NEW,2919,3,0,14,0,,,,,,,,,
+GE.GSI..BHZ,A,"Gunungsitoli, Nias I.; NEW",2486,3,0,14,0,,,,,,,,,
+AU.GIRL..BHZ,A,Giralia WA; used in E04b,1052,3,3,14,14,40.0,1.0,1.0,1.0,1.0,1.0,2508730000.0,4.451,False
+S1.AUCAR..HHZ,A,Carnarvon WA; NEW,1077,3,0,14,3,,,,,,,,,
+AU.MTKN.00.SHZ,A,Mt Kenneth (Perth) WA; NEW,1561,3,3,14,11,20.0,0.9976,0.9969,0.9976,1.0,4.0,251651600.0,213.906,False
+AU.CARL.00.SHZ,A,Carlisle (Perth) WA; NEW,1577,3,3,14,10,20.0,0.9976,0.9969,0.9979,1.0,4.0,246818191.4,1310.555,False
+S1.AUMAZ..HHZ,A,Perth hills WA; NEW,1587,3,3,14,7,100.0,0.9837,0.9977,0.997,0.9981,62.0,2494475398.462194,54.149,False
+AU.MUN..BHZ,A,Mundaring WA; NEW,1601,3,3,14,14,40.0,1.0,1.0,1.0,1.0,1.0,2516580000.0,4.302,False
+S1.AUBUS..HHZ,A,Busselton WA; used in E04b (BHZ 10 sps there),1606,3,3,14,13,100.0,0.8669,0.9822,0.9729,0.9843,596.0,2510646435.3680196,148.365,False
+AU.RKGY..SHZ,A,Rocky Gully WA; NEW,1783,3,3,14,14,40.0,1.0,0.999,0.999,0.9918,3.0,3279215643.0,2.818,False
+S1.AUALB..HHZ,A,Albany WA; used in E04b (BHZ 10 sps there),1878,3,3,14,12,100.0,0.9859,0.9961,0.9954,0.9944,66.0,2500737679.7972455,431.161,False
+GE.CISI..BHZ,A,"Cisompet, W Java; NEW",1430,3,0,14,0,,,,,,,,,
+GE.UGM..BHZ,A,"Wanagama, Yogyakarta; NEW",1493,3,3,14,14,20.0,1.0,1.0,1.0,1.0,1.0,629145000.0,11.353,False
+GE.SMRI..BHZ,A,"Semarang, C Java; NEW",1577,3,0,14,0,,,,,,,,,
+GE.JAGI..BHZ,A,"Jajag, E Java; NEW",1651,3,0,14,0,,,,,,,,,
+GE.MNAI..BHZ,A,"Manna, SW Sumatra; NEW",1747,3,0,14,0,,,,,,,,,
+PS.KSI.00.BHZ,A,"Kotabumi, S Sumatra; NEW",1826,3,0,14,0,,,,,,,,,
+GE.MMRI..BHZ,A,"Maumere, Flores; NEW",2289,3,0,14,0,,,,,,,,,
+II.KAPI.00.BHZ,A,"Kappang, Sulawesi; NEW",2347,3,3,14,14,20.0,1.0,1.0,1.0,1.0,1.0,3568950000.0,11.637,False
+GE.SOEI..BHZ,A,"Soe, Timor; NEW",2409,3,0,14,0,,,,,,,,,
+GE.LHMI..BHZ,A,"Lhokseumawe, N Sumatra; NEW",2924,3,0,14,0,,,,,,,,,
+II.DGAR.00.BHZ,B,"Diego Garcia, 3,671 km; E04 used 2 h of a mirror copy",3671,3,3,14,14,20.0,1.0,1.0,1.0,1.0,1.0,3863990000.0,117.597,False
+G.RER.00.BHZ,B,"Reunion, 3,273 km; used in E04b",3273,3,3,14,14,20.0,1.0,1.0,1.0,1.0,1.0,5670760000.0,6.796,False
+MR.MRIV..HHZ,B,"Mauritius, 3,229 km; NEW",3229,3,0,14,0,,,,,,,,,
+AU.MAW..BHZ,B,"Mawson, Antarctica, 3,165 km; NEW (requested)",3165,3,3,14,14,40.0,1.0,1.0,1.0,1.0,1.0,2999985000.0,6.922,False
+IU.CASY.00.BHZ,B,"Casey, Antarctica, 3,336 km; NEW",3336,3,3,14,14,20.0,1.0,1.0,1.0,1.0,1.0,4207770000.0,4.928,False
+G.DRV.00.BHZ,B,"Dumont d'Urville, Antarctica, 4,504 km; NEW (requested)",4504,3,0,14,0,,,,,,,,,
+II.PALK.10.BHZ,B,"Pallekele, Sri Lanka, 3,995 km, 97 km inland; NEW (requested); loc 00 has no 8 Mar data (HTTP 204), loc 10 served",3995,3,3,14,12,40.0,1.0,1.0,1.0,1.0,1.0,2003200000.0,5.831,False
+II.MSEY.00.BHZ,B,"Mahe, Seychelles, 4,798 km; NEW (requested)",4798,3,3,14,14,20.0,1.0,1.0,1.0,1.0,1.0,3634450000.0,3.863,False
+GE.KAAM..BHZ,B,"Kaafu atoll, Maldives, 4,117 km; NEW (requested)",4117,3,0,14,0,,,,,,,,,
+GE.HMDM..BHZ,B,"Hanimaadhoo, Maldives, 4,537 km; NEW (requested)",4537,3,0,14,0,,,,,,,,,
+IN.MNC..HHZ,B,"Minicoy, Lakshadweep, 4,659 km; NEW (requested)",4659,3,3,14,8,100.0,0.8756,0.9764,0.977,1.0,12.0,467279000.0,40.11,False
+IU.NWAO.00.BHZ,B,"Narrogin WA, 147 km inland; NEW",1731,3,3,14,9,20.0,1.0,1.0,0.9071,1.0,3.0,3325280000.0,2.65,False

@@ -1,0 +1,28 @@
+best grid point: lat -39.00  t0 00:27:10 UTC  S=25.40
+II.COCO.10.BHZ   contrib@best  0.00  station max over grid  2.13 (own null q50  2.29, q95  2.90, p 0.63)  arrival@best 01:02:43
+AU.XMIS..BHZ     contrib@best  0.00  station max over grid 11.96 (own null q50  4.19, q95 11.86, p 0.05)  arrival@best 01:08:52
+G.AIS.00.BHZ     contrib@best  0.81  station max over grid  1.53 (own null q50  1.94, q95  2.81, p 0.70)  arrival@best 00:35:50
+G.PAF.00.BHZ     contrib@best  1.04  station max over grid  2.20 (own null q50  7.45, q95 19.92, p 0.97)  arrival@best 00:46:13
+G.CRZF.10.BHZ    contrib@best  1.88  station max over grid  2.34 (own null q50  2.47, q95  4.52, p 0.55)  arrival@best 00:59:52
+G.RODM.00.BHZ    contrib@best  0.13  station max over grid  2.67 (own null q50  3.39, q95  4.46, p 0.82)  arrival@best 01:01:41
+AU.GIRL..BHZ     contrib@best  0.00  station max over grid  5.97 (own null q50  6.97, q95  9.20, p 0.66)  arrival@best 01:02:45
+AU.MTKN.00.SHZ   contrib@best  2.99  station max over grid  3.11 (own null q50  2.41, q95  5.37, p 0.35)  arrival@best 00:58:19
+AU.CARL.00.SHZ   contrib@best  2.71  station max over grid  2.92 (own null q50  4.73, q95  6.32, p 0.85)  arrival@best 00:58:17
+S1.AUMAZ..HHZ    contrib@best  3.73  station max over grid  4.23 (own null q50  3.03, q95  4.11, p 0.05)  arrival@best 00:58:18
+AU.MUN..BHZ      contrib@best  0.68  station max over grid  2.34 (own null q50  9.43, q95 17.75, p 0.96)  arrival@best 00:58:20
+S1.AUBUS..HHZ    contrib@best  0.00  station max over grid  2.17 (own null q50  2.43, q95  2.77, p 0.69)  arrival@best 00:56:46
+AU.RKGY..SHZ     contrib@best  0.00  station max over grid  1.46 (own null q50 16.27, q95 27.32, p 1.00)  arrival@best 00:57:34
+S1.AUALB..HHZ    contrib@best  1.78  station max over grid  7.10 (own null q50  3.12, q95  5.99, p 0.00)  arrival@best 00:58:42
+GE.UGM..BHZ      contrib@best  9.65  station max over grid 10.18 (own null q50  8.28, q95 10.27, p 0.18)  arrival@best 01:14:31
+II.KAPI.00.BHZ   contrib@best  0.00  station max over grid  2.26 (own null q50  1.97, q95  2.74, p 0.32)  arrival@best 01:23:35
+
+AUALB alone: max 7.10 at lat -38.75 t0 01:04:30, predicted onset 01:35:33 UTC (window +-57 s)
+  AUALB max log STA/LTA 2.21 (ratio 9.1) at 01:37:00 UTC
+  AU.RKGY..SHZ     same source: max STA/LTA 1.21 in its window 01:33:30-01:36:02 (open path True)
+  S1.AUBUS..HHZ    same source: max STA/LTA 7.48 in its window 01:32:41-01:35:11 (open path True)
+  AU.MTKN.00.SHZ   same source: max STA/LTA 1.23 in its window 01:34:11-01:36:45 (open path True)
+  AU.CARL.00.SHZ   same source: max STA/LTA 3.74 in its window 01:34:09-01:36:43 (open path True)
+  S1.AUMAZ..HHZ    same source: max STA/LTA 2.81 in its window 01:34:10-01:36:44 (open path True)
+  AU.MUN..BHZ      same source: max STA/LTA 1.66 in its window 01:34:12-01:36:45 (open path True)
+  IU.NWAO.00.BHZ   same source: max STA/LTA 2.69 in its window 01:33:42-01:36:14 (open path True)
+  AU.GIRL..BHZ     same source: max STA/LTA 2.08 in its window 01:38:29-01:41:13 (open path True)

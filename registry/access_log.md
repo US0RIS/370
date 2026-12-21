@@ -173,3 +173,16 @@ data.rda.ucar.edu, thredds.rda.ucar.edu, osdf-director.osg-htc.org
 | aadc-datasets.s3.amazonaws.com | 403 AccessDenied (private bucket) | |
 | s3.amazonaws.com/elevation-tiles-prod (terrarium z5) | OK | 81 tiles, coarse bathymetry (D151) |
 | api.datacite.org, campagnes.flotteoceanographique.fr (doi.org targets of OHA-SIS-BIO cruise/observatory DOIs), journals.plos.org, www.nature.com | **blocked (proxy connect_rejected 403)** | one probe each; do not re-probe |
+
+## Round 3, workstream F: extended seismic search (E19), 2026-12-21
+
+| probe | result | notes |
+|---|---|---|
+| service.earthscope.org `fdsnws/station` (80 S-12 N, 30-160 E, BHZ/HHZ/SHZ, 7-9 Mar 2014, level=channel) | OK | 603 channels; `experiments/E19_seismic_extended/stations_query.txt` |
+| service.earthscope.org `fdsnws/dataselect` 24 stations x 3 days + control windows | OK (HTTP 200) | II.COCO.10, AU.XMIS, G.AIS, G.PAF, G.CRZF.10, G.RODM, AU.GIRL, AU.MTKN, AU.CARL, S1.AUMAZ, AU.MUN, S1.AUBUS, AU.RKGY, S1.AUALB, GE.UGM, II.KAPI, II.DGAR, G.RER, AU.MAW, IU.CASY, II.PALK.10, II.MSEY, IN.MNC, IU.NWAO (D152); per-request log in `E19/download_log*.csv` |
+| service.earthscope.org `fdsnws/dataselect` G.ROCAM, G.DRV, MR.MRIV, PS.KSI, S1.AUCAR (Mar 2014), G.CRZF loc 00, II.PALK loc 00 (8 Mar), GE.CISI/SMRI/JAGI/MNAI/MMRI/SOEI/LHMI/GSI/KAAM/HMDM | **HTTP 204 (no data)** | metadata/responses are listed, waveforms are not held; GE data live at GEOFON, G at IPGP/RESIF |
+| service.earthscope.org `fdsnws/event/1/query` | HTTP 404 | retired |
+| geofon.gfz-potsdam.de, earthquake.usgs.gov, www.isc.ac.uk, www.seismicportal.eu | **blocked (proxy connect_rejected, HTTP 403)** | one probe each; ws.resif.fr, ws.ipgp.fr, auspass.edu.au already listed as blocked, not re-probed |
+| raw.githubusercontent.com `kasra-hosseini/obspyDMT/.../gcmt_catalog/NEW_MONTHLY/{feb14,mar14,apr14}.ndk` | OK | GCMT catalog mirror used for positive controls (D153) |
+| naturalearth.s3.amazonaws.com `50m_physical/ne_50m_land.zip` (cartopy) | OK | land mask for path screening |
+| imos-data S3 `PAPCA/3376/{20140220,0223,0315,0316,0325,0410,0428}/raw/` | OK | 7 files at control-event T times (D154) |
