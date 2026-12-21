@@ -1,0 +1,29 @@
+{
+ "-90..-39.5": {
+  "in_coverage_missed": 0.001,
+  "outside_coverage": 0.05
+ },
+ "-39.5..-36": {
+  "in_coverage_missed": 0.286,
+  "outside_coverage": 0.151
+ },
+ "-36..-33": {
+  "in_coverage_missed": 0.232,
+  "outside_coverage": 0.133
+ },
+ "-33..-30": {
+  "in_coverage_missed": 0.077,
+  "outside_coverage": 0.045
+ },
+ "-30..-25": {
+  "in_coverage_missed": 0.011,
+  "outside_coverage": 0.013
+ },
+ "-25..0": {
+  "in_coverage_missed": 0.0,
+  "outside_coverage": 0.002
+ },
+ "glide_share_pre": 0.1,
+ "glide_share_post": 0.374,
+ "outside_coverage_unpiloted_post": 0.055
+}

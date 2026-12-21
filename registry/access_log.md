@@ -111,3 +111,16 @@ data.rda.ucar.edu, thredds.rda.ucar.edu, osdf-director.osg-htc.org
 | raw.githubusercontent `AleksanderLidtke/ConjunctionDetection` `Covariance 3LEs/25063.txt` | OK | TRMM 3LEs, Oct 2013 only (used as orbit-shape template) |
 | noaa-icoads-pds, noaa-cdr-icoads-pds (S3) | NoSuchBucket | |
 | noaa-wod-pds `2014/wod_xbt_2014.nc` | OK (444 MB) | D054 |
+
+## Round 2 — reconstruction investigator (E09/E10), 2026-12-21
+
+| probe | result | notes |
+|---|---|---|
+| www.atsb.gov.au (curl, HTTP/2 and HTTP/1.1) | blocked (stream reset / empty reply); WebFetch: DNS not resolvable | already listed as blocked; one probe only. ATSB Oct-2014 *Flight Path Analysis Update* obtained instead as a text transcription (below) |
+| atsb.gov.au (no www) | blocked (proxy 403) | |
+| git clone --filter=blob:none gmkf7vfyfb-web/flight-mh370-revisited | OK | NOTE: `git ls-tree -l` on a blobless clone fetches every blob — use `ls-tree --name-only` |
+| raw: gmkf7vfyfb-web/flight-mh370-revisited (commit ea0d1ae) | OK | **SIR 2018 main volume** (court-filing copy, 495 pp.) `ISO Sept 28 Status/inputs/papers/aero/sir.pdf`; **Appendix 1.6E Boeing performance analysis (text)** and ATSB 8-Oct-2014 update (text) in `ISO Sept 28 Status/inputs/end-of-flight/report-text/`; Ulich *9M-MRO Fuel Model* V5.6 workbook (`Archive Sep 29 loose files/downloads/MH370/9M-MRO Fuel Model V5.X.xlsm`, Boeing-derived, kept in data/cache only); MH371 ACARS xlsx (`library_full_audit/MH370/`, provenance unverified); OI 2018 CAPTION outline and Bluefin-21 geojson (`ISO Sept 28 Status/inputs/search-coverage/`) |
+| git clone lilani-dk/mh370-open-search-map (commit 140d63d) | OK | OI 2018 coverage traced from Malaysian MOT weekly update maps (source PDFs on web.archive.org, not re-fetchable here), 2025-26 and 2026 AIS footprints |
+| git clone rpinho/mh370-armada-residual-map-2026 | OK | no primary coverage data beyond the CAPTION KML outline; not used |
+| s3 ausseabed-public-bathymetry `L3/4421-30_mh370_2017_eCat100315/bathymetry_150m_all_3857.tif` | OK | 280 MB COG; read overview ×4 for 84–106°E, 42–22°S |
+| GitHub code search: "Appendix 1.6E", Trent 892 fuel tables, MH370 fuel flow | OK | leads listed above; mkmyhre/mh370-analysis-tool fuel doc cites an mh370report.com PDF of App. 1.6E (host not probed) |

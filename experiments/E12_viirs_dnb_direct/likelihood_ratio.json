@@ -1,0 +1,50 @@
+{
+ "n_satcom_ok": 4502,
+ "f_ac_per_km2_R2": 7.070410621585754e-05,
+ "f_ac_per_km2_R5": 8.201676321039475e-05,
+ "f_ac_per_km2_R10": 6.999706515369897e-05,
+ "lambda_same_granule_R50_per_km2": 0.0,
+ "count_same_granule_R50": 0,
+ "lambda_same_granule_R100_per_km2": 6.366197723675813e-05,
+ "count_same_granule_R100": 2,
+ "lambda_same_granule_R200_per_km2": 0.00011140846016432674,
+ "count_same_granule_R200": 14,
+ "lambda_dark_nights_1_8_Mar_R50_per_km2": 0.0001818913635335946,
+ "count_dark_nights_1_8_Mar_R50": 20,
+ "lambda_dark_nights_1_8_Mar_R100_per_km2": 0.0002569215509912024,
+ "count_dark_nights_1_8_Mar_R100": 113,
+ "lambda_dark_nights_1_8_Mar_R200_per_km2": 0.000135281701628111,
+ "count_dark_nights_1_8_Mar_R200": 238,
+ "hpd95_area_km2": 13881.389417552115,
+ "detections_0307_in_hpd95": [
+  {
+   "lat": 5.368747095,
+   "lon": 94.131253305,
+   "z": 12.0
+  },
+  {
+   "lat": 4.768746615,
+   "lon": 94.968753975,
+   "z": 9.6
+  },
+  {
+   "lat": 4.768746615,
+   "lon": 94.972920645,
+   "z": 9.6
+  },
+  {
+   "lat": 4.731246585,
+   "lon": 94.318753455,
+   "z": 11.0
+  },
+  {
+   "lat": 4.731246585,
+   "lon": 94.322920125,
+   "z": 11.0
+  }
+ ],
+ "f_ac_R5_turnprior_sd60s": 0.0002653589220889526,
+ "f_ac_R5_turnprior_sd180s": 0.00012661707720631863,
+ "f_ac_R5_turnprior_sd360s": 9.454560399724071e-05,
+ "LR_over_pdet_R5_uniformprior": 0.3192288186568016
+}

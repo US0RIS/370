@@ -1,0 +1,158 @@
+/usr/local/lib/python3.13/site-packages/scipy/ndimage/_filters.py:2444: RuntimeWarning: All-NaN slice encountered
+  _nd_image.generic_filter(input, function, footprint, output, mode,
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: divide by zero encountered in divide
+  z = (x - b) / s
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: invalid value encountered in divide
+  z = (x - b) / s
+d20140301_t1902 valid km2 476468 dets 173
+/usr/local/lib/python3.13/site-packages/scipy/ndimage/_filters.py:2444: RuntimeWarning: All-NaN slice encountered
+  _nd_image.generic_filter(input, function, footprint, output, mode,
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: divide by zero encountered in divide
+  z = (x - b) / s
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: invalid value encountered in divide
+  z = (x - b) / s
+d20140301_t1908 valid km2 474614 dets 160
+/usr/local/lib/python3.13/site-packages/scipy/ndimage/_filters.py:2444: RuntimeWarning: All-NaN slice encountered
+  _nd_image.generic_filter(input, function, footprint, output, mode,
+d20140302_t1844 valid km2 555036 dets 148
+/usr/local/lib/python3.13/site-packages/scipy/ndimage/_filters.py:2444: RuntimeWarning: All-NaN slice encountered
+  _nd_image.generic_filter(input, function, footprint, output, mode,
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: divide by zero encountered in divide
+  z = (x - b) / s
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: invalid value encountered in divide
+  z = (x - b) / s
+d20140303_t1827 valid km2 554055 dets 114
+/usr/local/lib/python3.13/site-packages/scipy/ndimage/_filters.py:2444: RuntimeWarning: All-NaN slice encountered
+  _nd_image.generic_filter(input, function, footprint, output, mode,
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: divide by zero encountered in divide
+  z = (x - b) / s
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: invalid value encountered in divide
+  z = (x - b) / s
+d20140303_t2009 valid km2 490225 dets 282
+/usr/local/lib/python3.13/site-packages/scipy/ndimage/_filters.py:2444: RuntimeWarning: All-NaN slice encountered
+  _nd_image.generic_filter(input, function, footprint, output, mode,
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: divide by zero encountered in divide
+  z = (x - b) / s
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: invalid value encountered in divide
+  z = (x - b) / s
+d20140304_t1809 valid km2 385312 dets 86
+/usr/local/lib/python3.13/site-packages/scipy/ndimage/_filters.py:2444: RuntimeWarning: All-NaN slice encountered
+  _nd_image.generic_filter(input, function, footprint, output, mode,
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: divide by zero encountered in divide
+  z = (x - b) / s
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: invalid value encountered in divide
+  z = (x - b) / s
+d20140304_t1946 valid km2 391199 dets 187
+/usr/local/lib/python3.13/site-packages/scipy/ndimage/_filters.py:2444: RuntimeWarning: All-NaN slice encountered
+  _nd_image.generic_filter(input, function, footprint, output, mode,
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: divide by zero encountered in divide
+  z = (x - b) / s
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: invalid value encountered in divide
+  z = (x - b) / s
+d20140304_t1952 valid km2 556217 dets 128
+/usr/local/lib/python3.13/site-packages/scipy/ndimage/_filters.py:2444: RuntimeWarning: All-NaN slice encountered
+  _nd_image.generic_filter(input, function, footprint, output, mode,
+d20140305_t1929 valid km2 556755 dets 182
+/usr/local/lib/python3.13/site-packages/scipy/ndimage/_filters.py:2444: RuntimeWarning: All-NaN slice encountered
+  _nd_image.generic_filter(input, function, footprint, output, mode,
+d20140306_t1911 valid km2 557460 dets 133
+/usr/local/lib/python3.13/site-packages/scipy/ndimage/_filters.py:2444: RuntimeWarning: All-NaN slice encountered
+  _nd_image.generic_filter(input, function, footprint, output, mode,
+d20140307_t1854 valid km2 555942 dets 153
+/usr/local/lib/python3.13/site-packages/scipy/ndimage/_filters.py:2444: RuntimeWarning: All-NaN slice encountered
+  _nd_image.generic_filter(input, function, footprint, output, mode,
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: divide by zero encountered in divide
+  z = (x - b) / s
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: invalid value encountered in divide
+  z = (x - b) / s
+d20140308_t1830 valid km2 555768 dets 234
+/usr/local/lib/python3.13/site-packages/scipy/ndimage/_filters.py:2444: RuntimeWarning: All-NaN slice encountered
+  _nd_image.generic_filter(input, function, footprint, output, mode,
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: divide by zero encountered in divide
+  z = (x - b) / s
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: invalid value encountered in divide
+  z = (x - b) / s
+d20140308_t1836 valid km2 390479 dets 190
+/usr/local/lib/python3.13/site-packages/scipy/ndimage/_filters.py:2444: RuntimeWarning: All-NaN slice encountered
+  _nd_image.generic_filter(input, function, footprint, output, mode,
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: divide by zero encountered in divide
+  z = (x - b) / s
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: invalid value encountered in divide
+  z = (x - b) / s
+d20140308_t2013 valid km2 555140 dets 181
+/usr/local/lib/python3.13/site-packages/scipy/ndimage/_filters.py:2444: RuntimeWarning: All-NaN slice encountered
+  _nd_image.generic_filter(input, function, footprint, output, mode,
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: divide by zero encountered in divide
+  z = (x - b) / s
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: invalid value encountered in divide
+  z = (x - b) / s
+d20140309_t1813 valid km2 299526 dets 109
+/usr/local/lib/python3.13/site-packages/scipy/ndimage/_filters.py:2444: RuntimeWarning: All-NaN slice encountered
+  _nd_image.generic_filter(input, function, footprint, output, mode,
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: divide by zero encountered in divide
+  z = (x - b) / s
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: invalid value encountered in divide
+  z = (x - b) / s
+d20140309_t1955 valid km2 553204 dets 128
+/usr/local/lib/python3.13/site-packages/scipy/ndimage/_filters.py:2444: RuntimeWarning: All-NaN slice encountered
+  _nd_image.generic_filter(input, function, footprint, output, mode,
+d20140310_t1938 valid km2 556032 dets 712
+/usr/local/lib/python3.13/site-packages/scipy/ndimage/_filters.py:2444: RuntimeWarning: All-NaN slice encountered
+  _nd_image.generic_filter(input, function, footprint, output, mode,
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: divide by zero encountered in divide
+  z = (x - b) / s
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: invalid value encountered in divide
+  z = (x - b) / s
+d20140311_t1915 valid km2 476542 dets 2697
+/usr/local/lib/python3.13/site-packages/scipy/ndimage/_filters.py:2444: RuntimeWarning: All-NaN slice encountered
+  _nd_image.generic_filter(input, function, footprint, output, mode,
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: divide by zero encountered in divide
+  z = (x - b) / s
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: invalid value encountered in divide
+  z = (x - b) / s
+d20140311_t1920 valid km2 474749 dets 4910
+/usr/local/lib/python3.13/site-packages/scipy/ndimage/_filters.py:2444: RuntimeWarning: All-NaN slice encountered
+  _nd_image.generic_filter(input, function, footprint, output, mode,
+d20140312_t1857 valid km2 557588 dets 6538
+/usr/local/lib/python3.13/site-packages/scipy/ndimage/_filters.py:2444: RuntimeWarning: All-NaN slice encountered
+  _nd_image.generic_filter(input, function, footprint, output, mode,
+d20140313_t1840 valid km2 557588 dets 674
+/usr/local/lib/python3.13/site-packages/scipy/ndimage/_filters.py:2444: RuntimeWarning: All-NaN slice encountered
+  _nd_image.generic_filter(input, function, footprint, output, mode,
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: divide by zero encountered in divide
+  z = (x - b) / s
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: invalid value encountered in divide
+  z = (x - b) / s
+d20140314_t1822 valid km2 557588 dets 332
+/usr/local/lib/python3.13/site-packages/scipy/ndimage/_filters.py:2444: RuntimeWarning: All-NaN slice encountered
+  _nd_image.generic_filter(input, function, footprint, output, mode,
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: divide by zero encountered in divide
+  z = (x - b) / s
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: invalid value encountered in divide
+  z = (x - b) / s
+d20140314_t1959 valid km2 393617 dets 3172
+/usr/local/lib/python3.13/site-packages/scipy/ndimage/_filters.py:2444: RuntimeWarning: All-NaN slice encountered
+  _nd_image.generic_filter(input, function, footprint, output, mode,
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: divide by zero encountered in divide
+  z = (x - b) / s
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: invalid value encountered in divide
+  z = (x - b) / s
+d20140314_t2005 valid km2 494313 dets 681
+{
+ "candidate": {
+  "det": {
+   "lat": 5.368747095,
+   "lon": 94.131253305,
+   "z": 12.015190124511719,
+   "rad": 0.7489705681800842,
+   "bg": 0.03803581744432449,
+   "sig": 0.05916966497898102
+  },
+  "dist_km": 0.23389070144339769
+ },
+ "density_ge_cand_per_1e4km2": {
+  "all_nights": 1.6700883297007005,
+  "same_granule": 0.8454123004219378
+ }
+}
+7 Mar detections: 153  ge cand: 47

@@ -1,0 +1,340 @@
+{
+ "C1_tables": {
+  "lrc": {
+   "n": 348,
+   "mean": -0.5084124059487688,
+   "rms": 0.7366846442709711,
+   "p95abs": 1.5861026913701204
+  },
+  "m084": {
+   "n": 177,
+   "mean": 0.023005898650125513,
+   "rms": 0.055182529544084244,
+   "p95abs": 0.11847236141323009
+  },
+  "hold": {
+   "n": 30,
+   "mean": -0.15983769671347675,
+   "rms": 0.23339804162115269,
+   "p95abs": 0.5476490679654911
+  },
+  "mrc_ulich_reconstruction": {
+   "n": 194,
+   "mean": -0.015919760575104525,
+   "rms": 0.0198481091072656
+  },
+  "ci52_ulich_reconstruction": {
+   "n": 194,
+   "mean": -0.010377365402885487,
+   "rms": 0.015090475980485173
+  },
+  "in_sample_rms": 0.007506157030155501
+ },
+ "C2_boeing_table4": {
+  "model_h_pda0": {
+   "n": 14,
+   "mean_diff_h": 0.0,
+   "rms_h": 0.243,
+   "max_abs_h": 0.64,
+   "mean_frac": -0.0013
+  },
+  "model_h_pda1p5": {
+   "n": 14,
+   "mean_diff_h": -0.088,
+   "rms_h": 0.254,
+   "max_abs_h": 0.53,
+   "mean_frac": -0.0161
+  },
+  "rows": [
+   {
+    "FL": 400,
+    "TAS": 494,
+    "mach_printed": 0.861,
+    "mach_from_TAS": 0.861,
+    "boeing_h": 5.0,
+    "model_h_pda0": 5.54,
+    "model_h_pda1p5": 5.46,
+    "nm_check": 2470,
+    "boeing_nm": 2491,
+    "in_table_domain": false
+   },
+   {
+    "FL": 400,
+    "TAS": 475,
+    "mach_printed": 0.828,
+    "mach_from_TAS": 0.828,
+    "boeing_h": 5.9,
+    "model_h_pda0": 5.74,
+    "model_h_pda1p5": 5.66,
+    "nm_check": 2802,
+    "boeing_nm": 2803,
+    "in_table_domain": true
+   },
+   {
+    "FL": 400,
+    "TAS": 469,
+    "mach_printed": 0.818,
+    "mach_from_TAS": 0.818,
+    "boeing_h": 6.0,
+    "model_h_pda0": 5.8,
+    "model_h_pda1p5": 5.71,
+    "nm_check": 2814,
+    "boeing_nm": 2806,
+    "in_table_domain": true
+   },
+   {
+    "FL": 400,
+    "TAS": 417,
+    "mach_printed": 0.727,
+    "mach_from_TAS": 0.727,
+    "boeing_h": 6.1,
+    "model_h_pda0": 6.44,
+    "model_h_pda1p5": 6.35,
+    "nm_check": 2544,
+    "boeing_nm": 2538,
+    "in_table_domain": true
+   },
+   {
+    "FL": 350,
+    "TAS": 500,
+    "mach_printed": 0.867,
+    "mach_from_TAS": 0.867,
+    "boeing_h": 4.7,
+    "model_h_pda0": 5.03,
+    "model_h_pda1p5": 4.96,
+    "nm_check": 2350,
+    "boeing_nm": 2356,
+    "in_table_domain": false
+   },
+   {
+    "FL": 350,
+    "TAS": 475,
+    "mach_printed": 0.824,
+    "mach_from_TAS": 0.824,
+    "boeing_h": 5.6,
+    "model_h_pda0": 5.55,
+    "model_h_pda1p5": 5.46,
+    "nm_check": 2660,
+    "boeing_nm": 2657,
+    "in_table_domain": true
+   },
+   {
+    "FL": 350,
+    "TAS": 466,
+    "mach_printed": 0.824,
+    "mach_from_TAS": 0.808,
+    "boeing_h": 5.9,
+    "model_h_pda0": 5.69,
+    "model_h_pda1p5": 5.61,
+    "nm_check": 2749,
+    "boeing_nm": 2747,
+    "in_table_domain": true
+   },
+   {
+    "FL": 350,
+    "TAS": 443,
+    "mach_printed": 0.769,
+    "mach_from_TAS": 0.769,
+    "boeing_h": 6.2,
+    "model_h_pda0": 6.0,
+    "model_h_pda1p5": 5.91,
+    "nm_check": 2747,
+    "boeing_nm": 2711,
+    "in_table_domain": true
+   },
+   {
+    "FL": 350,
+    "TAS": 400,
+    "mach_printed": 0.694,
+    "mach_from_TAS": 0.694,
+    "boeing_h": 6.6,
+    "model_h_pda0": 6.56,
+    "model_h_pda1p5": 6.46,
+    "nm_check": 2640,
+    "boeing_nm": 2624,
+    "in_table_domain": true
+   },
+   {
+    "FL": 300,
+    "TAS": 500,
+    "mach_printed": 0.848,
+    "mach_from_TAS": 0.848,
+    "boeing_h": 4.5,
+    "model_h_pda0": 4.48,
+    "model_h_pda1p5": 4.41,
+    "nm_check": 2250,
+    "boeing_nm": 2270,
+    "in_table_domain": true
+   },
+   {
+    "FL": 300,
+    "TAS": 437,
+    "mach_printed": 0.742,
+    "mach_from_TAS": 0.742,
+    "boeing_h": 5.7,
+    "model_h_pda0": 5.67,
+    "model_h_pda1p5": 5.59,
+    "nm_check": 2491,
+    "boeing_nm": 2523,
+    "in_table_domain": true
+   },
+   {
+    "FL": 300,
+    "TAS": 416,
+    "mach_printed": 0.706,
+    "mach_from_TAS": 0.706,
+    "boeing_h": 6.1,
+    "model_h_pda0": 5.94,
+    "model_h_pda1p5": 5.85,
+    "nm_check": 2538,
+    "boeing_nm": 2552,
+    "in_table_domain": true
+   },
+   {
+    "FL": 300,
+    "TAS": 323,
+    "mach_printed": 0.548,
+    "mach_from_TAS": 0.548,
+    "boeing_h": 6.8,
+    "model_h_pda0": 7.44,
+    "model_h_pda1p5": 7.33,
+    "nm_check": 2196,
+    "boeing_nm": 2181,
+    "in_table_domain": true
+   },
+   {
+    "FL": 250,
+    "TAS": 471,
+    "mach_printed": 0.782,
+    "mach_from_TAS": 0.782,
+    "boeing_h": 4.6,
+    "model_h_pda0": 4.62,
+    "model_h_pda1p5": 4.55,
+    "nm_check": 2167,
+    "boeing_nm": 2151,
+    "in_table_domain": true
+   },
+   {
+    "FL": 250,
+    "TAS": 383,
+    "mach_printed": 0.642,
+    "mach_from_TAS": 0.636,
+    "boeing_h": 6.1,
+    "model_h_pda0": 5.89,
+    "model_h_pda1p5": 5.8,
+    "nm_check": 2336,
+    "boeing_nm": 2363,
+    "in_table_domain": true
+   },
+   {
+    "FL": 250,
+    "TAS": 291,
+    "mach_printed": 0.483,
+    "mach_from_TAS": 0.483,
+    "boeing_h": 6.8,
+    "model_h_pda0": 7.08,
+    "model_h_pda1p5": 6.98,
+    "nm_check": 1979,
+    "boeing_nm": 1970,
+    "in_table_domain": true
+   }
+  ]
+ },
+ "C3_boeing_table3": {
+  "pda0.0": {
+   "segments_model_vs_boeing_lb": [
+    [
+     91308,
+     91242
+    ],
+    [
+     90979,
+     90911
+    ],
+    [
+     81316,
+     81104
+    ],
+    [
+     75503,
+     75425
+    ],
+    [
+     73995,
+     73908
+    ]
+   ],
+   "arc1_model_kg": 33564,
+   "arc1_boeing_kg": 33524
+  },
+  "pda0.015": {
+   "segments_model_vs_boeing_lb": [
+    [
+     91229,
+     91242
+    ],
+    [
+     90896,
+     90911
+    ],
+    [
+     81088,
+     81104
+    ],
+    [
+     75189,
+     75425
+    ],
+    [
+     73659,
+     73908
+    ]
+   ],
+   "arc1_model_kg": 33411,
+   "arc1_boeing_kg": 33524
+  }
+ },
+ "C4_mh370_acars": {
+  "obs_burn_kg_from_GWT": 580.6,
+  "gwt_resolution_kg": 18.1,
+  "obs_burn_kg_from_FQIS": "700 +/- 100 (rounding)",
+  "disa_C": 10.5,
+  "pred_pda0": 565.7,
+  "pred_pda1p5": 574.2,
+  "ratio_obs_pred_pda0": 1.026,
+  "note": "level-off at 17:01:43 (34,998 ft); M 0.819->0.821, so a small acceleration term may be included"
+ },
+ "C5_mh371_unverified": {
+  "n_intervals": 42,
+  "total_obs_kg": 21754,
+  "total_pred_pda0_kg": 21596,
+  "ratio_obs_over_pred_pda0": 1.0074,
+  "block30min_ratio_sd": 0.0058,
+  "by_FL": {
+   "280.0": {
+    "n": 11.0,
+    "ratio": 1.0054,
+    "disa": -2.002,
+    "mach": 0.7547
+   },
+   "360.0": {
+    "n": 2.0,
+    "ratio": 1.0108,
+    "disa": 10.25,
+    "mach": 0.8265
+   },
+   "380.0": {
+    "n": 2.0,
+    "ratio": 1.0079,
+    "disa": 4.9,
+    "mach": 0.827
+   },
+   "400.0": {
+    "n": 27.0,
+    "ratio": 1.0079,
+    "disa": 0.587,
+    "mach": 0.8266
+   }
+  }
+ }
+}
