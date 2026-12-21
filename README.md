@@ -27,6 +27,7 @@ passed controls and adversarial review.
 | E04 | Blind island-seismometer T-phase stack (COCO, AIS, DGAR) | **Negative result** | No arrival above an empirical look-elsewhere null (primary p = 0.22). Sensitivity is limited. A spurious p = 0.004 from a coding error was caught and documented |
 | E07 | Rx power / C/N0 as heading constraint | **Inconclusive (data-limited)** | The ~8 dB C/N0 drops in both unanswered calls are a protocol effect (same message types both times), not a manoeuvre. Inversion needs the unpublished antenna pattern |
 | E08 | 2014–17 sonar coverage vs posterior | **Quantified negative evidence** | Public 5 m mosaics give a coverage union of 122,241 km² (published ≈120,000). They cover 84 % of the E02 posterior (20 NM descent). The **VIIRS-pixel end point is 100 % covered out to 30 NM** (98 % at 40 NM) |
+| E04b | Pre-registered 8-station T-phase stack (adds Christmas I., Rodrigues, Réunion, 3 WA stations) | **Negative result** | p = 0.19 (primary); leave-one-out stacks p = 0.09–0.36, no coherent source |
 | E05 | Ulich & Bodin VIIRS-pixel consistency | **Reproduced + new tension** | Post-pixel trajectory reproduced (185.85° → 37.33°S 89.45°E vs their 185.84° → 37.36°S 89.53°E). New: reaching the pixel from the 18:22 radar / 18:28 arc while fitting the 18:40 BFO needs **two large turns** (SSW, then W–NNW, then back to 186°) or ~250 kt with ~1,300 ft/min descent |
 
 Inaccessible from this environment (documented in the registry): NASA LAADS (MODIS/VIIRS 2014), Space-Track/CelesTrak

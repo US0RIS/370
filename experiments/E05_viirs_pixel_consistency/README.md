@@ -1,7 +1,7 @@
 # E05 — Is the Ulich & Bodin (2026) Suomi-NPP VIIRS-DNB candidate consistent with the Inmarsat data?
 
-**Claim tested** (as summarised in the public audit README of R. Pinho, 2026; the original Zenodo paper
-doi:10.5281/zenodo.24509766 could not be fetched from this environment): a DNB pixel at
+**Claim tested** (as summarised in the public audit README of R. Pinho, 2026; the original Zenodo record
+doi:10.5281/zenodo.24509766 is *restricted-access*, checked 2026-12-21, so its stated manoeuvre sequence could not be read): a DNB pixel at
 **18:55:37 UTC, 5.3686°N 94.1292°E** (parallax-corrected 5.3572°N 94.2083°E at FL380) may be MH370, and a
 constant true track of **185.84°** at M0.828 from there fits BTO/BFO and ends near **37.36°S 89.53°E**.
 We did **not** re-examine the imagery (NASA LAADS is blocked here); we test only the geometry and the
