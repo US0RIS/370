@@ -1,0 +1,450 @@
+{
+ "name": "T09L_sat_fuel_covall_late_F",
+ "note": "SATCOM + fuel + every layer strict, change after 19:41, FOB fixed",
+ "groups": {
+  "radar": "hard",
+  "bto": "hard",
+  "bfo": "hard",
+  "logon": "hard",
+  "cov_all": "strict"
+ },
+ "structures": [
+  "LNAV/MACH+turn+late_course",
+  "LNAV/MACH+turn+late_speed",
+  "CTT/MACH+turn+late_alt",
+  "LNAV/LRC+turn+late_alt"
+ ],
+ "verdict": "not_found",
+ "detail": {
+  "best_penalty": 0.9762284718247956,
+  "seed_agreement": false,
+  "seed_penalties_top": [
+   1.4778043528265892,
+   0.9762284718247956,
+   103.75960379720057,
+   158.77800148915645,
+   33.35409907228529,
+   85.5214787803932,
+   2620.9749667911988,
+   173.91210530031964,
+   204.06352700500935,
+   217.1184377595855,
+   2629.8188252005853,
+   292.5988744841522
+  ],
+  "coverage_1d": 0.5626831501831503,
+  "at_bound": [],
+  "best_by_complexity": {
+   "2": 0.9762284718247956
+  },
+  "still_improving_with_complexity": false,
+  "n_evals": 48432
+ },
+ "n_evals": 48432,
+ "wall_s": 233.60305881500244,
+ "runs": [
+  {
+   "method": "cmaes",
+   "structure": "LNAV/MACH+turn+late_course",
+   "seed": 0,
+   "feasible": false,
+   "best_penalty": 1.4778043528265892,
+   "n_evals": 4032,
+   "at_bound": [],
+   "coverage": {
+    "1d": 0.17692307692307693,
+    "2d": 0.02285714285714286,
+    "n": 4032
+   },
+   "group_slack": {
+    "radar": 0.0,
+    "satcom": 0.00898145370124138,
+    "logon": 0.0,
+    "physics": 0.0,
+    "coverage": 1.4688228991253478
+   },
+   "warm": true,
+   "wall_s": 36.79235363006592
+  },
+  {
+   "method": "cmaes",
+   "structure": "LNAV/MACH+turn+late_course",
+   "seed": 1,
+   "feasible": false,
+   "best_penalty": 0.9762284718247956,
+   "n_evals": 4032,
+   "at_bound": [],
+   "coverage": {
+    "1d": 0.14615384615384613,
+    "2d": 0.015357142857142857,
+    "n": 4032
+   },
+   "group_slack": {
+    "radar": 0.0,
+    "satcom": 0.0,
+    "logon": 0.0,
+    "physics": 0.0,
+    "coverage": 0.9762284718247956
+   },
+   "warm": true,
+   "wall_s": 19.044634103775024
+  },
+  {
+   "method": "de",
+   "structure": "LNAV/MACH+turn+late_course",
+   "seed": 0,
+   "feasible": false,
+   "best_penalty": 103.75960379720057,
+   "n_evals": 4056,
+   "at_bound": [],
+   "coverage": {
+    "1d": 1.0,
+    "2d": 0.999642857142857,
+    "n": 4056
+   },
+   "group_slack": {
+    "radar": 0.0,
+    "satcom": 103.40613031148918,
+    "logon": 0.35347348571138376,
+    "physics": 0.0,
+    "coverage": 0.0
+   },
+   "warm": false,
+   "wall_s": 11.807663679122925
+  },
+  {
+   "method": "cmaes",
+   "structure": "LNAV/MACH+turn+late_speed",
+   "seed": 0,
+   "feasible": false,
+   "best_penalty": 158.77800148915645,
+   "n_evals": 4032,
+   "at_bound": [],
+   "coverage": {
+    "1d": 0.5615384615384615,
+    "2d": 0.27892857142857147,
+    "n": 4032
+   },
+   "group_slack": {
+    "radar": 0.0,
+    "satcom": 158.77800148915645,
+    "logon": 0.0,
+    "physics": 0.0,
+    "coverage": 0.0
+   },
+   "warm": true,
+   "wall_s": 19.922332286834717
+  },
+  {
+   "method": "cmaes",
+   "structure": "LNAV/MACH+turn+late_speed",
+   "seed": 1,
+   "feasible": false,
+   "best_penalty": 33.35409907228529,
+   "n_evals": 4032,
+   "at_bound": [],
+   "coverage": {
+    "1d": 0.24615384615384617,
+    "2d": 0.05178571428571429,
+    "n": 4032
+   },
+   "group_slack": {
+    "radar": 0.0,
+    "satcom": 32.7175099817429,
+    "logon": 0.6365890905423858,
+    "physics": 0.0,
+    "coverage": 0.0
+   },
+   "warm": true,
+   "wall_s": 21.81139636039734
+  },
+  {
+   "method": "de",
+   "structure": "LNAV/MACH+turn+late_speed",
+   "seed": 0,
+   "feasible": false,
+   "best_penalty": 85.5214787803932,
+   "n_evals": 4056,
+   "at_bound": [],
+   "coverage": {
+    "1d": 1.0,
+    "2d": 0.9992857142857143,
+    "n": 4056
+   },
+   "group_slack": {
+    "radar": 0.003136533230241958,
+    "satcom": 85.51834224716295,
+    "logon": 0.0,
+    "physics": 0.0,
+    "coverage": 0.0
+   },
+   "warm": false,
+   "wall_s": 12.107757329940796
+  },
+  {
+   "method": "cmaes",
+   "structure": "CTT/MACH+turn+late_alt",
+   "seed": 0,
+   "feasible": false,
+   "best_penalty": 2620.9749667911988,
+   "n_evals": 4032,
+   "at_bound": [],
+   "coverage": {
+    "1d": 0.1642857142857143,
+    "2d": 0.02464285714285715,
+    "n": 4032
+   },
+   "group_slack": {
+    "radar": 0.0,
+    "satcom": 14.974006208100256,
+    "logon": 2606.0009605830987,
+    "physics": 0.0,
+    "coverage": 0.0
+   },
+   "warm": true,
+   "wall_s": 18.870604038238525
+  },
+  {
+   "method": "cmaes",
+   "structure": "CTT/MACH+turn+late_alt",
+   "seed": 1,
+   "feasible": false,
+   "best_penalty": 173.91210530031964,
+   "n_evals": 4032,
+   "at_bound": [
+    "l.spd_param",
+    "n.bfo_bias"
+   ],
+   "coverage": {
+    "1d": 0.3428571428571429,
+    "2d": 0.11214285714285714,
+    "n": 4032
+   },
+   "group_slack": {
+    "radar": 0.0,
+    "satcom": 173.91210530031964,
+    "logon": 0.0,
+    "physics": 0.0,
+    "coverage": 0.0
+   },
+   "warm": true,
+   "wall_s": 21.545817852020264
+  },
+  {
+   "method": "de",
+   "structure": "CTT/MACH+turn+late_alt",
+   "seed": 0,
+   "feasible": false,
+   "best_penalty": 204.06352700500935,
+   "n_evals": 4032,
+   "at_bound": [
+    "e1.tau"
+   ],
+   "coverage": {
+    "1d": 1.0,
+    "2d": 0.9996428571428572,
+    "n": 4032
+   },
+   "group_slack": {
+    "radar": 0.0,
+    "satcom": 199.1387641204364,
+    "logon": 4.924762884572954,
+    "physics": 0.0,
+    "coverage": 0.0
+   },
+   "warm": false,
+   "wall_s": 10.544419527053833
+  },
+  {
+   "method": "cmaes",
+   "structure": "LNAV/LRC+turn+late_alt",
+   "seed": 0,
+   "feasible": false,
+   "best_penalty": 217.1184377595855,
+   "n_evals": 4032,
+   "at_bound": [],
+   "coverage": {
+    "1d": 0.7285714285714286,
+    "2d": 0.35357142857142854,
+    "n": 4032
+   },
+   "group_slack": {
+    "radar": 0.22847584448052868,
+    "satcom": 216.88996191510498,
+    "logon": 0.0,
+    "physics": 0.0,
+    "coverage": 0.0
+   },
+   "warm": true,
+   "wall_s": 23.440823316574097
+  },
+  {
+   "method": "cmaes",
+   "structure": "LNAV/LRC+turn+late_alt",
+   "seed": 1,
+   "feasible": false,
+   "best_penalty": 2629.8188252005853,
+   "n_evals": 4032,
+   "at_bound": [],
+   "coverage": {
+    "1d": 0.3857142857142858,
+    "2d": 0.1417857142857143,
+    "n": 4032
+   },
+   "group_slack": {
+    "radar": 0.0,
+    "satcom": 21.595063718185244,
+    "logon": 2608.2237614824,
+    "physics": 0.0,
+    "coverage": 0.0
+   },
+   "warm": true,
+   "wall_s": 25.26384472846985
+  },
+  {
+   "method": "de",
+   "structure": "LNAV/LRC+turn+late_alt",
+   "seed": 0,
+   "feasible": false,
+   "best_penalty": 292.5988744841522,
+   "n_evals": 4032,
+   "at_bound": [],
+   "coverage": {
+    "1d": 1.0,
+    "2d": 1.0,
+    "n": 4032
+   },
+   "group_slack": {
+    "radar": 0.020028564275310565,
+    "satcom": 283.3166854950621,
+    "logon": 9.26216042481478,
+    "physics": 0.0,
+    "coverage": 0.0
+   },
+   "warm": false,
+   "wall_s": 12.252406597137451
+  }
+ ],
+ "best": {
+  "end_lat": -35.67083081298998,
+  "end_lon": 92.61811471818208,
+  "valid": true,
+  "t_mefe": "00:18:16",
+  "mefe_s": 87496.80218486542,
+  "t_impact": "00:21:26",
+  "fuel_at_0019": 0.0,
+  "z": {
+   "RADAR-182212": 2.6914077465964996,
+   "BTO-182527": 0.5365349113980623,
+   "BTO-182534": 1.2213244266350494,
+   "BTO-182703": 2.954712309768215,
+   "BTO-182704": 1.5894544861592546,
+   "BTO-182708": 1.7018345840925608,
+   "BTO-182805": 2.6240267710406977,
+   "BTO-182814": 2.185992738302267,
+   "BTO-194102": 0.22422776141420714,
+   "BTO-204104": 0.8789458414439337,
+   "BTO-214126": 1.7825299478657866,
+   "BTO-224121": 1.4217967883671698,
+   "BTO-001059": 1.5822893343002793,
+   "BTO-001929": 1.1035036664022388,
+   "BTO-001937": 2.238450122999872,
+   "BFO-182805": 0.7598219684276282,
+   "BFO-182814": 0.6096466700252604,
+   "BFO-194102": 0.5141514610426015,
+   "BFO-204104": 0.3776489433368998,
+   "BFO-214126": 0.35384847512291423,
+   "BFO-224121": 0.1330737337969887,
+   "BFO-001059": 0.25282948638514263,
+   "BFO-182810-T": 1.2324894827163109,
+   "BFO-1840-CALL": 1.2582500001385697,
+   "BFO-2314-CALL": 1.4241741316904581,
+   "LOGON-001929": 2.738618486541964,
+   "LIMITS-PHYS": 0.0,
+   "COV-P2": 2.9135799407958984,
+   "COV-BF14": 0.0,
+   "COV-OI18": 3.480274200439453,
+   "COV-OI25": 0.0,
+   "COV-OI26": 0.0
+  },
+  "program": {
+   "start": {
+    "lat": 6.646909098519685,
+    "lon": 96.39907405577259,
+    "alt": 12003.395661869741,
+    "trk": 307.18047716213374,
+    "mass": 0.0,
+    "fuel": 34212.2045
+   },
+   "leg0": {
+    "lat_param": 291.48449001591354,
+    "spd_param": 0.7875015345594052,
+    "alt_tgt": 11423.430722793491,
+    "vs": 3.7075930340414334,
+    "bank": 25.0,
+    "lat_mode": "LNAV",
+    "spd_mode": "MACH",
+    "turn_dir": 0.0
+   },
+   "events": [
+    {
+     "tau": 996.2380237892476,
+     "type": "course",
+     "val": 185.13146262511455,
+     "t": 67128.23802378925,
+     "bank": 25.0
+    },
+    {
+     "tau": 9877.593038194424,
+     "type": "course",
+     "val": 180.65119215997038,
+     "t": 76009.59303819442,
+     "bank": 25.0
+    }
+   ],
+   "nuisance": {
+    "bfo_bias": 0.7147425966823207
+   }
+  },
+  "airborne_at_logon": true,
+  "nuisance": {
+   "bfo_bias": 0.7147425966823207
+  },
+  "alt_ft_1855": 37478.44725325948,
+  "lat_1855": 5.465604579754833,
+  "lon_1855": 94.21023412208584,
+  "tas_1855": 235.3998454696766,
+  "trk_1855": 185.1171266567169,
+  "alt_ft_1941": 37478.44725325948,
+  "lat_1941": -0.29384753961974475,
+  "lon_1941": 93.69592080059486,
+  "tas_1941": 235.7927274178096,
+  "trk_1941": 185.0879859676756,
+  "alt_ft_2141": 37478.44725325948,
+  "lat_2141": -15.668901957000175,
+  "lon_2141": 92.6562963731074,
+  "tas_2141": 235.67157038139217,
+  "trk_2141": 180.6673229801161,
+  "alt_ft_0011": 37478.44725325948,
+  "lat_0011": -34.51273995422092,
+  "lon_0011": 92.39625227670632,
+  "tas_0011": 234.12990106051848,
+  "trk_0011": 180.77662041972562,
+  "logon_delay_s": 72.61381513458036,
+  "events": [
+   {
+    "type": "course",
+    "t": "18:38:48",
+    "val": 185.13146262511455
+   },
+   {
+    "type": "course",
+    "t": "21:06:49",
+    "val": 180.65119215997038
+   }
+  ]
+ },
+ "best_structure": "LNAV/MACH+turn+late_course",
+ "probabilistic": false,
+ "note_engine": "Feasibility search (ADR-3): non-probabilistic; hit frequencies are not probabilities."
+}

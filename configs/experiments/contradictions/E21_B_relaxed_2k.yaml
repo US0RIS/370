@@ -1,0 +1,10 @@
+# E21 (contradictions): convergence check of the engine SMC under the E21_B_relaxed model at 2000 particles
+# (the 600-particle replicas, seeds 2100/3100, collapsed onto different single families). Seeds 2500, 3500.
+name: E21_B_relaxed_2k
+extends: E21_B_relaxed.yaml
+seed: 2500
+replicas: 2
+workers: 2
+solver:
+  pipeline: [smc, diagnostics]
+  smc: {n_particles: 2000, n_mcmc: 4}

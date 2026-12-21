@@ -1,0 +1,16 @@
+09:42:36 K07_logon_SVF fuel-exhaustion timing shortfall (SATCOM+VIIRS exact)
+09:42:49   LNAV/MACH+turn     s0 feas=False pen=6833 knob={'slack_logon': 51.08861757435661} viol=['BTO-214126', 'BTO-001059', 'BTO-001929', 'BTO-001937'] MEFE=00:07:43 imp=00:10:59 FL395 end=-36.02,90.24
+09:43:00   LNAV/MACH+turn     s1 feas=False pen=6747 knob={'slack_logon': 51.11095342655172} viol=['BTO-001059', 'BTO-001929', 'BTO-001937', 'LOGON-001929'] MEFE=00:07:43 imp=00:10:59 FL395 end=-36.06,90.19
+09:43:12   LNAV/LRC+turn      s0 feas=False pen=9370 knob={'slack_logon': 51.87040292522579} viol=['RADAR-182212', 'BTO-182703', 'BTO-204104', 'BTO-214126'] MEFE=00:07:36 imp=00:10:51 FL394 end=-35.79,90.48
+09:43:24   LNAV/LRC+turn      s1 feas=False pen=6754 knob={'slack_logon': 51.17914403929463} viol=['BTO-001059', 'BTO-001929', 'BTO-001937', 'LOGON-001929'] MEFE=00:07:41 imp=00:10:58 FL399 end=-36.06,90.19
+09:43:34   CTT/MACH+turn      s0 feas=False pen=6363 knob={'slack_logon': 52.02606741256604} viol=['BTO-001059', 'BTO-001929', 'BTO-001937', 'LOGON-001929'] MEFE=00:07:34 imp=00:10:50 FL396 end=-36.13,90.36
+09:43:45   CTT/MACH+turn      s1 feas=False pen=6418 knob={'slack_logon': 51.91479303505621} viol=['BTO-001059', 'BTO-001929', 'BTO-001937', 'LOGON-001929'] MEFE=00:07:35 imp=00:10:51 FL396 end=-36.08,90.39
+09:43:53   CTT/LRC+turn       s0 feas=False pen=6990 knob={'slack_logon': 51.076245029196436} viol=['BTO-182703', 'BTO-214126', 'BTO-001929', 'BTO-001937'] MEFE=00:07:44 imp=00:10:59 FL394 end=-35.75,90.64
+09:44:02   CTT/LRC+turn       s1 feas=False pen=6399 knob={'slack_logon': 51.28187082740624} viol=['BTO-001059', 'BTO-001929', 'BTO-001937', 'LOGON-001929'] MEFE=00:07:41 imp=00:10:57 FL397 end=-36.06,90.44
+09:44:02 K07_logon_SVF BEST slack CTT/MACH+turn {'slack_logon': 52.02606741256604} {'BTO-001059': 5.909262153795711, 'BTO-001929': 4.031258143202003, 'BTO-001937': 5.370049547429771, 'LOGON-001929': 47.53197929345333, 'LOGON-001929(airborne)': 'impact before log-on'}
+09:44:02 K06_viirsmiss_SVF how far from the pixel must the path pass (SATCOM+fuel exact)
+09:44:11   LNAV/MACH+turn     s0 feas=False pen=5.773e+04 knob={'slack_viirs': 13.103943397343116} viol=['BTO-182703', 'BTO-001059', 'BTO-001929', 'BTO-001937'] MEFE=00:07:43 imp=00:10:59 FL397 end=-35.91,90.44
+09:44:19   LNAV/MACH+turn     s1 feas=False pen=5.772e+04 knob={'slack_viirs': 22.08458673782212} viol=['BTO-001059', 'BTO-001929', 'BTO-001937', 'LOGON-001929'] MEFE=00:07:43 imp=00:10:59 FL397 end=-35.87,90.51
+09:44:28   LNAV/LRC+turn      s0 feas=False pen=5.959e+04 knob={'slack_viirs': 16.748956741663203} viol=['RADAR-182212', 'BTO-182703', 'BTO-182805', 'BTO-214126'] MEFE=00:07:43 imp=00:10:59 FL395 end=-35.75,90.66
+09:44:37   LNAV/LRC+turn      s1 feas=False pen=5.905e+04 knob={'slack_viirs': 34.67138075920888} viol=['BTO-182703', 'BTO-182805', 'BTO-214126', 'BTO-001929'] MEFE=00:07:43 imp=00:10:59 FL395 end=-35.78,90.60
+09:44:45   CTT/MACH+turn      s0 feas=False pen=4.995e+04 knob={'slack_viirs': 30.291987706850776} viol=['BTO-204104', 'BTO-214126', 'BTO-001059', 'BFO-001059'] MEFE=00:09:49 imp=00:13:05 FL394 end=-35.83,91.20

@@ -1,0 +1,14 @@
+09:30:46 T04_sat_viirs_fuel SATCOM + VIIRS + fuel {'radar': 1, 'bto': 14, 'bfo': 10, 'logon': 1, 'physics': 1, 'viirs': 1}
+09:30:59   LNAV/MACH+turn               cmaes s0 feas=True pen=0 evals=1344 13s
+09:31:00 T04_sat_viirs_fuel VERDICT feasible | best LNAV/MACH+turn MEFE 00:16:45 impact 00:20:01 end -37.19 89.7 FL 398 | worst z []
+09:31:00 T08_A_all preset A set {'radar': 1, 'bto': 14, 'bfo': 10, 'logon': 1, 'physics': 1, 'viirs': 1, 'coverage': 1}
+09:31:24   LNAV/MACH+turn               cmaes s0 feas=False pen=6.503 evals=4032 24s
+09:31:45   LNAV/MACH+turn               cmaes s1 feas=False pen=6.503 evals=4032 21s
+09:31:57   LNAV/MACH+turn               de    s0 feas=False pen=74.92 evals=4032 12s
+09:32:15   LNAV/LRC+turn                cmaes s0 feas=False pen=6.503 evals=4032 18s
+09:32:33   LNAV/LRC+turn                cmaes s1 feas=False pen=6.503 evals=4032 18s
+09:32:45   LNAV/LRC+turn                de    s0 feas=False pen=22.93 evals=4032 12s
+09:33:02   CTT/MACH+turn                cmaes s0 feas=False pen=6.503 evals=4032 17s
+09:33:21   CTT/MACH+turn                cmaes s1 feas=False pen=6.503 evals=4032 19s
+09:33:32   CTT/MACH+turn                de    s0 feas=False pen=167 evals=4032 11s
+09:33:47   CTT/LRC+turn                 cmaes s0 feas=False pen=6.503 evals=4032 16s

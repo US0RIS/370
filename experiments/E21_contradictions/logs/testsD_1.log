@@ -1,0 +1,34 @@
+10:01:38 T14F_A_all_late_fuel0fixed preset A, change after 19:41, FOB fixed {'radar': 1, 'bto': 14, 'bfo': 10, 'logon': 1, 'physics': 1, 'viirs': 1, 'coverage': 1}
+10:01:51   LNAV/MACH+turn+late_course   cmaes s0 feas=True pen=0 evals=1728 13s
+10:01:52 T14F_A_all_late_fuel0fixed VERDICT feasible | best LNAV/MACH+turn+late_course MEFE 00:18:07 impact 00:21:20 end -35.93 92.3 FL 384 | worst z []
+10:01:52 T14R_A_all_late preset A, change after 19:41 (rerun, richer pool) {'radar': 1, 'bto': 14, 'bfo': 10, 'logon': 1, 'physics': 1, 'viirs': 1, 'coverage': 1}
+10:02:06   LNAV/MACH+turn+late_course   cmaes s0 feas=True pen=0 evals=2592 14s
+10:02:06 T14R_A_all_late VERDICT feasible | best LNAV/MACH+turn+late_course MEFE 00:18:09 impact 00:21:18 end -35.71 92.62 FL 373 | worst z []
+10:02:06 T09L_sat_fuel_covall_late_F SATCOM + fuel + every layer strict, change after 19:41, FOB fixed {'radar': 1, 'bto': 14, 'bfo': 10, 'logon': 1, 'physics': 1, 'coverage': 5}
+10:02:43   LNAV/MACH+turn+late_course   cmaes s0 feas=False pen=1.478 evals=4032 37s
+10:03:02   LNAV/MACH+turn+late_course   cmaes s1 feas=False pen=0.9762 evals=4032 19s
+10:03:14   LNAV/MACH+turn+late_course   de    s0 feas=False pen=103.8 evals=4056 12s
+10:03:34   LNAV/MACH+turn+late_speed    cmaes s0 feas=False pen=158.8 evals=4032 20s
+10:03:56   LNAV/MACH+turn+late_speed    cmaes s1 feas=False pen=33.35 evals=4032 22s
+10:04:08   LNAV/MACH+turn+late_speed    de    s0 feas=False pen=85.52 evals=4056 12s
+10:04:27   CTT/MACH+turn+late_alt       cmaes s0 feas=False pen=2621 evals=4032 19s
+10:04:48   CTT/MACH+turn+late_alt       cmaes s1 feas=False pen=173.9 evals=4032 22s
+10:04:59   CTT/MACH+turn+late_alt       de    s0 feas=False pen=204.1 evals=4032 11s
+10:05:22   LNAV/LRC+turn+late_alt       cmaes s0 feas=False pen=217.1 evals=4032 23s
+10:05:48   LNAV/LRC+turn+late_alt       cmaes s1 feas=False pen=2630 evals=4032 25s
+10:06:00   LNAV/LRC+turn+late_alt       de    s0 feas=False pen=292.6 evals=4032 12s
+10:06:00 T09L_sat_fuel_covall_late_F VERDICT not_found | best LNAV/MACH+turn+late_course MEFE 00:18:16 impact 00:21:26 end -35.67 92.62 FL 375 | worst z [('COV-OI18', 3.5)]
+10:06:00 T18L_A_covall_late_F SATCOM + VIIRS + fuel + every layer strict, change after 19:41, FOB fixed {'radar': 1, 'bto': 14, 'bfo': 10, 'logon': 1, 'physics': 1, 'viirs': 1, 'coverage': 5}
+10:06:21   LNAV/MACH+turn+late_course   cmaes s0 feas=False pen=0.9762 evals=4032 21s
+10:06:41   LNAV/MACH+turn+late_course   cmaes s1 feas=False pen=1.952 evals=4032 20s
+10:06:52   LNAV/MACH+turn+late_course   de    s0 feas=False pen=856.7 evals=4056 11s
+10:07:16   LNAV/MACH+turn+late_speed    cmaes s0 feas=False pen=27.2 evals=4032 24s
+10:07:35   LNAV/MACH+turn+late_speed    cmaes s1 feas=False pen=28.18 evals=4032 18s
+10:07:42   LNAV/MACH+turn+late_speed    de    s0 feas=False pen=731.4 evals=4056 7s
+10:07:52   CTT/MACH+turn+late_alt       cmaes s0 feas=False pen=2621 evals=4032 10s
+10:08:02   CTT/MACH+turn+late_alt       cmaes s1 feas=False pen=28.35 evals=4032 10s
+10:08:08   CTT/MACH+turn+late_alt       de    s0 feas=False pen=436.9 evals=4032 6s
+10:08:22   LNAV/LRC+turn+late_alt       cmaes s0 feas=False pen=2344 evals=4032 14s
+10:08:35   LNAV/LRC+turn+late_alt       cmaes s1 feas=False pen=2630 evals=4032 13s
+10:08:43   LNAV/LRC+turn+late_alt       de    s0 feas=False pen=408.5 evals=4032 7s
+10:08:43 T18L_A_covall_late_F VERDICT not_found | best LNAV/MACH+turn+late_course MEFE 00:18:01 impact 00:21:10 end -35.68 92.61 FL 372 | worst z [('COV-OI18', 3.5)]

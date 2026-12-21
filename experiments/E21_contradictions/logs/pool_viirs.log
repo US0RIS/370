@@ -1,0 +1,24 @@
+09:27:13   LNAV/MACH+turn         seed0 stage1 pen=0.0844 stage2 feas=False pen=15.02
+09:27:22   LNAV/MACH+turn         seed1 stage1 pen=0.492 stage2 feas=True pen=0
+09:27:22 witness LNAV/MACH+turn ['bfo', 'bto', 'radar', 'viirs'] end -37.02 MEFE 00:13:36 impact 00:16:55 FL 405
+09:27:32   LNAV/LRC+turn          seed0 stage1 pen=1.01 stage2 feas=False pen=15.89
+09:27:42   LNAV/LRC+turn          seed1 stage1 pen=0.252 stage2 feas=False pen=15.03
+09:27:50   LNAV/LRC+turn          seed2 stage1 pen=0.00116 stage2 feas=True pen=0
+09:27:50 witness LNAV/LRC+turn ['bfo', 'bto', 'radar', 'viirs'] end -36.99 MEFE 00:11:47 impact 00:15:03 FL 399
+09:27:59   CTT/MACH+turn          seed0 stage1 pen=0.0122 stage2 feas=False pen=14.83
+09:28:09   CTT/MACH+turn          seed1 stage1 pen=0.00694 stage2 feas=True pen=0
+09:28:09 witness CTT/MACH+turn ['bfo', 'bto', 'radar', 'viirs'] end -36.98 MEFE 00:15:01 impact 00:18:16 FL 393
+09:28:18   CTT/LRC+turn           seed0 stage1 pen=0 stage2 feas=False pen=14.75
+09:28:28   CTT/LRC+turn           seed1 stage1 pen=0.118 stage2 feas=False pen=14.9
+09:28:35   CTT/LRC+turn           seed2 stage1 pen=0 stage2 feas=True pen=0
+09:28:35 witness CTT/LRC+turn ['bfo', 'bto', 'radar', 'viirs'] end -36.56 MEFE 00:12:35 impact 00:15:48 FL 387
+09:28:45   LNAV/LRC+turn+alt      seed0 stage1 pen=0.939 stage2 feas=False pen=15.97
+09:28:54   LNAV/LRC+turn+alt      seed1 stage1 pen=1.98 stage2 feas=False pen=16.63
+09:29:03   LNAV/LRC+turn+alt      seed2 stage1 pen=0 stage2 feas=False pen=12.35
+09:29:17   LNAV/LRC+turn+alt      seed3 stage1 pen=0.0602 stage2 feas=False pen=15.65
+09:29:17 no witness LNAV/LRC+turn+alt ['bfo', 'bto', 'radar', 'viirs']
+09:29:31   CTT/MACH+turn+alt      seed0 stage1 pen=0.257 stage2 feas=False pen=14.91
+09:29:44   CTT/MACH+turn+alt      seed1 stage1 pen=0.222 stage2 feas=False pen=0.5106
+09:30:03   CTT/MACH+turn+alt      seed2 stage1 pen=0 stage2 feas=False pen=0.02185
+09:30:23   CTT/MACH+turn+alt      seed3 stage1 pen=0 stage2 feas=False pen=8.221
+09:30:23 no witness CTT/MACH+turn+alt ['bfo', 'bto', 'radar', 'viirs']

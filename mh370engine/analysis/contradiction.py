@@ -60,8 +60,13 @@ def group_of(o): return o.group or o.id
 
 
 def groups_of(problem, include_prob=True, include_diag=False):
+    # Observations the Problem skipped (outside the simulated window, e.g. ADSB-172018 / RADAR-180259-PERAK before
+    # t0 = 18:22:12) are not evaluable: state_at() returns NaN there, the penalty turns NaN into binary slack, and every
+    # test containing their group would come out infeasible. Exclude them (E21 fix).
+    skipped = {i for i, _ in getattr(problem, 'skipped', [])}
     out = {}
     for o in problem.obs.values():
+        if o.id in skipped: continue
         m = o.mode if isinstance(o.mode, ConstraintMode) else ConstraintMode(o.mode)
         if m == ConstraintMode.HARD or (include_prob and m == ConstraintMode.PROB) or (include_diag and m == ConstraintMode.DIAG):
             out.setdefault(group_of(o), []).append(o.id)

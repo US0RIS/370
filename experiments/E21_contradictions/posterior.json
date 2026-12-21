@@ -1,0 +1,2615 @@
+{
+ "sets": [
+  {
+   "file": "is_CTT_LRC_turn_f0_s0.npz",
+   "struct": "CTT/LRC+turn",
+   "fam": 0,
+   "seed": 0,
+   "logZ": -152.25530476048002,
+   "ess": 22.33344657235062,
+   "n": 4000
+  },
+  {
+   "file": "is_CTT_LRC_turn_f0_s1.npz",
+   "struct": "CTT/LRC+turn",
+   "fam": 0,
+   "seed": 1,
+   "logZ": -150.89816636212913,
+   "ess": 1.3498643555619008,
+   "n": 4000
+  },
+  {
+   "file": "is_CTT_LRC_turn_f1_s0.npz",
+   "struct": "CTT/LRC+turn",
+   "fam": 1,
+   "seed": 0,
+   "logZ": -148.18247418766344,
+   "ess": 5.383174320261885,
+   "n": 4000
+  },
+  {
+   "file": "is_CTT_LRC_turn_f1_s1.npz",
+   "struct": "CTT/LRC+turn",
+   "fam": 1,
+   "seed": 1,
+   "logZ": -147.1560681619978,
+   "ess": 1.13490651712021,
+   "n": 4000
+  },
+  {
+   "file": "is_CTT_MACH_turn_f0_s0.npz",
+   "struct": "CTT/MACH+turn",
+   "fam": 0,
+   "seed": 0,
+   "logZ": -153.4919787799521,
+   "ess": 67.28585345316452,
+   "n": 4000
+  },
+  {
+   "file": "is_CTT_MACH_turn_f0_s1.npz",
+   "struct": "CTT/MACH+turn",
+   "fam": 0,
+   "seed": 1,
+   "logZ": -153.62405111206078,
+   "ess": 59.8547092650783,
+   "n": 4000
+  },
+  {
+   "file": "is_CTT_MACH_turn_f1_s0.npz",
+   "struct": "CTT/MACH+turn",
+   "fam": 1,
+   "seed": 0,
+   "logZ": -149.24152967551123,
+   "ess": 32.115382783194036,
+   "n": 4000
+  },
+  {
+   "file": "is_CTT_MACH_turn_f1_s1.npz",
+   "struct": "CTT/MACH+turn",
+   "fam": 1,
+   "seed": 1,
+   "logZ": -149.32244291770223,
+   "ess": 19.801068977016694,
+   "n": 4000
+  },
+  {
+   "file": "is_LNAV_LRC_turn_f0_s0.npz",
+   "struct": "LNAV/LRC+turn",
+   "fam": 0,
+   "seed": 0,
+   "logZ": -157.91662175953948,
+   "ess": 17.59369655996392,
+   "n": 4000
+  },
+  {
+   "file": "is_LNAV_LRC_turn_f0_s1.npz",
+   "struct": "LNAV/LRC+turn",
+   "fam": 0,
+   "seed": 1,
+   "logZ": -156.02055740649715,
+   "ess": 1.790702271223171,
+   "n": 4000
+  },
+  {
+   "file": "is_LNAV_LRC_turn_f1_s0.npz",
+   "struct": "LNAV/LRC+turn",
+   "fam": 1,
+   "seed": 0,
+   "logZ": -153.89512643380576,
+   "ess": 8.628175034383942,
+   "n": 4000
+  },
+  {
+   "file": "is_LNAV_LRC_turn_f1_s1.npz",
+   "struct": "LNAV/LRC+turn",
+   "fam": 1,
+   "seed": 1,
+   "logZ": -155.03411056732094,
+   "ess": 4.796509685599863,
+   "n": 4000
+  },
+  {
+   "file": "is_LNAV_MACH_turn_f0_s0.npz",
+   "struct": "LNAV/MACH+turn",
+   "fam": 0,
+   "seed": 0,
+   "logZ": -158.09342953374193,
+   "ess": 48.878510246097676,
+   "n": 4000
+  },
+  {
+   "file": "is_LNAV_MACH_turn_f0_s1.npz",
+   "struct": "LNAV/MACH+turn",
+   "fam": 0,
+   "seed": 1,
+   "logZ": -164.79202564688418,
+   "ess": 10.391535095038805,
+   "n": 4000
+  },
+  {
+   "file": "is_LNAV_MACH_turn_f1_s0.npz",
+   "struct": "LNAV/MACH+turn",
+   "fam": 1,
+   "seed": 0,
+   "logZ": -164.2186460442408,
+   "ess": 2.2988263933393194,
+   "n": 4000
+  },
+  {
+   "file": "is_LNAV_MACH_turn_f1_s1.npz",
+   "struct": "LNAV/MACH+turn",
+   "fam": 1,
+   "seed": 1,
+   "logZ": -161.03963132092008,
+   "ess": 2.0929948981848034,
+   "n": 4000
+  },
+  {
+   "file": "is_LNAV_MACH_turn_late_course_f0_s0.npz",
+   "struct": "LNAV/MACH+turn+late_course",
+   "fam": 0,
+   "seed": 0,
+   "logZ": -155.53832831286036,
+   "ess": 4.5310191277746465,
+   "n": 4000
+  }
+ ],
+ "variants": {
+  "B_baseline_seed0": {
+   "variant": "B_baseline_seed0",
+   "ess": 12.679609003463089,
+   "estimable": false,
+   "logZ_total": -151.65329312654455,
+   "logZ_by_struct_fam": {
+    "CTT/LRC+turn|f0": {
+     "logZ": -152.25530476048002,
+     "per_seed": [
+      -152.25530476048002
+     ]
+    },
+    "CTT/LRC+turn|f1": {
+     "logZ": -148.18247418766344,
+     "per_seed": [
+      -148.18247418766344
+     ]
+    },
+    "CTT/MACH+turn|f0": {
+     "logZ": -153.4919787799521,
+     "per_seed": [
+      -153.4919787799521
+     ]
+    },
+    "CTT/MACH+turn|f1": {
+     "logZ": -149.24152967551123,
+     "per_seed": [
+      -149.24152967551123
+     ]
+    },
+    "LNAV/LRC+turn|f0": {
+     "logZ": -157.91662175953948,
+     "per_seed": [
+      -157.91662175953948
+     ]
+    },
+    "LNAV/LRC+turn|f1": {
+     "logZ": -153.89512643380576,
+     "per_seed": [
+      -153.89512643380576
+     ]
+    },
+    "LNAV/MACH+turn|f0": {
+     "logZ": -158.09342953374193,
+     "per_seed": [
+      -158.09342953374193
+     ]
+    },
+    "LNAV/MACH+turn|f1": {
+     "logZ": -164.2186460442408,
+     "per_seed": [
+      -164.2186460442408
+     ]
+    },
+    "LNAV/MACH+turn+late_course|f0": {
+     "logZ": -155.53832831286036,
+     "per_seed": [
+      -155.53832831286036
+     ]
+    }
+   },
+   "struct_mass": {
+    "CTT/LRC+turn": 0.7418489978200263,
+    "CTT/MACH+turn": 0.2516969880578635,
+    "LNAV/LRC+turn": 0.002468151257194929,
+    "LNAV/MACH+turn": 0.0002873838260025936,
+    "LNAV/MACH+turn+late_course": 0.0036984790389126146
+   },
+   "P_viirs_hit": 0.0037141173397761203,
+   "P_inside_searched (needs sonar miss)": 0.24915798968629435,
+   "P_outside_by_glide": 0.7508420103135887,
+   "P_outside_unpiloted": 1.1694187735758576e-13,
+   "P_glide": 0.8684590183480102,
+   "families": {
+    "viirs_hit|in_searched_area": {
+     "mass": 0.0006762065890616303,
+     "pda_mean": -0.0010067399314620754,
+     "fob_mean": 34702.12774273082,
+     "end_lat_median": -37.176990292603186,
+     "mean_P_not_detected_given_inside": 0.07500000376614956,
+     "post_mefe_km_median": 31.265523618775955
+    },
+    "viirs_hit|outside_glide": {
+     "mass": 0.0030379107507144897,
+     "pda_mean": -0.0022958555051082194,
+     "fob_mean": 34635.9472100936,
+     "end_lat_median": -38.64261113836601,
+     "mean_P_not_detected_given_inside": 0.9999957502725723,
+     "post_mefe_km_median": 202.08666588797755
+    },
+    "viirs_hit|outside_unpiloted": {
+     "mass": 4.053328000513137e-96
+    },
+    "viirs_unrelated|in_searched_area": {
+     "mass": 0.24848178309723273,
+     "pda_mean": -0.007057155167497058,
+     "fob_mean": 34863.836492240975,
+     "end_lat_median": -37.608097134944586,
+     "mean_P_not_detected_given_inside": 0.11244762389333685,
+     "post_mefe_km_median": 37.66328328456523
+    },
+    "viirs_unrelated|outside_glide": {
+     "mass": 0.7478040995628742,
+     "pda_mean": -0.00532073250370696,
+     "fob_mean": 34807.78883509724,
+     "end_lat_median": -38.51430087070132,
+     "mean_P_not_detected_given_inside": 0.9965804887098769,
+     "post_mefe_km_median": 184.58976809984884
+    },
+    "viirs_unrelated|outside_unpiloted": {
+     "mass": 1.1694187735758576e-13
+    }
+   },
+   "end_lat_q": [
+    -38.89763860381796,
+    -38.6833368147441,
+    -38.40117537784256,
+    -38.051860065797605,
+    -36.87526358745573
+   ],
+   "end_lon_q": [
+    88.28644575656523,
+    89.67941490339997,
+    90.93805857789727
+   ],
+   "FL1941_q": [
+    373.4692923636755,
+    390.4784266171642,
+    402.74439318861755
+   ],
+   "pda_mean": -0.0057400954468615215,
+   "pda_q": [
+    -0.019714745470531782,
+    -0.005037259665384735,
+    0.007029635183823205
+   ],
+   "kT_mean": 0.02212906971573081,
+   "fob_mean": 34821.12216863594,
+   "fob_q": [
+    34434.7442173229,
+    34843.26849351387,
+    35267.50075759178
+   ],
+   "mefe_q": [
+    "00:15:26",
+    "00:17:00",
+    "00:17:53"
+   ]
+  },
+  "B_baseline_seed1": {
+   "variant": "B_baseline_seed1",
+   "ess": 1.9717203620128911,
+   "estimable": false,
+   "logZ_total": -150.54962906369735,
+   "logZ_by_struct_fam": {
+    "CTT/LRC+turn|f0": {
+     "logZ": -150.89816636212913,
+     "per_seed": [
+      -150.89816636212913
+     ]
+    },
+    "CTT/LRC+turn|f1": {
+     "logZ": -147.1560681619978,
+     "per_seed": [
+      -147.1560681619978
+     ]
+    },
+    "CTT/MACH+turn|f0": {
+     "logZ": -153.62405111206078,
+     "per_seed": [
+      -153.62405111206078
+     ]
+    },
+    "CTT/MACH+turn|f1": {
+     "logZ": -149.32244291770223,
+     "per_seed": [
+      -149.32244291770223
+     ]
+    },
+    "LNAV/LRC+turn|f0": {
+     "logZ": -156.02055740649715,
+     "per_seed": [
+      -156.02055740649715
+     ]
+    },
+    "LNAV/LRC+turn|f1": {
+     "logZ": -155.03411056732094,
+     "per_seed": [
+      -155.03411056732094
+     ]
+    },
+    "LNAV/MACH+turn|f0": {
+     "logZ": -164.79202564688418,
+     "per_seed": [
+      -164.79202564688418
+     ]
+    },
+    "LNAV/MACH+turn|f1": {
+     "logZ": -161.03963132092008,
+     "per_seed": [
+      -161.03963132092008
+     ]
+    }
+   },
+   "struct_mass": {
+    "CTT/LRC+turn": 0.903081361169472,
+    "CTT/MACH+turn": 0.09568908026599535,
+    "LNAV/LRC+turn": 0.001228716415188103,
+    "LNAV/MACH+turn": 8.421493443441345e-07
+   },
+   "P_viirs_hit": 0.012864318295645294,
+   "P_inside_searched (needs sonar miss)": 0.1770755854630174,
+   "P_outside_by_glide": 0.822924414536981,
+   "P_outside_unpiloted": 1.486199639646959e-15,
+   "P_glide": 0.829867622317711,
+   "families": {
+    "viirs_hit|in_searched_area": {
+     "mass": 0.0005591730813517264,
+     "pda_mean": 0.004474479148530654,
+     "fob_mean": 34947.898679490885,
+     "end_lat_median": -37.13135939839016,
+     "mean_P_not_detected_given_inside": 0.07503075581152926,
+     "post_mefe_km_median": 31.51030587403622
+    },
+    "viirs_hit|outside_glide": {
+     "mass": 0.012305145214293566,
+     "pda_mean": 0.011540567769229704,
+     "fob_mean": 35064.620727750786,
+     "end_lat_median": -38.40319210954892,
+     "mean_P_not_detected_given_inside": 0.9865302224417692,
+     "post_mefe_km_median": 162.06241310713898
+    },
+    "viirs_hit|outside_unpiloted": {
+     "mass": 1.807405128887409e-79
+    },
+    "viirs_unrelated|in_searched_area": {
+     "mass": 0.17651641238166565,
+     "pda_mean": -0.00012692042478606734,
+     "fob_mean": 34846.82064295627,
+     "end_lat_median": -37.21828512852904,
+     "mean_P_not_detected_given_inside": 0.07529796317613226,
+     "post_mefe_km_median": 33.19357154087021
+    },
+    "viirs_unrelated|outside_glide": {
+     "mass": 0.8106192693226874,
+     "pda_mean": -0.0043679686290734295,
+     "fob_mean": 34621.40975122586,
+     "end_lat_median": -38.11113762530655,
+     "mean_P_not_detected_given_inside": 0.984066441664766,
+     "post_mefe_km_median": 179.09428340943617
+    },
+    "viirs_unrelated|outside_unpiloted": {
+     "mass": 1.4861996396469587e-15
+    }
+   },
+   "end_lat_q": [
+    -38.629619264531634,
+    -38.11114157917612,
+    -38.111136476329456,
+    -37.838849857482245,
+    -37.21825498078207
+   ],
+   "end_lon_q": [
+    89.04176091584915,
+    89.83988043315854,
+    90.34279944766872
+   ],
+   "FL1941_q": [
+    379.67711776043,
+    398.8639493366513,
+    401.9503004547778
+   ],
+   "pda_mean": -0.003418652706016447,
+   "pda_q": [
+    -0.011103421173519186,
+    -0.00436244764762256,
+    0.006758090732647031
+   ],
+   "kT_mean": 0.016036079782677872,
+   "fob_mean": 34666.834812392604,
+   "fob_q": [
+    34543.147608815336,
+    34584.40956093871,
+    35180.03989684805
+   ],
+   "mefe_q": [
+    "00:15:41",
+    "00:15:44",
+    "00:17:36"
+   ]
+  },
+  "B_baseline": {
+   "variant": "B_baseline",
+   "ess": 3.851036569928139,
+   "estimable": false,
+   "logZ_total": -151.11801294392353,
+   "logZ_by_struct_fam": {
+    "CTT/LRC+turn|f0": {
+     "logZ": -151.3622703964768,
+     "per_seed": [
+      -152.25530476048002,
+      -150.89816636212913
+     ]
+    },
+    "CTT/LRC+turn|f1": {
+     "logZ": -147.54298706202826,
+     "per_seed": [
+      -148.18247418766344,
+      -147.1560681619978
+     ]
+    },
+    "CTT/MACH+turn|f0": {
+     "logZ": -153.55583614124947,
+     "per_seed": [
+      -153.4919787799521,
+      -153.62405111206078
+     ]
+    },
+    "CTT/MACH+turn|f1": {
+     "logZ": -149.28116815065653,
+     "per_seed": [
+      -149.24152967551123,
+      -149.32244291770223
+     ]
+    },
+    "LNAV/LRC+turn|f0": {
+     "logZ": -156.573804890359,
+     "per_seed": [
+      -157.91662175953948,
+      -156.02055740649715
+     ]
+    },
+    "LNAV/LRC+turn|f1": {
+     "logZ": -154.31053273196514,
+     "per_seed": [
+      -153.89512643380576,
+      -155.03411056732094
+     ]
+    },
+    "LNAV/MACH+turn|f0": {
+     "logZ": -158.78534483220312,
+     "per_seed": [
+      -158.09342953374193,
+      -164.79202564688418
+     ]
+    },
+    "LNAV/MACH+turn|f1": {
+     "logZ": -161.69199492495628,
+     "per_seed": [
+      -164.2186460442408,
+      -161.03963132092008
+     ]
+    },
+    "LNAV/MACH+turn+late_course|f0": {
+     "logZ": -155.53832831286036,
+     "per_seed": [
+      -155.53832831286036
+     ]
+    }
+   },
+   "struct_mass": {
+    "CTT/LRC+turn": 0.8549023643197502,
+    "CTT/MACH+turn": 0.1412571960206965,
+    "LNAV/LRC+turn": 0.0015902338196893567,
+    "LNAV/MACH+turn": 8.472706105584173e-05,
+    "LNAV/MACH+turn+late_course": 0.002165478778807933
+   },
+   "P_viirs_hit": 0.010171645147685048,
+   "P_inside_searched (needs sonar miss)": 0.1990689100683755,
+   "P_outside_by_glide": 0.8009310899315891,
+   "P_outside_unpiloted": 3.52845442276784e-14,
+   "P_glide": 0.8402668238427852,
+   "families": {
+    "viirs_hit|in_searched_area": {
+     "mass": 0.0005928302698191718,
+     "pda_mean": 0.0026441835248528613,
+     "fob_mean": 34865.82932664987,
+     "end_lat_median": -37.176988290715165,
+     "mean_P_not_detected_given_inside": 0.07502048687470156,
+     "post_mefe_km_median": 31.510299982914937
+    },
+    "viirs_hit|outside_glide": {
+     "mass": 0.009578814877865875,
+     "pda_mean": 0.01025590882587539,
+     "fob_mean": 35024.82003234572,
+     "end_lat_median": -38.40300695418678,
+     "mean_P_not_detected_given_inside": 0.9877804451627604,
+     "post_mefe_km_median": 162.06305380962803
+    },
+    "viirs_hit|outside_unpiloted": {
+     "mass": 1.2763256124609562e-79
+    },
+    "viirs_unrelated|in_searched_area": {
+     "mass": 0.19847607979855633,
+     "pda_mean": -0.0026113665038170254,
+     "fob_mean": 34852.37554690866,
+     "end_lat_median": -37.21829365147574,
+     "mean_P_not_detected_given_inside": 0.08898936593744008,
+     "post_mefe_km_median": 33.19552752119673
+    },
+    "viirs_unrelated|outside_glide": {
+     "mass": 0.7913522750537232,
+     "pda_mean": -0.004631543524629446,
+     "fob_mean": 34672.970110380025,
+     "end_lat_median": -38.111139681214794,
+     "mean_P_not_detected_given_inside": 0.9875283578128429,
+     "post_mefe_km_median": 179.10190358627676
+    },
+    "viirs_unrelated|outside_unpiloted": {
+     "mass": 3.528454422767841e-14
+    }
+   },
+   "end_lat_q": [
+    -38.83818733945928,
+    -38.437483741871,
+    -38.11113845789372,
+    -37.83886751128626,
+    -37.07914606116607
+   ],
+   "end_lon_q": [
+    88.87054868439097,
+    89.83987986706087,
+    90.65637709256673
+   ],
+   "FL1941_q": [
+    378.1803138322878,
+    398.8684889159462,
+    401.9537928036694
+   ],
+   "pda_mean": -0.0040836692877415925,
+   "pda_q": [
+    -0.013224255015916163,
+    -0.004362483406431172,
+    0.006867578546865729
+   ],
+   "kT_mean": 0.017835400587699477,
+   "fob_mean": 34712.062436165324,
+   "fob_q": [
+    34500.39216877438,
+    34584.41718726531,
+    35216.49870312765
+   ],
+   "mefe_q": [
+    "00:15:30",
+    "00:15:44",
+    "00:17:40"
+   ]
+  },
+  "minus_radar": {
+   "variant": "minus_radar",
+   "ess": 7.0182427054216845,
+   "estimable": false,
+   "logZ_total": -145.3139168461979,
+   "logZ_by_struct_fam": {
+    "CTT/LRC+turn|f0": {
+     "logZ": -145.18990005366805,
+     "per_seed": [
+      -146.4774233412778,
+      -144.64522584850607
+     ]
+    },
+    "CTT/LRC+turn|f1": {
+     "logZ": -141.87218228372146,
+     "per_seed": [
+      -142.1441983367928,
+      -141.65855751750848
+     ]
+    },
+    "CTT/MACH+turn|f0": {
+     "logZ": -147.56338167484316,
+     "per_seed": [
+      -147.55533342126256,
+      -147.57149522871822
+     ]
+    },
+    "CTT/MACH+turn|f1": {
+     "logZ": -143.3304829523814,
+     "per_seed": [
+      -143.40878701142316,
+      -143.25786766025544
+     ]
+    },
+    "LNAV/LRC+turn|f0": {
+     "logZ": -149.90416916745255,
+     "per_seed": [
+      -152.02109310529457,
+      -149.2731109356031
+     ]
+    },
+    "LNAV/LRC+turn|f1": {
+     "logZ": -147.96971925667376,
+     "per_seed": [
+      -147.78726189966508,
+      -148.19306654289508
+     ]
+    },
+    "LNAV/MACH+turn|f0": {
+     "logZ": -152.65128675690505,
+     "per_seed": [
+      -151.96254166996965,
+      -157.38601484312994
+     ]
+    },
+    "LNAV/MACH+turn|f1": {
+     "logZ": -153.72313234286236,
+     "per_seed": [
+      -156.57080265024223,
+      -153.0594032817315
+     ]
+    },
+    "LNAV/MACH+turn+late_course|f0": {
+     "logZ": -149.19232722296374,
+     "per_seed": [
+      -149.19232722296374
+     ]
+    }
+   },
+   "struct_mass": {
+    "CTT/LRC+turn": 0.8285882952817848,
+    "CTT/MACH+turn": 0.16433514726024714,
+    "LNAV/LRC+turn": 0.003231902499936493,
+    "LNAV/MACH+turn": 0.00012159286073403678,
+    "LNAV/MACH+turn+late_course": 0.0037230620972974484
+   },
+   "P_viirs_hit": 0.034035176511163556,
+   "P_inside_searched (needs sonar miss)": 0.272552747706914,
+   "P_outside_by_glide": 0.7274472522930266,
+   "P_outside_unpiloted": 5.926486182990693e-14,
+   "P_glide": 0.7715844528521083,
+   "families": {
+    "viirs_hit|in_searched_area": {
+     "mass": 0.002838200495363672,
+     "pda_mean": 0.00481063586006338,
+     "fob_mean": 34882.62570959161,
+     "end_lat_median": -37.1311655962479,
+     "mean_P_not_detected_given_inside": 0.07500528631883381,
+     "post_mefe_km_median": 31.510296874368688
+    },
+    "viirs_hit|outside_glide": {
+     "mass": 0.031196976015799883,
+     "pda_mean": 0.00873808841937598,
+     "fob_mean": 35013.41593003205,
+     "end_lat_median": -38.57508488522058,
+     "mean_P_not_detected_given_inside": 0.9929188506136248,
+     "post_mefe_km_median": 168.81031177303078
+    },
+    "viirs_hit|outside_unpiloted": {
+     "mass": 2.8179671533952565e-77
+    },
+    "viirs_unrelated|in_searched_area": {
+     "mass": 0.2697145472115503,
+     "pda_mean": -0.0017084767490440703,
+     "fob_mean": 34842.040066384914,
+     "end_lat_median": -37.21828999999104,
+     "mean_P_not_detected_given_inside": 0.08594076140189662,
+     "post_mefe_km_median": 33.19543546021401
+    },
+    "viirs_unrelated|outside_glide": {
+     "mass": 0.6962502762772269,
+     "pda_mean": -0.004181395215421875,
+     "fob_mean": 34717.380804625325,
+     "end_lat_median": -38.11114186252641,
+     "mean_P_not_detected_given_inside": 0.9871051761270069,
+     "post_mefe_km_median": 179.10184791666273
+    },
+    "viirs_unrelated|outside_unpiloted": {
+     "mass": 5.926486182990693e-14
+    }
+   },
+   "end_lat_q": [
+    -38.935366545332215,
+    -38.61060276970529,
+    -38.111139342666576,
+    -37.21829945197772,
+    -37.00519338798622
+   ],
+   "end_lon_q": [
+    88.80497176030117,
+    89.8398746842712,
+    90.65638845802167
+   ],
+   "FL1941_q": [
+    377.35337063761233,
+    391.0093650367722,
+    404.22487344347786
+   ],
+   "pda_mean": -0.0030858431228285555,
+   "pda_q": [
+    -0.014335657850763583,
+    -0.004362212819534611,
+    0.011943780697926567
+   ],
+   "kT_mean": 0.018677641824281156,
+   "fob_mean": 34760.70761984487,
+   "fob_q": [
+    34477.98018781195,
+    34718.43839485972,
+    35267.49799068241
+   ],
+   "mefe_q": [
+    "00:15:29",
+    "00:15:44",
+    "00:17:40"
+   ]
+  },
+  "minus_bto": {
+   "variant": "minus_bto",
+   "ess": 5.5009179156079,
+   "estimable": false,
+   "logZ_total": -73.37018514088726,
+   "logZ_by_struct_fam": {
+    "CTT/LRC+turn|f0": {
+     "logZ": -73.50632447124113,
+     "per_seed": [
+      -73.27084246710388,
+      -73.8149150877455
+     ]
+    },
+    "CTT/LRC+turn|f1": {
+     "logZ": -72.59051950828872,
+     "per_seed": [
+      -72.68900228889292,
+      -72.50087196452547
+     ]
+    },
+    "CTT/MACH+turn|f0": {
+     "logZ": -73.93801118547131,
+     "per_seed": [
+      -74.20877228477873,
+      -73.72515937917065
+     ]
+    },
+    "CTT/MACH+turn|f1": {
+     "logZ": -71.49503468428344,
+     "per_seed": [
+      -71.85132241933735,
+      -71.23287897902574
+     ]
+    },
+    "LNAV/LRC+turn|f0": {
+     "logZ": -73.75775604405924,
+     "per_seed": [
+      -73.54910682714008,
+      -74.02173819614262
+     ]
+    },
+    "LNAV/LRC+turn|f1": {
+     "logZ": -74.56302191185917,
+     "per_seed": [
+      -74.14371237681937,
+      -75.29889092632871
+     ]
+    },
+    "LNAV/MACH+turn|f0": {
+     "logZ": -76.26712725192058,
+     "per_seed": [
+      -75.8171583341776,
+      -77.1070669424791
+     ]
+    },
+    "LNAV/MACH+turn|f1": {
+     "logZ": -77.38789376807995,
+     "per_seed": [
+      -77.46302760550432,
+      -77.31801266383803
+     ]
+    },
+    "LNAV/MACH+turn+late_course|f0": {
+     "logZ": -72.50328304632383,
+     "per_seed": [
+      -72.50328304632383
+     ]
+    }
+   },
+   "struct_mass": {
+    "CTT/LRC+turn": 0.2007046444320783,
+    "CTT/MACH+turn": 0.2324521224500635,
+    "LNAV/LRC+turn": 0.12823382147510015,
+    "LNAV/MACH+turn": 0.010294394825194734,
+    "LNAV/MACH+turn+late_course": 0.42831501681756334
+   },
+   "P_viirs_hit": 0.0925558984844178,
+   "P_inside_searched (needs sonar miss)": 0.8203998834104282,
+   "P_outside_by_glide": 0.16363161624572115,
+   "P_outside_unpiloted": 0.01596850034385067,
+   "P_glide": 0.18047793797260447,
+   "families": {
+    "viirs_hit|in_searched_area": {
+     "mass": 0.08902694969246185,
+     "pda_mean": -0.007856447783461475,
+     "fob_mean": 34538.47695342855,
+     "end_lat_median": -37.3018014208187,
+     "mean_P_not_detected_given_inside": 0.07500744693431058,
+     "post_mefe_km_median": 33.22311516175283
+    },
+    "viirs_hit|outside_glide": {
+     "mass": 0.003528948791955958,
+     "pda_mean": -0.0011878300604552274,
+     "fob_mean": 34668.16166396914,
+     "end_lat_median": -38.339967000291416,
+     "mean_P_not_detected_given_inside": 0.9991732299519549,
+     "post_mefe_km_median": 171.4785822461998
+    },
+    "viirs_hit|outside_unpiloted": {
+     "mass": 1.4345591371242508e-36
+    },
+    "viirs_unrelated|in_searched_area": {
+     "mass": 0.7313729337179664,
+     "pda_mean": 0.00012800841268865464,
+     "fob_mean": 34746.004031208555,
+     "end_lat_median": -37.65233468057412,
+     "mean_P_not_detected_given_inside": 0.07511099678428154,
+     "post_mefe_km_median": 30.247071510224664
+    },
+    "viirs_unrelated|outside_glide": {
+     "mass": 0.1601026674537652,
+     "pda_mean": 0.00251290404103051,
+     "fob_mean": 34787.12709596835,
+     "end_lat_median": -38.225324486802776,
+     "mean_P_not_detected_given_inside": 0.9912862867215803,
+     "post_mefe_km_median": 186.11758613842287
+    },
+    "viirs_unrelated|outside_unpiloted": {
+     "mass": 0.01596850034385067,
+     "pda_mean": 0.003974728075605096,
+     "fob_mean": 34746.01757453568,
+     "end_lat_median": -36.00662104889974,
+     "mean_P_not_detected_given_inside": 0.9280054418970701,
+     "post_mefe_km_median": 31.959049408307425
+    }
+   },
+   "end_lat_q": [
+    -38.48307905053164,
+    -37.803749423241506,
+    -37.6523420798729,
+    -36.93987719479818,
+    -36.2913951338226
+   ],
+   "end_lon_q": [
+    88.75248852234085,
+    89.84495727066212,
+    91.93850901720695
+   ],
+   "FL1941_q": [
+    368.61261631487014,
+    378.8158320106717,
+    403.0495000286457
+   ],
+   "pda_mean": -0.00014421239804154523,
+   "pda_q": [
+    -0.01506672540885422,
+    -0.00012454743254424635,
+    0.018748433470709463
+   ],
+   "kT_mean": 0.023262224843192195,
+   "fob_mean": 34733.837955395924,
+   "fob_q": [
+    34260.74720109126,
+    34785.974097821294,
+    35166.79649139644
+   ],
+   "mefe_q": [
+    "00:15:32",
+    "00:17:17",
+    "00:17:34"
+   ]
+  },
+  "minus_bfo": {
+   "variant": "minus_bfo",
+   "ess": 4.17349508784474,
+   "estimable": false,
+   "logZ_total": -118.10735375925357,
+   "logZ_by_struct_fam": {
+    "CTT/LRC+turn|f0": {
+     "logZ": -119.5063238712333,
+     "per_seed": [
+      -119.14355828524695,
+      -120.0813305631333
+     ]
+    },
+    "CTT/LRC+turn|f1": {
+     "logZ": -114.75790429111242,
+     "per_seed": [
+      -116.74899548217047,
+      -114.13547272187435
+     ]
+    },
+    "CTT/MACH+turn|f0": {
+     "logZ": -120.00430988314857,
+     "per_seed": [
+      -120.21397220516118,
+      -119.83107785175076
+     ]
+    },
+    "CTT/MACH+turn|f1": {
+     "logZ": -115.82168613157648,
+     "per_seed": [
+      -116.26179373163697,
+      -115.51712269932385
+     ]
+    },
+    "LNAV/LRC+turn|f0": {
+     "logZ": -119.73611985293878,
+     "per_seed": [
+      -124.12532931282149,
+      -119.04919727325843
+     ]
+    },
+    "LNAV/LRC+turn|f1": {
+     "logZ": -121.55344789827517,
+     "per_seed": [
+      -121.72621802617725,
+      -121.40617595808438
+     ]
+    },
+    "LNAV/MACH+turn|f0": {
+     "logZ": -118.48363648067392,
+     "per_seed": [
+      -123.9619753010678,
+      -117.79257961402833
+     ]
+    },
+    "LNAV/MACH+turn|f1": {
+     "logZ": -120.32327368777575,
+     "per_seed": [
+      -119.78532956705007,
+      -121.56974552828346
+     ]
+    },
+    "LNAV/MACH+turn+late_course|f0": {
+     "logZ": -124.00617635653218,
+     "per_seed": [
+      -124.00617635653218
+     ]
+    }
+   },
+   "struct_mass": {
+    "CTT/LRC+turn": 0.614174117152307,
+    "CTT/MACH+turn": 0.22364939089624186,
+    "LNAV/LRC+turn": 0.03594826423228095,
+    "LNAV/MACH+turn": 0.12573454673250994,
+    "LNAV/MACH+turn+late_course": 0.0004936809866600459
+   },
+   "P_viirs_hit": 0.0011866217462722672,
+   "P_inside_searched (needs sonar miss)": 0.08964616538610556,
+   "P_outside_by_glide": 0.7510789265894021,
+   "P_outside_unpiloted": 0.15927490802449218,
+   "P_glide": 0.7692043526724951,
+   "families": {
+    "viirs_hit|in_searched_area": {
+     "mass": 0.00024890176786055015,
+     "pda_mean": -0.0015645296400498367,
+     "fob_mean": 34696.60960815536,
+     "end_lat_median": -37.17698982114413,
+     "mean_P_not_detected_given_inside": 0.07500259230634197,
+     "post_mefe_km_median": 31.265521763485896
+    },
+    "viirs_hit|outside_glide": {
+     "mass": 0.0009377199784117173,
+     "pda_mean": 0.008432826119766154,
+     "fob_mean": 35046.980662899194,
+     "end_lat_median": -38.40299592435407,
+     "mean_P_not_detected_given_inside": 0.9912953161389525,
+     "post_mefe_km_median": 162.06584035830437
+    },
+    "viirs_hit|outside_unpiloted": {
+     "mass": 4.1895315736282445e-81
+    },
+    "viirs_unrelated|in_searched_area": {
+     "mass": 0.08939726361824503,
+     "pda_mean": -0.0009983874091230092,
+     "fob_mean": 34824.36101998256,
+     "end_lat_median": -36.71995599433529,
+     "mean_P_not_detected_given_inside": 0.08432533002943685,
+     "post_mefe_km_median": 33.19472286630192
+    },
+    "viirs_unrelated|outside_glide": {
+     "mass": 0.7501412066109904,
+     "pda_mean": 0.002738475030670668,
+     "fob_mean": 34939.22619820453,
+     "end_lat_median": -37.81278692106611,
+     "mean_P_not_detected_given_inside": 0.9628775594159275,
+     "post_mefe_km_median": 169.59333811472172
+    },
+    "viirs_unrelated|outside_unpiloted": {
+     "mass": 0.15927490802449215,
+     "pda_mean": 0.026107627521046547,
+     "fob_mean": 34845.5820413428,
+     "end_lat_median": 43.78181802006468,
+     "mean_P_not_detected_given_inside": 0.9999999999999993,
+     "post_mefe_km_median": 28.101592877132617
+    }
+   },
+   "end_lat_q": [
+    -38.48463262168638,
+    -37.83885806254627,
+    -37.812726371549445,
+    43.781492803042646,
+    44.20818952590956
+   ],
+   "end_lon_q": [
+    72.65026956792913,
+    91.13515747493821,
+    91.96459840779072
+   ],
+   "FL1941_q": [
+    310.18530076323503,
+    393.3268063303874,
+    400.1299847100038
+   ],
+   "pda_mean": 0.006130798048860942,
+   "pda_q": [
+    -0.012263474698238512,
+    0.005469481719944091,
+    0.0330191368128816
+   ],
+   "kT_mean": 0.024106007061987608,
+   "fob_mean": 34914.0830569314,
+   "fob_q": [
+    34530.63177375241,
+    35032.427393750615,
+    35201.01812171551
+   ],
+   "mefe_q": [
+    "00:15:33",
+    "00:17:21",
+    "00:17:38"
+   ]
+  },
+  "minus_fuel_logon": {
+   "variant": "minus_fuel_logon",
+   "ess": 6.6767526137593345,
+   "estimable": false,
+   "logZ_total": -144.054736007682,
+   "logZ_by_struct_fam": {
+    "CTT/LRC+turn|f0": {
+     "logZ": -143.5017544730602,
+     "per_seed": [
+      -142.92883920977712,
+      -144.986453759649
+     ]
+    },
+    "CTT/LRC+turn|f1": {
+     "logZ": -142.36982298505484,
+     "per_seed": [
+      -142.74716104969252,
+      -142.09650678116776
+     ]
+    },
+    "CTT/MACH+turn|f0": {
+     "logZ": -144.15731039102397,
+     "per_seed": [
+      -144.021301598552,
+      -144.31477384689057
+     ]
+    },
+    "CTT/MACH+turn|f1": {
+     "logZ": -141.08708312471578,
+     "per_seed": [
+      -143.06874003118176,
+      -140.46534637428974
+     ]
+    },
+    "LNAV/LRC+turn|f0": {
+     "logZ": -148.95819134083092,
+     "per_seed": [
+      -149.62319773228748,
+      -148.56228526892014
+     ]
+    },
+    "LNAV/LRC+turn|f1": {
+     "logZ": -144.85313516625396,
+     "per_seed": [
+      -144.1768933961065,
+      -148.24855034841033
+     ]
+    },
+    "LNAV/MACH+turn|f0": {
+     "logZ": -150.0946850849124,
+     "per_seed": [
+      -149.4016859284272,
+      -158.21974754581348
+     ]
+    },
+    "LNAV/MACH+turn|f1": {
+     "logZ": -150.31663348786682,
+     "per_seed": [
+      -149.62579030729498,
+      -155.69774662751368
+     ]
+    },
+    "LNAV/MACH+turn+late_course|f0": {
+     "logZ": -146.4107693593554,
+     "per_seed": [
+      -146.4107693593554
+     ]
+    }
+   },
+   "struct_mass": {
+    "CTT/LRC+turn": 0.42075676562845055,
+    "CTT/MACH+turn": 0.5513764513356629,
+    "LNAV/LRC+turn": 0.01033673836044581,
+    "LNAV/MACH+turn": 0.0004668548882906851,
+    "LNAV/MACH+turn+late_course": 0.01706318978714999
+   },
+   "P_viirs_hit": 0.00653913755700221,
+   "P_inside_searched (needs sonar miss)": 0.5044079465604947,
+   "P_outside_by_glide": 0.49549609958822094,
+   "P_outside_unpiloted": 9.595385128442677e-05,
+   "P_glide": 0.5058032365272106,
+   "families": {
+    "viirs_hit|in_searched_area": {
+     "mass": 0.005208664263287999,
+     "pda_mean": 0.0002270458272860223,
+     "fob_mean": 34523.76224003391,
+     "end_lat_median": -36.82158405292311,
+     "mean_P_not_detected_given_inside": 0.07500244385017941,
+     "post_mefe_km_median": 34.69784247543618
+    },
+    "viirs_hit|outside_glide": {
+     "mass": 0.0013304679214952515,
+     "pda_mean": 0.00833302616403135,
+     "fob_mean": 34989.580311097656,
+     "end_lat_median": -38.40300970540245,
+     "mean_P_not_detected_given_inside": 0.9892654528190926,
+     "post_mefe_km_median": 162.06400601971308
+    },
+    "viirs_hit|outside_unpiloted": {
+     "mass": 5.372218960751706e-09
+    },
+    "viirs_unrelated|in_searched_area": {
+     "mass": 0.49919928229720667,
+     "pda_mean": -0.0013985512601844133,
+     "fob_mean": 34946.891012060194,
+     "end_lat_median": -36.79488230032495,
+     "mean_P_not_detected_given_inside": 0.0762992859034088,
+     "post_mefe_km_median": 34.810327367231395
+    },
+    "viirs_unrelated|outside_glide": {
+     "mass": 0.4941656316667256,
+     "pda_mean": -0.007922544404477191,
+     "fob_mean": 34864.197720762146,
+     "end_lat_median": -38.43995838141554,
+     "mean_P_not_detected_given_inside": 0.9959623248233753,
+     "post_mefe_km_median": 157.99926408197993
+    },
+    "viirs_unrelated|outside_unpiloted": {
+     "mass": 9.594847906546605e-05,
+     "pda_mean": 0.004960901171577688,
+     "fob_mean": 34117.56854624485,
+     "end_lat_median": -36.30534637727742,
+     "mean_P_not_detected_given_inside": 0.5633695671228444,
+     "post_mefe_km_median": 26.757363032264497
+    }
+   },
+   "end_lat_q": [
+    -38.648877457708444,
+    -38.44000989889885,
+    -38.038414347848004,
+    -36.79487589834156,
+    -36.53215636361326
+   ],
+   "end_lon_q": [
+    89.1221380682165,
+    89.83987679996002,
+    90.6563622505783
+   ],
+   "FL1941_q": [
+    375.27600113129915,
+    405.20857872694614,
+    405.32339259389806
+   ],
+   "pda_mean": -0.00460045936114907,
+   "pda_q": [
+    -0.015669187994783246,
+    -0.007143596297370793,
+    0.009023459116049036
+   ],
+   "kT_mean": 0.02816166314468648,
+   "fob_mean": 34903.80011624272,
+   "fob_q": [
+    34297.660913955384,
+    34933.359306430415,
+    35233.1309453247
+   ],
+   "mefe_q": [
+    "00:12:36",
+    "00:15:18",
+    "00:20:38"
+   ]
+  },
+  "minus_viirs": {
+   "variant": "minus_viirs",
+   "ess": 3.7738476420912166,
+   "estimable": false,
+   "logZ_total": -139.93376493989524,
+   "logZ_by_struct_fam": {
+    "CTT/LRC+turn|f0": {
+     "logZ": -140.17083959819638,
+     "per_seed": [
+      -141.06711090943986,
+      -139.7059040784411
+     ]
+    },
+    "CTT/LRC+turn|f1": {
+     "logZ": -136.36016310715763,
+     "per_seed": [
+      -136.9894834204386,
+      -135.9769121971953
+     ]
+    },
+    "CTT/MACH+turn|f0": {
+     "logZ": -142.3692121308758,
+     "per_seed": [
+      -142.2976026090341,
+      -142.44634784753129
+     ]
+    },
+    "CTT/MACH+turn|f1": {
+     "logZ": -138.0975154586966,
+     "per_seed": [
+      -138.05668442852323,
+      -138.14008489456944
+     ]
+    },
+    "LNAV/LRC+turn|f0": {
+     "logZ": -145.38032967074608,
+     "per_seed": [
+      -146.72943131686094,
+      -144.8261418761949
+     ]
+    },
+    "LNAV/LRC+turn|f1": {
+     "logZ": -143.11712444487785,
+     "per_seed": [
+      -142.70145654342355,
+      -143.84151986363403
+     ]
+    },
+    "LNAV/MACH+turn|f0": {
+     "logZ": -147.5960978382453,
+     "per_seed": [
+      -146.9030138800948,
+      -156.57183400408093
+     ]
+    },
+    "LNAV/MACH+turn|f1": {
+     "logZ": -153.68007960187026,
+     "per_seed": [
+      -153.02417568065482,
+      -156.29578056518878
+     ]
+    },
+    "LNAV/MACH+turn+late_course|f0": {
+     "logZ": -144.34385728316755,
+     "per_seed": [
+      -144.34385728316755
+     ]
+    }
+   },
+   "struct_mass": {
+    "CTT/LRC+turn": 0.8549028021484535,
+    "CTT/MACH+turn": 0.14121988902600421,
+    "LNAV/LRC+turn": 0.001604919672315394,
+    "LNAV/MACH+turn": 8.465908532995391e-05,
+    "LNAV/MACH+turn+late_course": 0.002187730067896778
+   },
+   "P_viirs_hit": 1.4879714140625991e-05,
+   "P_inside_searched (needs sonar miss)": 0.2005156538763402,
+   "P_outside_by_glide": 0.7994843461236242,
+   "P_outside_unpiloted": 3.5647134227572673e-14,
+   "P_glide": 0.839183261950973,
+   "families": {
+    "viirs_hit|in_searched_area": {
+     "mass": 4.2676102823941755e-06,
+     "pda_mean": 0.00392185592598122,
+     "fob_mean": 34874.58102252923,
+     "end_lat_median": -37.17698885395908,
+     "mean_P_not_detected_given_inside": 0.0775683932751363,
+     "post_mefe_km_median": 31.265524740797062
+    },
+    "viirs_hit|outside_glide": {
+     "mass": 1.0612103858231815e-05,
+     "pda_mean": 0.004430378114718975,
+     "fob_mean": 34924.39246694403,
+     "end_lat_median": -38.575167766512834,
+     "mean_P_not_detected_given_inside": 0.996616589863844,
+     "post_mefe_km_median": 188.89344489054668
+    },
+    "viirs_hit|outside_unpiloted": {
+     "mass": 1.2894413498217314e-79
+    },
+    "viirs_unrelated|in_searched_area": {
+     "mass": 0.20051138626605783,
+     "pda_mean": -0.002611505554510053,
+     "fob_mean": 34852.375074295516,
+     "end_lat_median": -37.21829365240723,
+     "mean_P_not_detected_given_inside": 0.08898960901720361,
+     "post_mefe_km_median": 33.195527537423374
+    },
+    "viirs_unrelated|outside_glide": {
+     "mass": 0.7994737340197657,
+     "pda_mean": -0.004631663811324924,
+     "fob_mean": 34672.96677303441,
+     "end_lat_median": -38.11113968110319,
+     "mean_P_not_detected_given_inside": 0.9875282371769065,
+     "post_mefe_km_median": 179.10190358381277
+    },
+    "viirs_unrelated|outside_unpiloted": {
+     "mass": 3.5647134227572673e-14
+    }
+   },
+   "end_lat_q": [
+    -38.838181430113224,
+    -38.437475807641306,
+    -38.11113836177125,
+    -37.83886310596194,
+    -37.07914143400979
+   ],
+   "end_lon_q": [
+    88.87054597980648,
+    89.83987999365544,
+    90.65637750069857
+   ],
+   "FL1941_q": [
+    378.1801674395651,
+    398.86851166259675,
+    401.9536716953483
+   ],
+   "pda_mean": -0.00422646640835582,
+   "pda_q": [
+    -0.013224257878272519,
+    -0.004362492638560777,
+    0.0050774534746373156
+   ],
+   "kT_mean": 0.017857087252219357,
+   "fob_mean": 34708.94370879456,
+   "fob_q": [
+    34505.4552626214,
+    34584.4171274605,
+    35216.499028997634
+   ],
+   "mefe_q": [
+    "00:15:30",
+    "00:15:44",
+    "00:17:40"
+   ]
+  },
+  "minus_coverage": {
+   "variant": "minus_coverage",
+   "ess": 5.500758371071777,
+   "estimable": false,
+   "logZ_total": -149.93413136248355,
+   "logZ_by_struct_fam": {
+    "CTT/LRC+turn|f0": {
+     "logZ": -148.77200323103096,
+     "per_seed": [
+      -149.66503759503425,
+      -148.3078991966833
+     ]
+    },
+    "CTT/LRC+turn|f1": {
+     "logZ": -147.2510231181097,
+     "per_seed": [
+      -147.4581520454578,
+      -147.07952225802703
+     ]
+    },
+    "CTT/MACH+turn|f0": {
+     "logZ": -150.96556897580365,
+     "per_seed": [
+      -150.90171161450627,
+      -151.03378394661496
+     ]
+    },
+    "CTT/MACH+turn|f1": {
+     "logZ": -148.90978591708503,
+     "per_seed": [
+      -148.85701889426326,
+      -148.96549316569306
+     ]
+    },
+    "LNAV/LRC+turn|f0": {
+     "logZ": -153.98353772495503,
+     "per_seed": [
+      -155.3263545944141,
+      -153.43029024105132
+     ]
+    },
+    "LNAV/LRC+turn|f1": {
+     "logZ": -153.58707694011446,
+     "per_seed": [
+      -153.13721560729553,
+      -154.4266259306782
+     ]
+    },
+    "LNAV/MACH+turn|f0": {
+     "logZ": -156.19507766676884,
+     "per_seed": [
+      -155.5031623682961,
+      -162.20175849080047
+     ]
+    },
+    "LNAV/MACH+turn|f1": {
+     "logZ": -161.6553337691153,
+     "per_seed": [
+      -164.21348312721454,
+      -161.00168026583412
+     ]
+    },
+    "LNAV/MACH+turn+late_course|f0": {
+     "logZ": -153.0346825135102,
+     "per_seed": [
+      -153.0346825135102
+     ]
+    }
+   },
+   "struct_mass": {
+    "CTT/LRC+turn": 0.8680211955289487,
+    "CTT/MACH+turn": 0.11987437146914504,
+    "LNAV/LRC+turn": 0.0036561833020721966,
+    "LNAV/MACH+turn": 0.00034386124219074613,
+    "LNAV/MACH+turn+late_course": 0.008104388457643406
+   },
+   "P_viirs_hit": 0.005387668230636865,
+   "P_inside_searched (needs sonar miss)": 0.7516328076082205,
+   "P_outside_by_glide": 0.2483671923917687,
+   "P_outside_unpiloted": 1.0806874052987447e-14,
+   "P_glide": 0.3488338482275025,
+   "families": {
+    "viirs_hit|in_searched_area": {
+     "mass": 0.002419278483220204,
+     "pda_mean": 0.0026444463138514786,
+     "fob_mean": 34865.85352464114,
+     "end_lat_median": -37.176988290037464,
+     "mean_P_not_detected_given_inside": 0.07500518206885373,
+     "post_mefe_km_median": 31.51029998084256
+    },
+    "viirs_hit|outside_glide": {
+     "mass": 0.002968389747416662,
+     "pda_mean": 0.010298723923882657,
+     "fob_mean": 35025.871731148574,
+     "end_lat_median": -38.403006873538665,
+     "mean_P_not_detected_given_inside": 0.9877285773507947,
+     "post_mefe_km_median": 162.06302466912254
+    },
+    "viirs_hit|outside_unpiloted": {
+     "mass": 4.6351751034247616e-80
+    },
+    "viirs_unrelated|in_searched_area": {
+     "mass": 0.7492135291250003,
+     "pda_mean": -0.0017802081765263586,
+     "fob_mean": 34853.83504703491,
+     "end_lat_median": -37.21828877392945,
+     "mean_P_not_detected_given_inside": 0.08108664360475125,
+     "post_mefe_km_median": 33.19542924988429
+    },
+    "viirs_unrelated|outside_glide": {
+     "mass": 0.245398802644352,
+     "pda_mean": -0.0046068990297026885,
+     "fob_mean": 34672.697454251196,
+     "end_lat_median": -38.11113962532213,
+     "mean_P_not_detected_given_inside": 0.9870614206701803,
+     "post_mefe_km_median": 179.10189981072776
+    },
+    "viirs_unrelated|outside_unpiloted": {
+     "mass": 1.0806874052987447e-14
+    }
+   },
+   "end_lat_q": [
+    -38.683110321599756,
+    -38.27191752781397,
+    -37.21830909262431,
+    -37.21825319514862,
+    -36.692957757152485
+   ],
+   "end_lon_q": [
+    88.2819404737763,
+    89.66685397838974,
+    90.65634768850731
+   ],
+   "FL1941_q": [
+    373.00473653198986,
+    383.90527412885376,
+    402.06993742145715
+   ],
+   "pda_mean": -0.0024273152777309153,
+   "pda_q": [
+    -0.016344690911860124,
+    0.000559148101131986,
+    0.00697559953361679
+   ],
+   "kT_mean": 0.01779095009978477,
+   "fob_mean": 34809.92384662548,
+   "fob_q": [
+    34460.62228206879,
+    34861.18189139098,
+    35227.13404032776
+   ],
+   "mefe_q": [
+    "00:15:27",
+    "00:15:44",
+    "00:17:52"
+   ]
+  },
+  "viirs_is_mh370_p0_0": {
+   "variant": "viirs_is_mh370_p0_0",
+   "ess": 1.9918259840819486,
+   "estimable": false,
+   "logZ_total": -155.01301708059893,
+   "logZ_by_struct_fam": {
+    "CTT/LRC+turn|f0": {
+     "logZ": -156.46623335578704,
+     "per_seed": [
+      -156.63601736641309,
+      -156.32113529230912
+     ]
+    },
+    "CTT/LRC+turn|f1": {
+     "logZ": -151.3082978805399,
+     "per_seed": [
+      -154.00512767727596,
+      -150.64944141665336
+     ]
+    },
+    "CTT/MACH+turn|f0": {
+     "logZ": -157.71414204837058,
+     "per_seed": [
+      -162.05460491401038,
+      -157.02753143239664
+     ]
+    },
+    "CTT/MACH+turn|f1": {
+     "logZ": -153.11987317316658,
+     "per_seed": [
+      -153.19642880856367,
+      -153.04876382885206
+     ]
+    },
+    "LNAV/LRC+turn|f0": {
+     "logZ": -162.792403055373,
+     "per_seed": [
+      -162.1495600890775,
+      -165.11396896887805
+     ]
+    },
+    "LNAV/LRC+turn|f1": {
+     "logZ": -160.46415720929156,
+     "per_seed": [
+      -160.3309772925354,
+      -160.61783944671106
+     ]
+    },
+    "LNAV/MACH+turn|f0": {
+     "logZ": -163.34915914763945,
+     "per_seed": [
+      -162.90984794635793,
+      -164.15131367217134
+     ]
+    },
+    "LNAV/MACH+turn|f1": {
+     "logZ": -161.04121205358382,
+     "per_seed": [
+      -177.02600544963855,
+      -160.34806493015384
+     ]
+    },
+    "LNAV/MACH+turn+late_course|f0": {
+     "logZ": -169.0114432167892,
+     "per_seed": [
+      -169.0114432167892
+     ]
+    }
+   },
+   "struct_mass": {
+    "CTT/LRC+turn": 0.8548597581082736,
+    "CTT/MACH+turn": 0.14488763344195352,
+    "LNAV/LRC+turn": 0.0001611165890567708,
+    "LNAV/MACH+turn": 9.134194979292076e-05,
+    "LNAV/MACH+turn+late_course": 1.4991092324448876e-07
+   },
+   "P_viirs_hit": 0.9985520176181295,
+   "P_inside_searched (needs sonar miss)": 0.05828263385241028,
+   "P_outside_by_glide": 0.9417173661475898,
+   "P_outside_unpiloted": 1.2547877889265485e-77,
+   "P_glide": 0.9457109549722561,
+   "families": {
+    "viirs_hit|in_searched_area": {
+     "mass": 0.057867341969569226,
+     "pda_mean": 0.002635014156448211,
+     "fob_mean": 34865.76651906039,
+     "end_lat_median": -37.17698828510282,
+     "mean_P_not_detected_given_inside": 0.07500220152047025,
+     "post_mefe_km_median": 31.51030006188064
+    },
+    "viirs_hit|outside_glide": {
+     "mass": 0.9406846756485603,
+     "pda_mean": 0.010262304135986168,
+     "fob_mean": 35024.93028245961,
+     "end_lat_median": -38.40300693462083,
+     "mean_P_not_detected_given_inside": 0.9877707447786498,
+     "post_mefe_km_median": 162.06304813683636
+    },
+    "viirs_hit|outside_unpiloted": {
+     "mass": 2.446352811785682e-86
+    },
+    "viirs_unrelated|in_searched_area": {
+     "mass": 0.000415291882841051,
+     "pda_mean": 0.003921855925981135,
+     "fob_mean": 34874.58102252922,
+     "end_lat_median": -37.17698885395908,
+     "mean_P_not_detected_given_inside": 0.07756839327513618,
+     "post_mefe_km_median": 31.265524740797062
+    },
+    "viirs_unrelated|outside_glide": {
+     "mass": 0.0010326904990297415,
+     "pda_mean": 0.004430378114719437,
+     "fob_mean": 34924.39246694405,
+     "end_lat_median": -38.575167766512834,
+     "mean_P_not_detected_given_inside": 0.9966165898638435,
+     "post_mefe_km_median": 188.89344489054668
+    },
+    "viirs_unrelated|outside_unpiloted": {
+     "mass": 1.2547877864801956e-77
+    }
+   },
+   "end_lat_q": [
+    -38.89030792445213,
+    -38.642358454840355,
+    -38.40300510770827,
+    -38.4029821902225,
+    -37.131185566890615
+   ],
+   "end_lon_q": [
+    89.34037715040418,
+    89.34042385362686,
+    90.2150027926485
+   ],
+   "FL1941_q": [
+    380.78953301834673,
+    380.7903070173989,
+    402.7444237606464
+   ],
+   "pda_mean": 0.009812277427170783,
+   "pda_q": [
+    -0.009196427266705031,
+    0.013745321090779552,
+    0.013745546372205673
+   ],
+   "kT_mean": 0.01572501675575232,
+   "fob_mean": 35015.55363525972,
+   "fob_q": [
+    34499.53736599274,
+    35110.51553461125,
+    35110.53811764879
+   ],
+   "mefe_q": [
+    "00:15:32",
+    "00:15:50",
+    "00:17:55"
+   ]
+  },
+  "viirs_p0_0.9": {
+   "variant": "viirs_p0_0.9",
+   "ess": 3.782461099144881,
+   "estimable": false,
+   "logZ_total": -150.539308863453,
+   "logZ_by_struct_fam": {
+    "CTT/LRC+turn|f0": {
+     "logZ": -150.77718632839913,
+     "per_seed": [
+      -151.67309648642194,
+      -150.3123434117195
+     ]
+    },
+    "CTT/LRC+turn|f1": {
+     "logZ": -146.96554725838934,
+     "per_seed": [
+      -147.5960038291898,
+      -146.5818838840982
+     ]
+    },
+    "CTT/MACH+turn|f0": {
+     "logZ": -152.97502218303404,
+     "per_seed": [
+      -152.90427705942906,
+      -153.0511558072156
+     ]
+    },
+    "CTT/MACH+turn|f1": {
+     "logZ": -148.70299261531463,
+     "per_seed": [
+      -148.66229530012623,
+      -148.7454167263489
+     ]
+    },
+    "LNAV/LRC+turn|f0": {
+     "logZ": -155.98690396683955,
+     "per_seed": [
+      -157.33530473037763,
+      -155.43282070014948
+     ]
+    },
+    "LNAV/LRC+turn|f1": {
+     "logZ": -153.7236912972128,
+     "per_seed": [
+      -153.30805248689703,
+      -154.44799575441712
+     ]
+    },
+    "LNAV/MACH+turn|f0": {
+     "logZ": -158.2022010306681,
+     "per_seed": [
+      -157.50924746017753,
+      -166.05881502540575
+     ]
+    },
+    "LNAV/MACH+turn|f1": {
+     "logZ": -163.0148745108541,
+     "per_seed": [
+      -163.63086059735258,
+      -162.63651207745144
+     ]
+    },
+    "LNAV/MACH+turn+late_course|f0": {
+     "logZ": -154.95054227387718,
+     "per_seed": [
+      -154.95054227387718
+     ]
+    }
+   },
+   "struct_mass": {
+    "CTT/LRC+turn": 0.8549027530569604,
+    "CTT/MACH+turn": 0.14122407206845827,
+    "LNAV/LRC+turn": 0.0016032730227928298,
+    "LNAV/MACH+turn": 8.466670710033542e-05,
+    "LNAV/MACH+turn+late_course": 0.002185235144688202
+   },
+   "P_viirs_hit": 0.0011537058604860343,
+   "P_inside_searched (needs sonar miss)": 0.20035343789465457,
+   "P_outside_by_glide": 0.7996465621053098,
+   "P_outside_unpiloted": 3.5606478865884005e-14,
+   "P_glide": 0.8393047562024292,
+   "families": {
+    "viirs_hit|in_searched_area": {
+     "mass": 7.026013022672492e-05,
+     "pda_mean": 0.002713087963759301,
+     "fob_mean": 34866.30130263804,
+     "end_lat_median": -37.17698833191878,
+     "mean_P_not_detected_given_inside": 0.07515789460202917,
+     "post_mefe_km_median": 31.510299356409057
+    },
+    "viirs_hit|outside_glide": {
+     "mass": 0.0010834457302593096,
+     "pda_mean": 0.010205246898292296,
+     "fob_mean": 35023.94666057961,
+     "end_lat_median": -38.403007110328275,
+     "mean_P_not_detected_given_inside": 0.9878572889981387,
+     "post_mefe_km_median": 162.06309908000972
+    },
+    "viirs_hit|outside_unpiloted": {
+     "mass": 1.2879707492912357e-79
+    },
+    "viirs_unrelated|in_searched_area": {
+     "mass": 0.20028317776442786,
+     "pda_mean": -0.0026114901041407474,
+     "fob_mean": 34852.37512680908,
+     "end_lat_median": -37.218293652303736,
+     "mean_P_not_detected_given_inside": 0.0889895820078301,
+     "post_mefe_km_median": 33.195527535620414
+    },
+    "viirs_unrelated|outside_glide": {
+     "mass": 0.7985631163750504,
+     "pda_mean": -0.004631650445978849,
+     "fob_mean": 34672.96714385497,
+     "end_lat_median": -38.111139681115596,
+     "mean_P_not_detected_given_inside": 0.9875282505810579,
+     "post_mefe_km_median": 179.10190358408656
+    },
+    "viirs_unrelated|outside_unpiloted": {
+     "mass": 3.5606478865884e-14
+    }
+   },
+   "end_lat_q": [
+    -38.83818208670723,
+    -38.43747668922238,
+    -38.11113837245153,
+    -37.83886359544242,
+    -37.079141948138265
+   ],
+   "end_lon_q": [
+    88.87054628031586,
+    89.83987997958938,
+    90.65637745535058
+   ],
+   "FL1941_q": [
+    378.18018370542313,
+    398.8685091351911,
+    401.95368515182844
+   ],
+   "pda_mean": -0.004210455297767284,
+   "pda_q": [
+    -0.013224257560232924,
+    -0.0043624916127685985,
+    0.00528496449243086
+   ],
+   "kT_mean": 0.01785465563747512,
+   "fob_mean": 34709.293395739325,
+   "fob_q": [
+    34505.455090937736,
+    34584.41713410548,
+    35216.49899278986
+   ],
+   "mefe_q": [
+    "00:15:30",
+    "00:15:44",
+    "00:17:40"
+   ]
+  },
+  "coverage_strict_all": {
+   "variant": "coverage_strict_all",
+   "ess": 2.553017413593927,
+   "estimable": false,
+   "logZ_total": -151.32699297100822,
+   "logZ_by_struct_fam": {
+    "CTT/LRC+turn|f0": {
+     "logZ": -203.8808556553287,
+     "per_seed": [
+      -203.18770847476875,
+      -256.67099913397095
+     ]
+    },
+    "CTT/LRC+turn|f1": {
+     "logZ": -147.57816206122615,
+     "per_seed": [
+      -148.36562296457626,
+      -147.14313725462577
+     ]
+    },
+    "CTT/MACH+turn|f0": {
+     "logZ": -374.04458006091926,
+     "per_seed": [
+      -468.03635468970884,
+      -373.3514328803593
+     ]
+    },
+    "CTT/MACH+turn|f1": {
+     "logZ": -149.31533628285402,
+     "per_seed": [
+      -149.27407771601926,
+      -149.3583706486739
+     ]
+    },
+    "LNAV/LRC+turn|f0": {
+     "logZ": -180.4081532727791,
+     "per_seed": [
+      -179.71500609221914,
+      -274.97230035631924
+     ]
+    },
+    "LNAV/LRC+turn|f1": {
+     "logZ": -154.26678889793817,
+     "per_seed": [
+      -153.81698194424735,
+      -155.10614048204513
+     ]
+    },
+    "LNAV/MACH+turn|f0": {
+     "logZ": -183.8920511210232,
+     "per_seed": [
+      -529.7037729716967,
+      -183.19890394046325
+     ]
+    },
+    "LNAV/MACH+turn|f1": {
+     "logZ": -161.69469979547978,
+     "per_seed": [
+      -164.21828633357083,
+      -161.04246396352232
+     ]
+    },
+    "LNAV/MACH+turn+late_course|f0": {
+     "logZ": -195.59643077449218,
+     "per_seed": [
+      -195.59643077449218
+     ]
+    }
+   },
+   "struct_mass": {
+    "CTT/LRC+turn": 0.8494280013203849,
+    "CTT/MACH+turn": 0.149513839687656,
+    "LNAV/LRC+turn": 0.001057530366258414,
+    "LNAV/MACH+turn": 6.28625700675364e-07,
+    "LNAV/MACH+turn+late_course": 1.0697934883502192e-20
+   },
+   "P_viirs_hit": 0.011951792196399594,
+   "P_inside_searched (needs sonar miss)": 0.0,
+   "P_outside_by_glide": 0.9999999999999564,
+   "P_outside_unpiloted": 4.351231609204136e-14,
+   "P_glide": 0.9999999999999564,
+   "families": {
+    "viirs_hit|in_searched_area": {
+     "mass": 0.0
+    },
+    "viirs_hit|outside_glide": {
+     "mass": 0.011951792196399594,
+     "pda_mean": 0.010298723923882657,
+     "fob_mean": 35025.871731148574,
+     "end_lat_median": -38.403006873538665,
+     "mean_P_not_detected_given_inside": 0.9877285773507946,
+     "post_mefe_km_median": 162.06302466912254
+    },
+    "viirs_hit|outside_unpiloted": {
+     "mass": 1.8662862475613328e-79
+    },
+    "viirs_unrelated|in_searched_area": {
+     "mass": 0.0
+    },
+    "viirs_unrelated|outside_glide": {
+     "mass": 0.988048207803557,
+     "pda_mean": -0.004606921207061161,
+     "fob_mean": 34672.69502098779,
+     "end_lat_median": -38.11113962521738,
+     "mean_P_not_detected_given_inside": 0.9870684034587924,
+     "post_mefe_km_median": 179.1018998234912
+    },
+    "viirs_unrelated|outside_unpiloted": {
+     "mass": 4.351231609204136e-14
+    }
+   },
+   "end_lat_q": [
+    -38.85460321295454,
+    -38.54397830369109,
+    -38.11113972659386,
+    -38.11113395874836,
+    -38.1084230804632
+   ],
+   "end_lon_q": [
+    88.91819709065842,
+    89.83988264631904,
+    90.65637935484445
+   ],
+   "FL1941_q": [
+    380.78958504470825,
+    398.86901925467276,
+    401.953681314884
+   ],
+   "pda_mean": -0.0044287720339035025,
+   "pda_q": [
+    -0.012263645258553559,
+    -0.004362571629407884,
+    0.006867656342051731
+   ],
+   "kT_mean": 0.017614257909816848,
+   "fob_mean": 34676.916115636275,
+   "fob_q": [
+    34538.41269901934,
+    34584.41586452355,
+    35216.494742340146
+   ],
+   "mefe_q": [
+    "00:15:30",
+    "00:15:44",
+    "00:17:36"
+   ]
+  },
+  "fuel_model_nearly_fixed": {
+   "variant": "fuel_model_nearly_fixed",
+   "ess": 5.913106197429302,
+   "estimable": false,
+   "logZ_total": -156.59549336160134,
+   "logZ_by_struct_fam": {
+    "CTT/LRC+turn|f0": {
+     "logZ": -156.3866028864793,
+     "per_seed": [
+      -156.41982846379247,
+      -156.35444584070927
+     ]
+    },
+    "CTT/LRC+turn|f1": {
+     "logZ": -153.66913202683034,
+     "per_seed": [
+      -152.98833541690155,
+      -157.3762067879229
+     ]
+    },
+    "CTT/MACH+turn|f0": {
+     "logZ": -158.05671765195163,
+     "per_seed": [
+      -158.99650302152224,
+      -157.58092561104195
+     ]
+    },
+    "CTT/MACH+turn|f1": {
+     "logZ": -154.60471362693778,
+     "per_seed": [
+      -155.2819274342791,
+      -154.20461656312577
+     ]
+    },
+    "LNAV/LRC+turn|f0": {
+     "logZ": -163.44094682620477,
+     "per_seed": [
+      -162.75737294016773,
+      -167.4013603517237
+     ]
+    },
+    "LNAV/LRC+turn|f1": {
+     "logZ": -165.26274910894574,
+     "per_seed": [
+      -164.57229106036067,
+      -170.48948301642287
+     ]
+    },
+    "LNAV/MACH+turn|f0": {
+     "logZ": -164.7557098625545,
+     "per_seed": [
+      -164.12172231978835,
+      -166.91951244117146
+     ]
+    },
+    "LNAV/MACH+turn|f1": {
+     "logZ": -165.87606708647166,
+     "per_seed": [
+      -179.83569244519012,
+      -165.182920338806
+     ]
+    },
+    "LNAV/MACH+turn+late_course|f0": {
+     "logZ": -156.4105480582246,
+     "per_seed": [
+      -156.4105480582246
+     ]
+    }
+   },
+   "struct_mass": {
+    "CTT/LRC+turn": 0.5950080189431406,
+    "CTT/MACH+turn": 0.18817618557398472,
+    "LNAV/LRC+turn": 0.00019501364876151395,
+    "LNAV/MACH+turn": 5.33084446997604e-05,
+    "LNAV/MACH+turn+late_course": 0.21656747338941346
+   },
+   "P_viirs_hit": 0.07272747640139701,
+   "P_inside_searched (needs sonar miss)": 0.49411747690496355,
+   "P_outside_by_glide": 0.5058825230950365,
+   "P_outside_unpiloted": 2.578749130624288e-22,
+   "P_glide": 0.519622325096411,
+   "families": {
+    "viirs_hit|in_searched_area": {
+     "mass": 0.0009241830897992797,
+     "pda_mean": 0.010967235198563095,
+     "fob_mean": 34968.73442209565,
+     "end_lat_median": -38.01422803004921,
+     "mean_P_not_detected_given_inside": 0.07500147233559887,
+     "post_mefe_km_median": 171.4274729437363
+    },
+    "viirs_hit|outside_glide": {
+     "mass": 0.07180329331159771,
+     "pda_mean": 0.01379554906856842,
+     "fob_mean": 35301.50120884359,
+     "end_lat_median": -38.68492941747346,
+     "mean_P_not_detected_given_inside": 0.9999999869194313,
+     "post_mefe_km_median": 192.2158803653924
+    },
+    "viirs_hit|outside_unpiloted": {
+     "mass": 5.566628917227071e-84
+    },
+    "viirs_unrelated|in_searched_area": {
+     "mass": 0.4931932938151643,
+     "pda_mean": 0.013552546206111581,
+     "fob_mean": 35010.95893124392,
+     "end_lat_median": -36.8027407895981,
+     "mean_P_not_detected_given_inside": 0.09799355785191814,
+     "post_mefe_km_median": 34.98487165682304
+    },
+    "viirs_unrelated|outside_glide": {
+     "mass": 0.4340792297834389,
+     "pda_mean": 0.011684214003017597,
+     "fob_mean": 35127.61446767904,
+     "end_lat_median": -38.54552722974277,
+     "mean_P_not_detected_given_inside": 0.9999475508859992,
+     "post_mefe_km_median": 204.72017572008113
+    },
+    "viirs_unrelated|outside_unpiloted": {
+     "mass": 2.578749130624288e-22
+    }
+   },
+   "end_lat_q": [
+    -38.721785958697936,
+    -38.545550949066566,
+    -38.30915219156632,
+    -35.56217810907251,
+    -35.177827061294714
+   ],
+   "end_lon_q": [
+    89.16442175089853,
+    89.97642141073308,
+    93.24826382930985
+   ],
+   "FL1941_q": [
+    374.0947737329714,
+    392.6304906281176,
+    400.1407056125476
+   ],
+   "pda_mean": 0.012756601107506451,
+   "pda_q": [
+    0.008507200076202799,
+    0.011648128198324968,
+    0.018007815416186897
+   ],
+   "kT_mean": 0.030698584845983423,
+   "fob_mean": 35082.419545850236,
+   "fob_q": [
+    34254.11671097527,
+    35069.61855230714,
+    35567.76860281371
+   ],
+   "mefe_q": [
+    "00:15:11",
+    "00:15:55",
+    "00:18:02"
+   ]
+  },
+  "fob_fixed": {
+   "variant": "fob_fixed",
+   "ess": 7.536236392167841,
+   "estimable": false,
+   "logZ_total": -155.0384431651089,
+   "logZ_by_struct_fam": {
+    "CTT/LRC+turn|f0": {
+     "logZ": -155.6814821507655,
+     "per_seed": [
+      -155.49551001657858,
+      -155.91012667804196
+     ]
+    },
+    "CTT/LRC+turn|f1": {
+     "logZ": -153.73253766799036,
+     "per_seed": [
+      -154.16057790474787,
+      -153.43375631251985
+     ]
+    },
+    "CTT/MACH+turn|f0": {
+     "logZ": -155.57471922791902,
+     "per_seed": [
+      -155.11978660896602,
+      -156.43289951327807
+     ]
+    },
+    "CTT/MACH+turn|f1": {
+     "logZ": -151.5472080745201,
+     "per_seed": [
+      -151.09901749412828,
+      -152.38071451364544
+     ]
+    },
+    "LNAV/LRC+turn|f0": {
+     "logZ": -162.0627349923763,
+     "per_seed": [
+      -161.85722977781086,
+      -162.32169406185335
+     ]
+    },
+    "LNAV/LRC+turn|f1": {
+     "logZ": -159.3094922236572,
+     "per_seed": [
+      -158.91147035709653,
+      -159.98063642723446
+     ]
+    },
+    "LNAV/MACH+turn|f0": {
+     "logZ": -162.0268931221337,
+     "per_seed": [
+      -161.33380204001637,
+      -171.12217650092916
+     ]
+    },
+    "LNAV/MACH+turn|f1": {
+     "logZ": -164.403543465904,
+     "per_seed": [
+      -171.26278309857693,
+      -163.71092127902713
+     ]
+    },
+    "LNAV/MACH+turn+late_course|f0": {
+     "logZ": -155.99538076864837,
+     "per_seed": [
+      -155.99538076864837
+     ]
+    }
+   },
+   "struct_mass": {
+    "CTT/LRC+turn": 0.1684452319797857,
+    "CTT/MACH+turn": 0.7618153616478328,
+    "LNAV/LRC+turn": 0.0004395420250324702,
+    "LNAV/MACH+turn": 0.00016775879568033415,
+    "LNAV/MACH+turn+late_course": 0.06913210555166857
+   },
+   "P_viirs_hit": 0.0034156629715215614,
+   "P_inside_searched (needs sonar miss)": 0.2899626004856084,
+   "P_outside_by_glide": 0.7100373995143916,
+   "P_outside_unpiloted": 7.848290857777048e-19,
+   "P_glide": 0.7306309784331206,
+   "families": {
+    "viirs_hit|in_searched_area": {
+     "mass": 0.0032325423011635487,
+     "pda_mean": -0.015974215558262644,
+     "fob_mean": 34223.884073873596,
+     "end_lat_median": -37.926641276418266,
+     "mean_P_not_detected_given_inside": 0.0750033502392809,
+     "post_mefe_km_median": 170.52136468673984
+    },
+    "viirs_hit|outside_glide": {
+     "mass": 0.00018312067035801324,
+     "pda_mean": -0.017189370105740072,
+     "fob_mean": 34248.68785302714,
+     "end_lat_median": -38.94402235424619,
+     "mean_P_not_detected_given_inside": 0.9990911901952748,
+     "post_mefe_km_median": 178.4216742731045
+    },
+    "viirs_hit|outside_unpiloted": {
+     "mass": 6.769150803201228e-94
+    },
+    "viirs_unrelated|in_searched_area": {
+     "mass": 0.28673005818444486,
+     "pda_mean": -0.007538850620859924,
+     "fob_mean": 34228.42824813202,
+     "end_lat_median": -36.95453026857096,
+     "mean_P_not_detected_given_inside": 0.09727560279266419,
+     "post_mefe_km_median": 33.21186815385363
+    },
+    "viirs_unrelated|outside_glide": {
+     "mass": 0.7098542788440335,
+     "pda_mean": -0.018374898741325137,
+     "fob_mean": 34229.11360075465,
+     "end_lat_median": -38.2719394882006,
+     "mean_P_not_detected_given_inside": 0.9991622614205425,
+     "post_mefe_km_median": 183.56020859254036
+    },
+    "viirs_unrelated|outside_unpiloted": {
+     "mass": 7.848290857777048e-19
+    }
+   },
+   "end_lat_q": [
+    -39.02868187465377,
+    -38.27204882357208,
+    -38.21459926520987,
+    -37.031481513511494,
+    -35.177853076982856
+   ],
+   "end_lon_q": [
+    88.24000392275713,
+    89.87069086865827,
+    93.24671966759428
+   ],
+   "FL1941_q": [
+    374.09481335835534,
+    386.492780515967,
+    402.9655220757014
+   ],
+   "pda_mean": -0.015259900628515285,
+   "pda_q": [
+    -0.024051459230417748,
+    -0.017754848391425843,
+    0.01800771189906619
+   ],
+   "kT_mean": 0.025860660691290005,
+   "fob_mean": 34228.90376934063,
+   "fob_q": [
+    34154.27215986992,
+    34241.292727454296,
+    34287.55300608351
+   ],
+   "mefe_q": [
+    "00:15:26",
+    "00:16:31",
+    "00:18:02"
+   ]
+  },
+  "no_glide": {
+   "variant": "no_glide",
+   "ess": 2.727429056286788,
+   "estimable": false,
+   "logZ_total": -152.9522634487642,
+   "logZ_by_struct_fam": {
+    "CTT/LRC+turn|f0": {
+     "logZ": -151.3622703964768,
+     "per_seed": [
+      -152.25530476048002,
+      -150.89816636212913
+     ]
+    },
+    "CTT/MACH+turn|f0": {
+     "logZ": -153.55583614124947,
+     "per_seed": [
+      -153.4919787799521,
+      -153.62405111206078
+     ]
+    },
+    "LNAV/LRC+turn|f0": {
+     "logZ": -156.573804890359,
+     "per_seed": [
+      -157.91662175953948,
+      -156.02055740649715
+     ]
+    },
+    "LNAV/MACH+turn|f0": {
+     "logZ": -158.78534483220312,
+     "per_seed": [
+      -158.09342953374193,
+      -164.79202564688418
+     ]
+    },
+    "LNAV/MACH+turn+late_course|f0": {
+     "logZ": -155.53832831286036,
+     "per_seed": [
+      -155.53832831286036
+     ]
+    }
+   },
+   "struct_mass": {
+    "CTT/LRC+turn": 0.882668674547275,
+    "CTT/MACH+turn": 0.09843379186845722,
+    "LNAV/LRC+turn": 0.004813456385348761,
+    "LNAV/MACH+turn": 0.0005272267630610149,
+    "LNAV/MACH+turn+late_course": 0.013556850435858093
+   },
+   "P_viirs_hit": 0.0034570708146778716,
+   "P_inside_searched (needs sonar miss)": 0.9999999999997792,
+   "P_outside_by_glide": 0.0,
+   "P_outside_unpiloted": 2.2089677972063984e-13,
+   "P_glide": 0.0,
+   "families": {
+    "viirs_hit|in_searched_area": {
+     "mass": 0.0034570708146778716,
+     "pda_mean": 0.003109537448671695,
+     "fob_mean": 34880.62315326343,
+     "end_lat_median": -37.176987618590125,
+     "mean_P_not_detected_given_inside": 0.07499999999999996,
+     "post_mefe_km_median": 31.51029792758649
+    },
+    "viirs_hit|outside_glide": {
+     "mass": 0.0
+    },
+    "viirs_hit|outside_unpiloted": {
+     "mass": 7.990360194207584e-79
+    },
+    "viirs_unrelated|in_searched_area": {
+     "mass": 0.9965429291851015,
+     "pda_mean": -0.0005818694158656011,
+     "fob_mean": 34853.55639370583,
+     "end_lat_median": -37.21828046868627,
+     "mean_P_not_detected_given_inside": 0.07519267562354366,
+     "post_mefe_km_median": 33.19526831163755
+    },
+    "viirs_unrelated|outside_glide": {
+     "mass": 0.0
+    },
+    "viirs_unrelated|outside_unpiloted": {
+     "mass": 2.2089677972063981e-13
+    }
+   },
+   "end_lat_q": [
+    -37.83897202880842,
+    -37.26510711951893,
+    -37.218280357842815,
+    -37.07915843066451,
+    -36.66589767635131
+   ],
+   "end_lon_q": [
+    89.0046579944489,
+    89.6667507481073,
+    90.60870565331692
+   ],
+   "FL1941_q": [
+    373.00322494537414,
+    379.67952844938964,
+    402.04241148838105
+   ],
+   "pda_mean": -0.000569107960933341,
+   "pda_q": [
+    -0.015987143274720606,
+    0.0012571120900962234,
+    0.008926567487205115
+   ],
+   "kT_mean": 0.016603054774064582,
+   "fob_mean": 34853.64996541049,
+   "fob_q": [
+    34464.02183380569,
+    34861.18728390209,
+    35281.271337151484
+   ],
+   "mefe_q": [
+    "00:15:22",
+    "00:15:43",
+    "00:18:01"
+   ]
+  },
+  "glide_prior_0.5": {
+   "variant": "glide_prior_0.5",
+   "ess": 2.9396907498290337,
+   "estimable": false,
+   "logZ_total": -149.6617087816177,
+   "logZ_by_struct_fam": {
+    "CTT/LRC+turn|f0": {
+     "logZ": -151.3622703964768,
+     "per_seed": [
+      -152.25530476048002,
+      -150.89816636212913
+     ]
+    },
+    "CTT/LRC+turn|f1": {
+     "logZ": -147.54298706202826,
+     "per_seed": [
+      -148.18247418766344,
+      -147.1560681619978
+     ]
+    },
+    "CTT/MACH+turn|f0": {
+     "logZ": -153.55583614124947,
+     "per_seed": [
+      -153.4919787799521,
+      -153.62405111206078
+     ]
+    },
+    "CTT/MACH+turn|f1": {
+     "logZ": -149.28116815065653,
+     "per_seed": [
+      -149.24152967551123,
+      -149.32244291770223
+     ]
+    },
+    "LNAV/LRC+turn|f0": {
+     "logZ": -156.573804890359,
+     "per_seed": [
+      -157.91662175953948,
+      -156.02055740649715
+     ]
+    },
+    "LNAV/LRC+turn|f1": {
+     "logZ": -154.31053273196514,
+     "per_seed": [
+      -153.89512643380576,
+      -155.03411056732094
+     ]
+    },
+    "LNAV/MACH+turn|f0": {
+     "logZ": -158.78534483220312,
+     "per_seed": [
+      -158.09342953374193,
+      -164.79202564688418
+     ]
+    },
+    "LNAV/MACH+turn|f1": {
+     "logZ": -161.69199492495628,
+     "per_seed": [
+      -164.2186460442408,
+      -161.03963132092008
+     ]
+    },
+    "LNAV/MACH+turn+late_course|f0": {
+     "logZ": -155.53832831286036,
+     "per_seed": [
+      -155.53832831286036
+     ]
+    }
+   },
+   "struct_mass": {
+    "CTT/LRC+turn": 0.8503075716538714,
+    "CTT/MACH+turn": 0.14834364941383138,
+    "LNAV/LRC+turn": 0.001056852204205348,
+    "LNAV/MACH+turn": 1.15018334772967e-05,
+    "LNAV/MACH+turn+late_course": 0.00028042489461450686
+   },
+   "P_viirs_hit": 0.011282778627322422,
+   "P_inside_searched (needs sonar miss)": 0.066530151128661,
+   "P_outside_by_glide": 0.933469848871334,
+   "P_outside_unpiloted": 4.5692734066017974e-15,
+   "P_glide": 0.9793148935336204,
+   "families": {
+    "viirs_hit|in_searched_area": {
+     "mass": 0.00011885330489339172,
+     "pda_mean": 0.0004042860454921274,
+     "fob_mean": 34794.62190097733,
+     "end_lat_median": -37.24190385172568,
+     "mean_P_not_detected_given_inside": 0.07511909676419722,
+     "post_mefe_km_median": 32.11423126616853
+    },
+    "viirs_hit|outside_glide": {
+     "mass": 0.01116392532242903,
+     "pda_mean": 0.010255908825875388,
+     "fob_mean": 35024.82003234571,
+     "end_lat_median": -38.40300695418678,
+     "mean_P_not_detected_given_inside": 0.9877804451627604,
+     "post_mefe_km_median": 162.06305380962803
+    },
+    "viirs_hit|outside_unpiloted": {
+     "mass": 1.6528145132189934e-80
+    },
+    "viirs_unrelated|in_searched_area": {
+     "mass": 0.0664112978237676,
+     "pda_mean": -0.007650898706257067,
+     "fob_mean": 34849.443335034215,
+     "end_lat_median": -38.3309329098389,
+     "mean_P_not_detected_given_inside": 0.12324852577400645,
+     "post_mefe_km_median": 162.68169092541692
+    },
+    "viirs_unrelated|outside_glide": {
+     "mass": 0.9223059235489051,
+     "pda_mean": -0.004631543524629447,
+     "fob_mean": 34672.970110380025,
+     "end_lat_median": -38.111139681214794,
+     "mean_P_not_detected_given_inside": 0.9875283578128428,
+     "post_mefe_km_median": 179.10190358627676
+    },
+    "viirs_unrelated|outside_unpiloted": {
+     "mass": 4.5692734066017974e-15
+    }
+   },
+   "end_lat_q": [
+    -38.83838672969602,
+    -38.52833700602135,
+    -38.11113996098291,
+    -38.11113376084426,
+    -37.93555945945945
+   ],
+   "end_lon_q": [
+    88.84672937069867,
+    89.83988159474279,
+    90.65637806001129
+   ],
+   "FL1941_q": [
+    379.67723200078206,
+    398.86886741629723,
+    401.95379186012053
+   ],
+   "pda_mean": -0.004665261889562776,
+   "pda_q": [
+    -0.013224238108528802,
+    -0.004362588994763352,
+    0.006761135344779444
+   ],
+   "kT_mean": 0.01803933022256695,
+   "fob_mean": 34688.63241123134,
+   "fob_q": [
+    34526.14451936627,
+    34584.41624377767,
+    35216.491116586476
+   ],
+   "mefe_q": [
+    "00:15:30",
+    "00:15:44",
+    "00:17:36"
+   ]
+  }
+ }
+}

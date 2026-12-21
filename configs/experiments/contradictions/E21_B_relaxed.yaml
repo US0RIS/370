@@ -1,0 +1,78 @@
+# E21 (contradictions): posterior mass of resolution families. Seeds 2100, 3100 (replicas).
+name: E21_B_relaxed
+description: 'E21: preset-B-style probabilistic treatment with the fuel-model knobs
+  FREE (PDA ~ N(1.5%, 1%), kT ~ N(3%, 1%)/10 K) and a 10% prior on a piloted glide
+  after MEFE (E10 BASE), so that the posterior itself apportions mass between the
+  resolution families of the strict-preset conflicts (fuel-flow change, VIIRS unrelated,
+  sonar miss, glide). Priors on PDA/kT are the documented E09/MODELS.md assumptions;
+  the glide weight is the E10 BASE assumption.'
+extends: ../B_probabilistic_viirs.yaml
+seed: 2100
+replicas: 2
+workers: 2
+model:
+  prior:
+    nuisance:
+      pda:
+        dist: truncnormal
+        mu: 0.015
+        sd: 0.01
+        lo: -0.03
+        hi: 0.06
+      kT:
+        dist: truncnormal
+        mu: 0.03
+        sd: 0.01
+        lo: 0.0
+        hi: 0.06
+      eof_family:
+        dist: bernoulli
+        p: 0.1
+      eof_glide_kcas:
+        dist: uniform
+        lo: 220.0
+        hi: 270.0
+      eof_glide_dpsi:
+        dist: normal
+        mu: 0.0
+        sd: 30.0
+      eof_ld:
+        dist: truncnormal
+        mu: 17.0
+        sd: 1.0
+        lo: 15.0
+        hi: 19.0
+constraints:
+  rules:
+  - match:
+      kind: debris
+    mode: 'off'
+    note: drift not modelled
+  - match:
+      kind:
+      - radar_position
+      - bto
+      - bfo
+      - logon
+      - fuel
+    mode: prob
+  - match:
+      kind: viirs_light
+    mode: prob
+    meta:
+      p0: 0.5
+  - match:
+      kind: coverage
+    mode: prob
+solver:
+  pipeline:
+  - smc
+  - diagnostics
+  smc:
+    n_particles: 600
+    n_mcmc: 3
+budgets:
+  wall_s: 14400
+resources:
+  gpu: false
+  threads_per_worker: 1

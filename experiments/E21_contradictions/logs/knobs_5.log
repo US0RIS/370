@@ -1,0 +1,22 @@
+10:01:48 K17_pda_SVFC_glide PDA needed for the full preset-A set when a piloted glide is allowed
+10:02:18   LNAV/MACH+turn     s0 feas=True pen=22.7 knob={'pda': -0.007699867804810252} viol=[] MEFE=00:16:02 imp=00:35:44 FL403 end=-38.28,89.94
+10:02:42   LNAV/MACH+turn     s1 feas=True pen=15.33 knob={'pda': -0.00032614087878215375} viol=[] MEFE=00:15:00 imp=00:35:01 FL393 end=-38.04,90.34
+10:03:05   LNAV/LRC+turn      s0 feas=False pen=37.67 knob={'pda': -0.022367195325292084} viol=['BFO-182814'] MEFE=00:15:33 imp=00:35:26 FL391 end=-38.52,89.50
+10:03:26   LNAV/LRC+turn      s1 feas=False pen=341.4 knob={'pda': -0.024942132515714734} viol=['BTO-182703', 'BTO-182805'] MEFE=00:16:36 imp=00:35:56 FL380 end=-38.75,89.24
+10:03:46   CTT/MACH+turn      s0 feas=True pen=10.08 knob={'pda': 0.004923490976067993} viol=[] MEFE=00:15:10 imp=00:34:52 FL389 end=-37.89,90.44
+10:04:06   CTT/MACH+turn      s1 feas=False pen=614.2 knob={'pda': 0.0018760486239326885} viol=['BTO-182703', 'BTO-182805', 'BTO-204104', 'BTO-214126'] MEFE=00:16:41 imp=00:36:49 FL390 end=-37.64,91.91
+10:04:26   CTT/LRC+turn       s0 feas=True pen=25.68 knob={'pda': -0.010678639924356713} viol=[] MEFE=00:15:02 imp=00:35:00 FL397 end=-38.14,90.28
+10:04:46   CTT/LRC+turn       s1 feas=False pen=45.22 knob={'pda': -0.023348056848358674} viol=['BTO-182703'] MEFE=00:15:20 imp=00:34:43 FL380 end=-38.66,89.90
+10:04:54   CTT/MACH+turn                cmaes s0 feas=False pen=100.5 evals=1536 8s
+10:04:54 K17_pda_SVFC_glide BEST CTT/MACH+turn {'pda': 0.004923490976067993} NOT verified
+10:04:54 K18_fuel0_SVFC_glide FOB needed for the full preset-A set when a piloted glide is allowed
+10:05:19   LNAV/MACH+turn     s0 feas=False pen=21.99 knob={'start.fuel': 34930.664590977874} viol=['RADAR-182212', 'BTO-001059'] MEFE=00:15:15 imp=00:35:22 FL391 end=-38.22,90.09
+10:05:42   LNAV/MACH+turn     s1 feas=True pen=19.13 knob={'start.fuel': 34866.448067887184} viol=[] MEFE=00:15:00 imp=00:34:53 FL392 end=-38.07,90.73
+10:06:06   LNAV/LRC+turn      s0 feas=False pen=41.17 knob={'start.fuel': 35605.16663638978} viol=['BFO-182814'] MEFE=00:15:34 imp=00:35:55 FL398 end=-38.55,90.23
+10:06:26   LNAV/LRC+turn      s1 feas=False pen=322.3 knob={'start.fuel': 35740.84292521192} viol=['BTO-182703', 'BTO-182805'] MEFE=00:15:21 imp=00:35:31 FL384 end=-38.78,89.95
+10:06:47   CTT/MACH+turn      s0 feas=True pen=10.79 knob={'start.fuel': 34581.225628885004} viol=[] MEFE=00:15:08 imp=00:35:08 FL388 end=-37.88,90.23
+10:07:09   CTT/MACH+turn      s1 feas=False pen=271.8 knob={'start.fuel': 35027.3680459923} viol=['BTO-182703', 'BTO-182805'] MEFE=00:16:21 imp=00:35:20 FL384 end=-37.79,91.60
+10:07:25   CTT/LRC+turn       s0 feas=True pen=28.89 knob={'start.fuel': 35200.19045188497} viol=[] MEFE=00:15:00 imp=00:34:57 FL397 end=-38.11,89.94
+10:07:39   CTT/LRC+turn       s1 feas=False pen=173.9 knob={'start.fuel': 35685.07072093536} viol=['BTO-182703'] MEFE=00:17:19 imp=00:37:25 FL398 end=-38.84,90.40
+10:07:44   CTT/MACH+turn                cmaes s0 feas=False pen=102.3 evals=1536 4s
+10:07:44 K18_fuel0_SVFC_glide BEST CTT/MACH+turn {'start.fuel': 34581.225628885004} NOT verified

@@ -1,0 +1,74 @@
+09:34:22 T04F_sat_viirs_fuel_fuel0fixed SATCOM + VIIRS + fuel, FOB fixed {'radar': 1, 'bto': 14, 'bfo': 10, 'logon': 1, 'physics': 1, 'viirs': 1}
+09:34:44   LNAV/MACH+turn               cmaes s0 feas=False pen=13.92 evals=4032 22s
+09:35:06   LNAV/MACH+turn               cmaes s1 feas=False pen=2623 evals=4032 23s
+09:35:19   LNAV/MACH+turn               de    s0 feas=False pen=70.69 evals=4092 13s
+09:35:40   LNAV/LRC+turn                cmaes s0 feas=False pen=2635 evals=4032 21s
+09:36:01   LNAV/LRC+turn                cmaes s1 feas=False pen=2598 evals=4032 21s
+09:36:15   LNAV/LRC+turn                de    s0 feas=False pen=633.4 evals=4092 14s
+09:36:33   CTT/MACH+turn                cmaes s0 feas=False pen=5.837 evals=4032 18s
+09:36:51   CTT/MACH+turn                cmaes s1 feas=False pen=6.539 evals=4032 19s
+09:37:03   CTT/MACH+turn                de    s0 feas=False pen=18.55 evals=4092 12s
+09:37:20   CTT/LRC+turn                 cmaes s0 feas=False pen=2627 evals=4032 17s
+09:37:36   CTT/LRC+turn                 cmaes s1 feas=False pen=2621 evals=4032 15s
+09:37:43   CTT/LRC+turn                 de    s0 feas=False pen=651.4 evals=4092 8s
+09:38:01   LNAV/LRC+turn+alt            cmaes s0 feas=False pen=2627 evals=4032 18s
+09:38:15   LNAV/LRC+turn+alt            cmaes s1 feas=False pen=1905 evals=4032 13s
+09:38:26   LNAV/LRC+turn+alt            de    s0 feas=False pen=524.7 evals=4032 11s
+09:38:43   CTT/MACH+turn+alt            cmaes s0 feas=False pen=10.76 evals=4032 17s
+09:39:00   CTT/MACH+turn+alt            cmaes s1 feas=False pen=7.654 evals=4032 17s
+09:39:08   CTT/MACH+turn+alt            de    s0 feas=False pen=67.65 evals=4032 8s
+09:39:08 T04F_sat_viirs_fuel_fuel0fixed VERDICT not_found | best CTT/MACH+turn MEFE 00:16:12 impact 00:19:26 end -36.02 91.22 FL 391 | worst z [('BTO-204104', 4.6), ('BTO-001059', 4.3), ('BTO-214126', 4.1), ('VIIRS-185537', 3.1)]
+09:39:08 T08F_A_all_fuel0fixed preset A, FOB fixed {'radar': 1, 'bto': 14, 'bfo': 10, 'logon': 1, 'physics': 1, 'viirs': 1, 'coverage': 1}
+09:39:20   LNAV/MACH+turn               cmaes s0 feas=False pen=28.73 evals=4032 12s
+09:39:33   LNAV/MACH+turn               cmaes s1 feas=False pen=28.27 evals=4032 12s
+09:39:47   LNAV/MACH+turn               de    s0 feas=False pen=82.58 evals=4092 14s
+09:40:09   LNAV/LRC+turn                cmaes s0 feas=False pen=537.4 evals=4032 22s
+09:40:25   LNAV/LRC+turn                cmaes s1 feas=False pen=2625 evals=4032 15s
+09:40:37   LNAV/LRC+turn                de    s0 feas=False pen=595.4 evals=4092 13s
+09:40:54   CTT/MACH+turn                cmaes s0 feas=False pen=20.8 evals=4032 16s
+09:41:09   CTT/MACH+turn                cmaes s1 feas=False pen=22.73 evals=4032 15s
+09:41:21   CTT/MACH+turn                de    s0 feas=False pen=143.4 evals=4092 12s
+09:41:50   CTT/LRC+turn                 cmaes s0 feas=False pen=2628 evals=4032 29s
+09:42:17   CTT/LRC+turn                 cmaes s1 feas=False pen=526.6 evals=4032 27s
+09:42:30   CTT/LRC+turn                 de    s0 feas=False pen=592.9 evals=4092 13s
+09:42:58   LNAV/LRC+turn+alt            cmaes s0 feas=False pen=2127 evals=4032 28s
+09:43:34   LNAV/LRC+turn+alt            cmaes s1 feas=False pen=2626 evals=4032 37s
+09:43:52   LNAV/LRC+turn+alt            de    s0 feas=False pen=401.5 evals=4032 18s
+09:44:16   CTT/MACH+turn+alt            cmaes s0 feas=False pen=25.29 evals=4032 24s
+09:44:40   CTT/MACH+turn+alt            cmaes s1 feas=False pen=21.79 evals=4032 24s
+09:44:53   CTT/MACH+turn+alt            de    s0 feas=False pen=150.1 evals=4032 12s
+09:44:53 T08F_A_all_fuel0fixed VERDICT not_found | best CTT/MACH+turn MEFE 00:15:55 impact 00:19:13 end -35.76 91.27 FL 399 | worst z [('BTO-001059', 6.9), ('BTO-204104', 4.5), ('BTO-214126', 3.3), ('BTO-182703', 3.1)]
+09:44:53 T02F_sat_fuel_fuel0fixed SATCOM + fuel, FOB fixed {'radar': 1, 'bto': 14, 'bfo': 10, 'logon': 1, 'physics': 1}
+09:45:10   LNAV/MACH+turn               cmaes s0 feas=False pen=4.624 evals=4032 18s
+09:45:33   LNAV/MACH+turn               cmaes s1 feas=False pen=4.97 evals=4032 23s
+09:45:48   LNAV/MACH+turn               de    s0 feas=False pen=54.39 evals=4092 14s
+09:46:16   LNAV/LRC+turn                cmaes s0 feas=False pen=1983 evals=4032 29s
+09:46:45   LNAV/LRC+turn                cmaes s1 feas=False pen=2625 evals=4032 29s
+09:46:59   LNAV/LRC+turn                de    s0 feas=False pen=239 evals=4092 14s
+09:47:20   CTT/MACH+turn                cmaes s0 feas=False pen=0.04343 evals=4032 21s
+09:47:42   CTT/MACH+turn                cmaes s1 feas=False pen=0.1995 evals=4032 21s
+09:47:55   CTT/MACH+turn                de    s0 feas=False pen=10.85 evals=4092 13s
+09:48:18   CTT/LRC+turn                 cmaes s0 feas=False pen=2623 evals=4032 23s
+09:48:40   CTT/LRC+turn                 cmaes s1 feas=False pen=503.9 evals=4032 21s
+09:48:52   CTT/LRC+turn                 de    s0 feas=False pen=287.8 evals=4092 12s
+09:49:15   LNAV/LRC+turn+alt            cmaes s0 feas=False pen=101.5 evals=4032 24s
+09:49:30   LNAV/LRC+turn+alt            cmaes s1 feas=False pen=2627 evals=4032 14s
+09:49:38   LNAV/LRC+turn+alt            de    s0 feas=False pen=238.8 evals=4032 8s
+09:49:51   CTT/MACH+turn+alt            cmaes s0 feas=False pen=236.6 evals=4032 13s
+09:50:04   CTT/MACH+turn+alt            cmaes s1 feas=False pen=5.273 evals=4032 13s
+09:50:10   CTT/MACH+turn+alt            de    s0 feas=False pen=296.5 evals=4032 6s
+09:50:10 T02F_sat_fuel_fuel0fixed VERDICT not_found | best CTT/MACH+turn MEFE 00:16:15 impact 00:19:30 end -36.24 91.02 FL 391 | worst z [('BTO-182703', 3.1), ('BTO-214126', 3.1), ('BTO-001059', 3.1), ('BFO-182810-T', 3.1)]
+09:50:10 T13F_sat_viirs_fuel_late_fuel0fixed changes after 19:41, FOB fixed {'radar': 1, 'bto': 14, 'bfo': 10, 'logon': 1, 'physics': 1, 'viirs': 1}
+09:50:19   LNAV/MACH+turn+late_course   cmaes s0 feas=True pen=0 evals=3744 8s
+09:50:19 T13F_sat_viirs_fuel_late_fuel0fixed VERDICT feasible | best LNAV/MACH+turn+late_course MEFE 00:17:51 impact 00:21:00 end -35.65 92.62 FL 371 | worst z []
+09:50:19 T15F_sat_viirs_fuel_climb_fuel0fixed climb 18:40-19:41, FOB fixed {'radar': 1, 'bto': 14, 'bfo': 10, 'logon': 1, 'physics': 1, 'viirs': 1}
+09:50:28   LNAV/LRC+turn+climb1840      cmaes s0 feas=False pen=2625 evals=4032 9s
+09:50:37   LNAV/LRC+turn+climb1840      cmaes s1 feas=False pen=2627 evals=4032 9s
+09:50:41   LNAV/LRC+turn+climb1840      de    s0 feas=False pen=1108 evals=4032 5s
+09:50:49   CTT/MACH+turn+climb1840      cmaes s0 feas=False pen=7.147 evals=4032 7s
+09:50:55   CTT/MACH+turn+climb1840      cmaes s1 feas=False pen=12.17 evals=4032 7s
+09:50:59   CTT/MACH+turn+climb1840      de    s0 feas=False pen=253.1 evals=4032 4s
+09:51:07   LNAV/MACH+turn+climb1840     cmaes s0 feas=False pen=17.17 evals=4032 7s
+09:51:14   LNAV/MACH+turn+climb1840     cmaes s1 feas=False pen=23.58 evals=4032 7s
+09:51:18   LNAV/MACH+turn+climb1840     de    s0 feas=False pen=111.2 evals=4032 4s
+09:51:18 T15F_sat_viirs_fuel_climb_fuel0fixed VERDICT not_found | best CTT/MACH+turn+climb1840 MEFE 00:16:15 impact 00:19:31 end -35.98 91.25 FL 395 | worst z [('BTO-204104', 4.8), ('BTO-001059', 4.6), ('BTO-214126', 4.2), ('BTO-182703', 3.2)]

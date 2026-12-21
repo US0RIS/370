@@ -1,0 +1,284 @@
+# E21 (contradictions): ablation sweep (seed 2200).
+name: E21_F_ablation
+description: 'E21: preset-F-style ablation on top of E21_B_relaxed: drop one evidence
+  group at a time (radar, BTO, BFO, log-on/fuel, VIIRS, coverage), VIIRS treated as
+  MH370 (p0=0), coverage strict over all layers (G), fuel model fixed (preset B default),
+  strong Occam prior (preset E), ERA5 wind uncertainty (5 m/s bias), no glide. Evidences
+  of different variants use different data and are NOT comparable as model evidence.'
+extends: E21_B_relaxed.yaml
+seed: 2200
+replicas: 1
+workers: 3
+solver:
+  pipeline:
+  - smc
+  - diagnostics
+  smc:
+    n_particles: 500
+    n_mcmc: 3
+budgets:
+  wall_s: 14400
+resources:
+  gpu: false
+  threads_per_worker: 1
+sweep:
+  variants:
+  - label: baseline
+    set: {}
+  - label: minus_radar
+    set:
+      constraints.rules:
+      - match:
+          kind: debris
+        mode: 'off'
+        note: drift not modelled
+      - match:
+          kind:
+          - radar_position
+          - bto
+          - bfo
+          - logon
+          - fuel
+        mode: prob
+      - match:
+          kind: viirs_light
+        mode: prob
+        meta:
+          p0: 0.5
+      - match:
+          kind: coverage
+        mode: prob
+      - match:
+          kind:
+          - radar_position
+        mode: 'off'
+        note: ablation
+  - label: minus_bto
+    set:
+      constraints.rules:
+      - match:
+          kind: debris
+        mode: 'off'
+        note: drift not modelled
+      - match:
+          kind:
+          - radar_position
+          - bto
+          - bfo
+          - logon
+          - fuel
+        mode: prob
+      - match:
+          kind: viirs_light
+        mode: prob
+        meta:
+          p0: 0.5
+      - match:
+          kind: coverage
+        mode: prob
+      - match:
+          kind:
+          - bto
+        mode: 'off'
+        note: ablation
+  - label: minus_bfo
+    set:
+      constraints.rules:
+      - match:
+          kind: debris
+        mode: 'off'
+        note: drift not modelled
+      - match:
+          kind:
+          - radar_position
+          - bto
+          - bfo
+          - logon
+          - fuel
+        mode: prob
+      - match:
+          kind: viirs_light
+        mode: prob
+        meta:
+          p0: 0.5
+      - match:
+          kind: coverage
+        mode: prob
+      - match:
+          kind:
+          - bfo
+        mode: 'off'
+        note: ablation
+  - label: minus_fuel_logon
+    set:
+      constraints.rules:
+      - match:
+          kind: debris
+        mode: 'off'
+        note: drift not modelled
+      - match:
+          kind:
+          - radar_position
+          - bto
+          - bfo
+          - logon
+          - fuel
+        mode: prob
+      - match:
+          kind: viirs_light
+        mode: prob
+        meta:
+          p0: 0.5
+      - match:
+          kind: coverage
+        mode: prob
+      - match:
+          kind:
+          - logon
+          - fuel
+        mode: 'off'
+        note: ablation
+  - label: minus_viirs
+    set:
+      constraints.rules:
+      - match:
+          kind: debris
+        mode: 'off'
+        note: drift not modelled
+      - match:
+          kind:
+          - radar_position
+          - bto
+          - bfo
+          - logon
+          - fuel
+        mode: prob
+      - match:
+          kind: viirs_light
+        mode: prob
+        meta:
+          p0: 0.5
+      - match:
+          kind: coverage
+        mode: prob
+      - match:
+          kind:
+          - viirs_light
+        mode: 'off'
+        note: ablation
+  - label: minus_coverage
+    set:
+      constraints.rules:
+      - match:
+          kind: debris
+        mode: 'off'
+        note: drift not modelled
+      - match:
+          kind:
+          - radar_position
+          - bto
+          - bfo
+          - logon
+          - fuel
+        mode: prob
+      - match:
+          kind: viirs_light
+        mode: prob
+        meta:
+          p0: 0.5
+      - match:
+          kind: coverage
+        mode: prob
+      - match:
+          kind:
+          - coverage
+        mode: 'off'
+        note: ablation
+  - label: viirs_is_mh370_p0_0
+    set:
+      constraints.rules:
+      - match:
+          kind: debris
+        mode: 'off'
+        note: drift not modelled
+      - match:
+          kind:
+          - radar_position
+          - bto
+          - bfo
+          - logon
+          - fuel
+        mode: prob
+      - match:
+          kind: viirs_light
+        mode: prob
+        meta:
+          p0: 0.5
+      - match:
+          kind: coverage
+        mode: prob
+      - match:
+          kind: viirs_light
+        mode: prob
+        meta:
+          p0: 0.0
+  - label: coverage_strict_all
+    set:
+      constraints.rules:
+      - match:
+          kind: debris
+        mode: 'off'
+        note: drift not modelled
+      - match:
+          kind:
+          - radar_position
+          - bto
+          - bfo
+          - logon
+          - fuel
+        mode: prob
+      - match:
+          kind: viirs_light
+        mode: prob
+        meta:
+          p0: 0.5
+      - match:
+          kind: coverage
+        mode: prob
+      - match:
+          kind: coverage
+        mode: hard
+        meta:
+          strict: true
+      - match:
+          kind: coverage
+          meta.class:
+          - known_gap
+        mode: 'off'
+  - label: fuel_model_fixed
+    set:
+      model.prior.nuisance.pda:
+        dist: fixed
+        value: 0.015
+      model.prior.nuisance.kT:
+        dist: fixed
+        value: 0.03
+  - label: occam_0p1_per_h
+    set:
+      model.prior.changes_per_hour: 0.1
+      model.prior.max_events: 4
+  - label: era5_wind_uncertain
+    set:
+      model.prior.nuisance.wind_bias_u:
+        dist: normal
+        mu: 0.0
+        sd: 5.0
+      model.prior.nuisance.wind_bias_v:
+        dist: normal
+        mu: 0.0
+        sd: 5.0
+  - label: no_glide
+    set:
+      model.prior.nuisance.eof_family:
+        dist: bernoulli
+        p: 0.0

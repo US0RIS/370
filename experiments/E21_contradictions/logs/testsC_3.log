@@ -1,0 +1,6 @@
+09:54:44 T05L_sat_cov_late SATCOM + P2, a change after 19:41 allowed {'radar': 1, 'bto': 14, 'bfo': 10, 'physics': 1, 'coverage': 1}
+09:54:47   LNAV/MACH+turn+late_course   cmaes s0 feas=True pen=0 evals=480 2s
+09:54:47 T05L_sat_cov_late VERDICT feasible | best LNAV/MACH+turn+late_course MEFE 00:19:36 impact 00:22:46 end -35.8 92.58 FL 376 | worst z []
+09:54:47 T07L_sat_viirs_cov_late SATCOM + VIIRS + P2, change after 19:41 {'radar': 1, 'bto': 14, 'bfo': 10, 'physics': 1, 'viirs': 1, 'coverage': 1}
+09:54:50   LNAV/MACH+turn+late_course   cmaes s0 feas=True pen=0 evals=1536 3s
+09:54:50 T07L_sat_viirs_cov_late VERDICT feasible | best LNAV/MACH+turn+late_course MEFE 00:21:04 impact 00:24:16 end -35.84 92.94 FL 380 | worst z []

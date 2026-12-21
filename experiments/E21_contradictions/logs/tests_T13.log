@@ -1,0 +1,17 @@
+09:30:48 T13_sat_viirs_fuel_late changes after 19:41 allowed {'radar': 1, 'bto': 14, 'bfo': 10, 'logon': 1, 'physics': 1, 'viirs': 1}
+09:31:17   LNAV/MACH+turn+late_course   cmaes s0 feas=False pen=0.0414 evals=4032 29s
+09:31:39   LNAV/MACH+turn+late_course   cmaes s1 feas=False pen=0.009553 evals=4032 21s
+09:31:53   LNAV/MACH+turn+late_course   de    s0 feas=False pen=519.2 evals=4032 14s
+09:32:12   LNAV/MACH+turn+late_speed    cmaes s0 feas=False pen=0.4713 evals=4032 19s
+09:32:29   LNAV/MACH+turn+late_speed    cmaes s1 feas=False pen=0.1144 evals=4032 18s
+09:32:40   LNAV/MACH+turn+late_speed    de    s0 feas=False pen=207.5 evals=4032 11s
+09:32:57   CTT/MACH+turn+late_alt       cmaes s0 feas=False pen=0.3314 evals=4032 16s
+09:33:14   CTT/MACH+turn+late_alt       cmaes s1 feas=False pen=1.04e-05 evals=4032 17s
+09:33:24   CTT/MACH+turn+late_alt       de    s0 feas=False pen=742.4 evals=4140 10s
+09:33:43   LNAV/LRC+turn+late_alt       cmaes s0 feas=False pen=0.1965 evals=4032 19s
+09:33:54   LNAV/LRC+turn+late_alt       cmaes s1 feas=False pen=0.002806 evals=4032 11s
+09:33:59   LNAV/LRC+turn+late_alt       de    s0 feas=False pen=296 evals=4140 5s
+09:33:59 T13_sat_viirs_fuel_late VERDICT not_found | best CTT/MACH+turn+late_alt MEFE 00:16:49 impact 00:20:02 end -37.07 90.04 FL 378 | worst z [('BTO-182703', 3.0)]
+09:33:59 T15_sat_viirs_fuel_climb climb between 18:40 and 19:41 {'radar': 1, 'bto': 14, 'bfo': 10, 'logon': 1, 'physics': 1, 'viirs': 1}
+09:34:06   LNAV/LRC+turn+climb1840      cmaes s0 feas=False pen=0.06334 evals=4032 7s
+09:34:14   LNAV/LRC+turn+climb1840      cmaes s1 feas=False pen=0.2501 evals=4032 8s

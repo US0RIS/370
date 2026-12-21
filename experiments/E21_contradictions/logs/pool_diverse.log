@@ -1,0 +1,26 @@
+09:39:36   CTT/MACH+turn          seed0 stage1 pen=0 stage2 feas=True pen=0
+09:39:36 diverse witness CTT/MACH+turn turn 18:45:00 end -36.4 FL 383 viirs miss None MEFE 00:13:37
+09:39:44   CTT/MACH+turn          seed0 stage1 pen=2.33 stage2 feas=True pen=0
+09:39:44 diverse witness CTT/MACH+turn turn 19:00:00 end -36.73 FL 384 viirs miss None MEFE 00:13:31
+09:39:52   CTT/MACH+turn          seed0 stage1 pen=2.34 stage2 feas=True pen=0
+09:39:52 diverse witness CTT/MACH+turn turn 19:15:00 end -37.13 FL 407 viirs miss None MEFE 00:13:47
+09:39:59   CTT/MACH+turn          seed0 stage1 pen=0 stage2 feas=True pen=0
+09:39:59 diverse witness CTT/MACH+turn turn 18:35:00 end -36.54 FL 381 viirs miss None MEFE 00:12:21
+09:40:07   CTT/MACH+turn          seed0 stage1 pen=1.87 stage2 feas=True pen=0
+09:40:07 diverse witness CTT/MACH+turn turn 18:53:20 end -38.39 FL 402 viirs miss None MEFE 00:11:19
+09:40:14   CTT/MACH+turn          seed0 stage1 pen=5.68 stage2 feas=True pen=0
+09:40:14 diverse witness CTT/MACH+turn turn 19:30:00 end -37.25 FL 381 viirs miss None MEFE 00:13:44
+09:40:19   CTT/MACH+turn          seed0 stage1 pen=0 stage2 feas=True pen=0
+09:40:19 diverse witness CTT/MACH+turn turn 18:40:00 end -36.84 FL 394 viirs miss None MEFE 00:13:17
+09:40:27   CTT/MACH+turn          seed0 stage1 pen=7.56 stage2 feas=True pen=0
+09:40:27 diverse witness CTT/MACH+turn turn 19:10:00 end -37.63 FL 368 viirs miss None MEFE 00:18:21
+09:40:35   LNAV/MACH+turn         seed0 stage1 pen=0 stage2 feas=False pen=0.01102
+09:40:44   LNAV/MACH+turn         seed0 stage1 pen=10.4 stage2 feas=False pen=12.85
+09:40:53   LNAV/MACH+turn         seed0 stage1 pen=10.5 stage2 feas=False pen=2.801
+09:41:01   LNAV/MACH+turn         seed0 stage1 pen=0 stage2 feas=False pen=0.1232
+09:41:10   LNAV/MACH+turn         seed0 stage1 pen=3.02 stage2 feas=False pen=0.2206
+09:41:19   LNAV/MACH+turn         seed0 stage1 pen=7.21 stage2 feas=False pen=2.172
+09:41:27   LNAV/MACH+turn         seed0 stage1 pen=0 stage2 feas=True pen=0
+09:41:27 diverse witness LNAV/MACH+turn turn 18:40:00 end -36.73 FL 401 viirs miss None MEFE 00:13:24
+09:41:39   LNAV/MACH+turn         seed0 stage1 pen=10.5 stage2 feas=True pen=0
+09:41:39 diverse witness LNAV/MACH+turn turn 19:10:00 end -37.67 FL 389 viirs miss None MEFE 00:13:08

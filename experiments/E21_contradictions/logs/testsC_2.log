@@ -1,0 +1,45 @@
+09:52:00 D4_radar_bto_cov no BFO, P2 {'radar': 1, 'bto': 14, 'physics': 1, 'coverage': 1}
+09:52:08   LNAV/MACH+turn               cmaes s0 feas=False pen=9.029 evals=4032 8s
+09:52:13   LNAV/MACH+turn               cmaes s1 feas=False pen=9.092 evals=4032 4s
+09:52:16   LNAV/MACH+turn               de    s0 feas=True pen=0 evals=4032 4s
+09:52:16 D4_radar_bto_cov VERDICT feasible | best LNAV/MACH+turn MEFE 00:36:29 impact 00:39:31 end 45.72 73.86 FL 344 | worst z []
+09:52:16 D5_radar_bfo_cov no BTO, P2 {'radar': 1, 'bfo': 10, 'physics': 1, 'coverage': 1}
+09:52:18   LNAV/MACH+turn               cmaes s0 feas=True pen=0 evals=336 1s
+09:52:18 D5_radar_bfo_cov VERDICT feasible | best LNAV/MACH+turn MEFE 00:19:58 impact 00:23:04 end -33.0 106.64 FL 361 | worst z []
+09:52:18 D6_bto_bfo_cov no radar, P2 {'bto': 14, 'bfo': 10, 'physics': 1, 'coverage': 1}
+09:52:32   LNAV/MACH+turn               cmaes s0 feas=False pen=158.4 evals=4032 14s
+09:52:47   LNAV/MACH+turn               cmaes s1 feas=False pen=35.2 evals=4032 15s
+09:52:56   LNAV/MACH+turn               de    s0 feas=False pen=98.69 evals=4032 9s
+09:53:12   LNAV/LRC+turn                cmaes s0 feas=False pen=9.319 evals=4032 16s
+09:53:26   LNAV/LRC+turn                cmaes s1 feas=False pen=209.8 evals=4032 14s
+09:53:35   LNAV/LRC+turn                de    s0 feas=False pen=20.3 evals=4032 9s
+09:53:42   CTT/MACH+turn                cmaes s0 feas=True pen=0 evals=1632 7s
+09:53:42 D6_bto_bfo_cov VERDICT feasible | best CTT/MACH+turn MEFE 00:25:16 impact 00:28:28 end -37.8 90.37 FL 383 | worst z []
+09:53:42 T05M_sat_cov_othermodes SATCOM + P2 with CMT/CMH/CTH structures {'radar': 1, 'bto': 14, 'bfo': 10, 'physics': 1, 'coverage': 1}
+09:53:55   CMT/MACH+turn                cmaes s0 feas=False pen=147.5 evals=4032 13s
+09:54:08   CMT/MACH+turn                cmaes s1 feas=False pen=1.978 evals=4032 13s
+09:54:16   CMT/MACH+turn                de    s0 feas=False pen=8.369 evals=4032 8s
+09:54:30   CMH/MACH+turn                cmaes s0 feas=False pen=148.9 evals=4032 14s
+09:54:43   CMH/MACH+turn                cmaes s1 feas=False pen=23.65 evals=4032 13s
+09:54:53   CMH/MACH+turn                de    s0 feas=False pen=19.67 evals=4032 10s
+09:55:06   CTH/MACH+turn                cmaes s0 feas=False pen=159.5 evals=4032 13s
+09:55:20   CTH/MACH+turn                cmaes s1 feas=False pen=7.029 evals=4032 13s
+09:55:28   CTH/MACH+turn                de    s0 feas=False pen=5.062 evals=4032 8s
+09:55:41   CMT/MACH+turn+alt            cmaes s0 feas=False pen=126.6 evals=4032 13s
+09:55:54   CMT/MACH+turn+alt            cmaes s1 feas=False pen=3.331 evals=4032 14s
+09:56:01   CMT/MACH+turn+alt            de    s0 feas=False pen=7.255 evals=4140 7s
+09:56:01 T05M_sat_cov_othermodes VERDICT not_found | best CMT/MACH+turn MEFE None impact None end -35.88 95.77 FL 364 | worst z [('BTO-224121', 4.0), ('BTO-204104', 3.8), ('BTO-182703', 3.5), ('BTO-001937', 3.3), ('BTO-182805', 3.0)]
+09:56:01 T02M_sat_fuel_othermodes_F SATCOM + fuel, CMT/CMH/CTH, FOB fixed {'radar': 1, 'bto': 14, 'bfo': 10, 'logon': 1, 'physics': 1}
+09:56:14   CMT/MACH+turn                cmaes s0 feas=False pen=161 evals=4032 13s
+09:56:28   CMT/MACH+turn                cmaes s1 feas=False pen=23.26 evals=4032 14s
+09:56:37   CMT/MACH+turn                de    s0 feas=False pen=12.89 evals=4092 9s
+09:56:51   CMH/MACH+turn                cmaes s0 feas=False pen=172 evals=4032 14s
+09:57:05   CMH/MACH+turn                cmaes s1 feas=False pen=85.47 evals=4032 15s
+09:57:14   CMH/MACH+turn                de    s0 feas=False pen=110.3 evals=4092 9s
+09:57:27   CTH/MACH+turn                cmaes s0 feas=False pen=159.2 evals=4032 13s
+09:57:41   CTH/MACH+turn                cmaes s1 feas=False pen=6.49 evals=4032 14s
+09:57:52   CTH/MACH+turn                de    s0 feas=False pen=30.19 evals=4092 10s
+09:58:07   CMT/MACH+turn+alt            cmaes s0 feas=False pen=155.5 evals=4032 15s
+09:58:22   CMT/MACH+turn+alt            cmaes s1 feas=False pen=11.94 evals=4032 15s
+09:58:30   CMT/MACH+turn+alt            de    s0 feas=False pen=15.58 evals=4032 8s
+09:58:30 T02M_sat_fuel_othermodes_F VERDICT not_found | best CTH/MACH+turn MEFE 00:18:11 impact 00:21:36 end -35.32 93.17 FL 422 | worst z [('BTO-224121', 4.8), ('BTO-204104', 4.1), ('BTO-182703', 3.9), ('BTO-182805', 3.7), ('BTO-001937', 3.6)]

@@ -1,0 +1,618 @@
+[
+ {
+  "lat": -35.9337,
+  "lon": 92.3045,
+  "p2": {
+   "C_conv": 0.1029883548617363,
+   "pod": 0.925,
+   "excluded_here": false
+  },
+  "bf14": {
+   "C_conv": 0.0,
+   "pod": 0.9,
+   "excluded_here": false
+  },
+  "oi18": {
+   "C_conv": 0.9581141471862793,
+   "pod": 0.8,
+   "excluded_here": true
+  },
+  "oi25": {
+   "C_conv": 0.0,
+   "pod": 0.5,
+   "excluded_here": false
+  },
+  "oi26": {
+   "C_conv": 0.0,
+   "pod": 0.5,
+   "excluded_here": false
+  },
+  "joint_P_not_detected_all_layers": 0.21126365784733853,
+  "nearest_unexcluded_km": 5.502044159273538,
+  "nearest_unexcluded_nm": 2.970866176713573,
+  "nearest_unexcluded_pt": [
+   -35.945,
+   92.245
+  ],
+  "nearest_outside_p2_km": 0.15140076202278316,
+  "nearest_outside_p2_nm": 0.0817498715025827,
+  "nearest_outside_p2_pt": [
+   -35.935,
+   92.305
+  ],
+  "name": "T14F A+late FOBfix",
+  "strict_pod1": false
+ },
+ {
+  "lat": -35.9337,
+  "lon": 92.3045,
+  "p2": {
+   "C_conv": 0.1029883548617363,
+   "pod": 1.0,
+   "excluded_here": false
+  },
+  "bf14": {
+   "C_conv": 0.0,
+   "pod": 1.0,
+   "excluded_here": false
+  },
+  "oi18": {
+   "C_conv": 0.9581141471862793,
+   "pod": 1.0,
+   "excluded_here": true
+  },
+  "oi25": {
+   "C_conv": 0.0,
+   "pod": 1.0,
+   "excluded_here": false
+  },
+  "oi26": {
+   "C_conv": 0.0,
+   "pod": 1.0,
+   "excluded_here": false
+  },
+  "joint_P_not_detected_all_layers": 0.03757209774045478,
+  "nearest_unexcluded_km": 18.344285071783695,
+  "nearest_unexcluded_nm": 9.905121529040871,
+  "nearest_unexcluded_pt": [
+   -36.045,
+   92.455
+  ],
+  "nearest_outside_p2_km": 0.15140076202278316,
+  "nearest_outside_p2_nm": 0.0817498715025827,
+  "nearest_outside_p2_pt": [
+   -35.935,
+   92.305
+  ],
+  "name": "T14F A+late FOBfix",
+  "strict_pod1": true
+ },
+ {
+  "lat": -35.71,
+  "lon": 92.62,
+  "p2": {
+   "C_conv": 0.02633889950811863,
+   "pod": 0.925,
+   "excluded_here": false
+  },
+  "bf14": {
+   "C_conv": 0.0,
+   "pod": 0.9,
+   "excluded_here": false
+  },
+  "oi18": {
+   "C_conv": 0.9865224361419678,
+   "pod": 0.8,
+   "excluded_here": true
+  },
+  "oi25": {
+   "C_conv": 0.0,
+   "pod": 0.5,
+   "excluded_here": false
+  },
+  "oi26": {
+   "C_conv": 0.0,
+   "pod": 0.5,
+   "excluded_here": false
+  },
+  "joint_P_not_detected_all_layers": 0.20564666636937132,
+  "nearest_unexcluded_km": 3.9179293610068853,
+  "nearest_unexcluded_nm": 2.115512613934603,
+  "nearest_unexcluded_pt": [
+   -35.675,
+   92.615
+  ],
+  "nearest_outside_p2_km": 0.7161663030574434,
+  "nearest_outside_p2_nm": 0.3866988677416001,
+  "nearest_outside_p2_pt": [
+   -35.715,
+   92.625
+  ],
+  "name": "T14R A+late",
+  "strict_pod1": false
+ },
+ {
+  "lat": -35.71,
+  "lon": 92.62,
+  "p2": {
+   "C_conv": 0.02633889950811863,
+   "pod": 1.0,
+   "excluded_here": false
+  },
+  "bf14": {
+   "C_conv": 0.0,
+   "pod": 1.0,
+   "excluded_here": false
+  },
+  "oi18": {
+   "C_conv": 0.9865224361419678,
+   "pod": 1.0,
+   "excluded_here": true
+  },
+  "oi25": {
+   "C_conv": 0.0,
+   "pod": 1.0,
+   "excluded_here": false
+  },
+  "oi26": {
+   "C_conv": 0.0,
+   "pod": 1.0,
+   "excluded_here": false
+  },
+  "joint_P_not_detected_all_layers": 0.013122579657961264,
+  "nearest_unexcluded_km": 18.404337685683277,
+  "nearest_unexcluded_nm": 9.937547346481251,
+  "nearest_unexcluded_pt": [
+   -35.795,
+   92.795
+  ],
+  "nearest_outside_p2_km": 0.7161663030574434,
+  "nearest_outside_p2_nm": 0.3866988677416001,
+  "nearest_outside_p2_pt": [
+   -35.715,
+   92.625
+  ],
+  "name": "T14R A+late",
+  "strict_pod1": true
+ },
+ {
+  "lat": -35.65,
+  "lon": 92.62,
+  "p2": {
+   "C_conv": 0.8217566013336182,
+   "pod": 0.925,
+   "excluded_here": true
+  },
+  "bf14": {
+   "C_conv": 0.0,
+   "pod": 0.9,
+   "excluded_here": false
+  },
+  "oi18": {
+   "C_conv": 0.21230924129486084,
+   "pod": 0.8,
+   "excluded_here": false
+  },
+  "oi25": {
+   "C_conv": 0.0,
+   "pod": 0.5,
+   "excluded_here": false
+  },
+  "oi26": {
+   "C_conv": 0.0,
+   "pod": 0.5,
+   "excluded_here": false
+  },
+  "joint_P_not_detected_all_layers": 0.1991329759435706,
+  "nearest_unexcluded_km": 1.7280155345282517,
+  "nearest_unexcluded_nm": 0.9330537443457082,
+  "nearest_unexcluded_pt": [
+   -35.665,
+   92.625
+  ],
+  "nearest_outside_p2_km": 1.7280155345282517,
+  "nearest_outside_p2_nm": 0.9330537443457082,
+  "nearest_outside_p2_pt": [
+   -35.665,
+   92.625
+  ],
+  "name": "T13F SVF+late",
+  "strict_pod1": false
+ },
+ {
+  "lat": -35.65,
+  "lon": 92.62,
+  "p2": {
+   "C_conv": 0.8217566013336182,
+   "pod": 1.0,
+   "excluded_here": true
+  },
+  "bf14": {
+   "C_conv": 0.0,
+   "pod": 1.0,
+   "excluded_here": false
+  },
+  "oi18": {
+   "C_conv": 0.21230924129486084,
+   "pod": 1.0,
+   "excluded_here": false
+  },
+  "oi25": {
+   "C_conv": 0.0,
+   "pod": 1.0,
+   "excluded_here": false
+  },
+  "oi26": {
+   "C_conv": 0.0,
+   "pod": 1.0,
+   "excluded_here": false
+  },
+  "joint_P_not_detected_all_layers": 0.1404006779297049,
+  "nearest_unexcluded_km": 22.431028528120525,
+  "nearest_unexcluded_nm": 12.111786462268102,
+  "nearest_unexcluded_pt": [
+   -35.775000000000006,
+   92.815
+  ],
+  "nearest_outside_p2_km": 2.1490877376872257,
+  "nearest_outside_p2_nm": 1.1604145451874868,
+  "nearest_outside_p2_pt": [
+   -35.665,
+   92.635
+  ],
+  "name": "T13F SVF+late",
+  "strict_pod1": true
+ },
+ {
+  "lat": -35.84,
+  "lon": 92.94,
+  "p2": {
+   "C_conv": 9.389013939653523e-07,
+   "pod": 0.925,
+   "excluded_here": false
+  },
+  "bf14": {
+   "C_conv": 0.0,
+   "pod": 0.9,
+   "excluded_here": false
+  },
+  "oi18": {
+   "C_conv": 0.0,
+   "pod": 0.8,
+   "excluded_here": false
+  },
+  "oi25": {
+   "C_conv": 0.14656072854995728,
+   "pod": 0.5,
+   "excluded_here": false
+  },
+  "oi26": {
+   "C_conv": 0.0,
+   "pod": 0.5,
+   "excluded_here": false
+  },
+  "joint_P_not_detected_all_layers": 0.9267188308840404,
+  "nearest_unexcluded_km": 0.7157016560079427,
+  "nearest_unexcluded_nm": 0.3864479784060165,
+  "nearest_unexcluded_pt": [
+   -35.845,
+   92.935
+  ],
+  "nearest_outside_p2_km": 0.7157016560079427,
+  "nearest_outside_p2_nm": 0.3864479784060165,
+  "nearest_outside_p2_pt": [
+   -35.845,
+   92.935
+  ],
+  "name": "T07L SVC+late",
+  "strict_pod1": false
+ },
+ {
+  "lat": -35.84,
+  "lon": 92.94,
+  "p2": {
+   "C_conv": 9.389013939653523e-07,
+   "pod": 1.0,
+   "excluded_here": false
+  },
+  "bf14": {
+   "C_conv": 0.0,
+   "pod": 1.0,
+   "excluded_here": false
+  },
+  "oi18": {
+   "C_conv": 0.0,
+   "pod": 1.0,
+   "excluded_here": false
+  },
+  "oi25": {
+   "C_conv": 0.14656072854995728,
+   "pod": 1.0,
+   "excluded_here": false
+  },
+  "oi26": {
+   "C_conv": 0.0,
+   "pod": 1.0,
+   "excluded_here": false
+  },
+  "joint_P_not_detected_all_layers": 0.8534384701547211,
+  "nearest_unexcluded_km": 0.7157016560079427,
+  "nearest_unexcluded_nm": 0.3864479784060165,
+  "nearest_unexcluded_pt": [
+   -35.845,
+   92.935
+  ],
+  "nearest_outside_p2_km": 0.7157016560079427,
+  "nearest_outside_p2_nm": 0.3864479784060165,
+  "nearest_outside_p2_pt": [
+   -35.845,
+   92.935
+  ],
+  "name": "T07L SVC+late",
+  "strict_pod1": true
+ },
+ {
+  "lat": -35.68,
+  "lon": 92.61,
+  "p2": {
+   "C_conv": 0.32900068163871765,
+   "pod": 0.925,
+   "excluded_here": false
+  },
+  "bf14": {
+   "C_conv": 0.0,
+   "pod": 0.9,
+   "excluded_here": false
+  },
+  "oi18": {
+   "C_conv": 0.7395673394203186,
+   "pod": 0.8,
+   "excluded_here": true
+  },
+  "oi25": {
+   "C_conv": 0.0,
+   "pod": 0.5,
+   "excluded_here": false
+  },
+  "oi26": {
+   "C_conv": 0.0,
+   "pod": 0.5,
+   "excluded_here": false
+  },
+  "joint_P_not_detected_all_layers": 0.28407593545032434,
+  "nearest_unexcluded_km": 0.716291228327567,
+  "nearest_unexcluded_nm": 0.38676632199112687,
+  "nearest_unexcluded_pt": [
+   -35.675,
+   92.615
+  ],
+  "nearest_outside_p2_km": 0.716273386341543,
+  "nearest_outside_p2_nm": 0.38675668808938607,
+  "nearest_outside_p2_pt": [
+   -35.685,
+   92.605
+  ],
+  "name": "T18L best (all strict)",
+  "strict_pod1": false
+ },
+ {
+  "lat": -35.68,
+  "lon": 92.61,
+  "p2": {
+   "C_conv": 0.32900068163871765,
+   "pod": 1.0,
+   "excluded_here": false
+  },
+  "bf14": {
+   "C_conv": 0.0,
+   "pod": 1.0,
+   "excluded_here": false
+  },
+  "oi18": {
+   "C_conv": 0.7395673394203186,
+   "pod": 1.0,
+   "excluded_here": true
+  },
+  "oi25": {
+   "C_conv": 0.0,
+   "pod": 1.0,
+   "excluded_here": false
+  },
+  "oi26": {
+   "C_conv": 0.0,
+   "pod": 1.0,
+   "excluded_here": false
+  },
+  "joint_P_not_detected_all_layers": 0.17475013772798142,
+  "nearest_unexcluded_km": 21.031552661684305,
+  "nearest_unexcluded_nm": 11.356129946913772,
+  "nearest_unexcluded_pt": [
+   -35.795,
+   92.795
+  ],
+  "nearest_outside_p2_km": 0.716273386341543,
+  "nearest_outside_p2_nm": 0.38675668808938607,
+  "nearest_outside_p2_pt": [
+   -35.685,
+   92.605
+  ],
+  "name": "T18L best (all strict)",
+  "strict_pod1": true
+ },
+ {
+  "lat": -38.58,
+  "lon": 90.04,
+  "p2": {
+   "C_conv": 0.0,
+   "pod": 0.925,
+   "excluded_here": false
+  },
+  "bf14": {
+   "C_conv": 0.0,
+   "pod": 0.9,
+   "excluded_here": false
+  },
+  "oi18": {
+   "C_conv": 0.0,
+   "pod": 0.8,
+   "excluded_here": false
+  },
+  "oi25": {
+   "C_conv": 0.0,
+   "pod": 0.5,
+   "excluded_here": false
+  },
+  "oi26": {
+   "C_conv": 0.0,
+   "pod": 0.5,
+   "excluded_here": false
+  },
+  "joint_P_not_detected_all_layers": 1.0,
+  "nearest_unexcluded_km": 0.7056875593009703,
+  "nearest_unexcluded_nm": 0.38104079875862323,
+  "nearest_unexcluded_pt": [
+   -38.585,
+   90.045
+  ],
+  "nearest_outside_p2_km": 0.7056875593009703,
+  "nearest_outside_p2_nm": 0.38104079875862323,
+  "nearest_outside_p2_pt": [
+   -38.585,
+   90.045
+  ],
+  "name": "T16 A+glide",
+  "strict_pod1": false
+ },
+ {
+  "lat": -38.58,
+  "lon": 90.04,
+  "p2": {
+   "C_conv": 0.0,
+   "pod": 1.0,
+   "excluded_here": false
+  },
+  "bf14": {
+   "C_conv": 0.0,
+   "pod": 1.0,
+   "excluded_here": false
+  },
+  "oi18": {
+   "C_conv": 0.0,
+   "pod": 1.0,
+   "excluded_here": false
+  },
+  "oi25": {
+   "C_conv": 0.0,
+   "pod": 1.0,
+   "excluded_here": false
+  },
+  "oi26": {
+   "C_conv": 0.0,
+   "pod": 1.0,
+   "excluded_here": false
+  },
+  "joint_P_not_detected_all_layers": 1.0,
+  "nearest_unexcluded_km": 0.7056875593009703,
+  "nearest_unexcluded_nm": 0.38104079875862323,
+  "nearest_unexcluded_pt": [
+   -38.585,
+   90.045
+  ],
+  "nearest_outside_p2_km": 0.7056875593009703,
+  "nearest_outside_p2_nm": 0.38104079875862323,
+  "nearest_outside_p2_pt": [
+   -38.585,
+   90.045
+  ],
+  "name": "T16 A+glide",
+  "strict_pod1": true
+ },
+ {
+  "lat": -37.19,
+  "lon": 89.7,
+  "p2": {
+   "C_conv": 1.0,
+   "pod": 0.925,
+   "excluded_here": true
+  },
+  "bf14": {
+   "C_conv": 0.0,
+   "pod": 0.9,
+   "excluded_here": false
+  },
+  "oi18": {
+   "C_conv": 0.0,
+   "pod": 0.8,
+   "excluded_here": false
+  },
+  "oi25": {
+   "C_conv": 0.0,
+   "pod": 0.5,
+   "excluded_here": false
+  },
+  "oi26": {
+   "C_conv": 0.0,
+   "pod": 0.5,
+   "excluded_here": false
+  },
+  "joint_P_not_detected_all_layers": 0.07499999999999996,
+  "nearest_unexcluded_km": 59.33625846399112,
+  "nearest_unexcluded_nm": 32.03901644923926,
+  "nearest_unexcluded_pt": [
+   -36.785,
+   89.265
+  ],
+  "nearest_outside_p2_km": 59.33625846399112,
+  "nearest_outside_p2_nm": 32.03901644923926,
+  "nearest_outside_p2_pt": [
+   -36.785,
+   89.265
+  ],
+  "name": "T04 SVF FOB+3.1sig",
+  "strict_pod1": false
+ },
+ {
+  "lat": -37.19,
+  "lon": 89.7,
+  "p2": {
+   "C_conv": 1.0,
+   "pod": 1.0,
+   "excluded_here": true
+  },
+  "bf14": {
+   "C_conv": 0.0,
+   "pod": 1.0,
+   "excluded_here": false
+  },
+  "oi18": {
+   "C_conv": 0.0,
+   "pod": 1.0,
+   "excluded_here": false
+  },
+  "oi25": {
+   "C_conv": 0.0,
+   "pod": 1.0,
+   "excluded_here": false
+  },
+  "oi26": {
+   "C_conv": 0.0,
+   "pod": 1.0,
+   "excluded_here": false
+  },
+  "joint_P_not_detected_all_layers": 0.0,
+  "nearest_unexcluded_km": 59.393462986095564,
+  "nearest_unexcluded_nm": 32.069904420137995,
+  "nearest_unexcluded_pt": [
+   -36.765,
+   89.295
+  ],
+  "nearest_outside_p2_km": 59.393462986095564,
+  "nearest_outside_p2_nm": 32.069904420137995,
+  "nearest_outside_p2_pt": [
+   -36.765,
+   89.295
+  ],
+  "name": "T04 SVF FOB+3.1sig",
+  "strict_pod1": true
+ }
+]

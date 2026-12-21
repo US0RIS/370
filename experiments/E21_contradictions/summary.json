@@ -1,0 +1,1297 @@
+{
+ "tests": [
+  {
+   "test": "D1_bto_bfo_fuel_F",
+   "groups": "bto+bfo+logon",
+   "note": "no radar, FOB fixed",
+   "verdict": "not_found",
+   "structure": "CTT/MACH+turn",
+   "n_evals": 72816,
+   "end": "36.21S 91.08E",
+   "FL": 392,
+   "MEFE": "00:16:14",
+   "impact": "00:19:30",
+   "FOB": 34212,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:39:32",
+     "val": 184.07913744904803
+    }
+   ],
+   "worst_z": "BTO-214126 3.2, BFO-182810-T 3.1, BFO-1840-CALL 3.1",
+   "seed_agreement": false,
+   "at_bound": [],
+   "coverage_1d": 0.7166666666666668
+  },
+  {
+   "test": "D2_radar_bfo_fuel_F",
+   "groups": "radar+bfo+logon",
+   "note": "no BTO, FOB fixed",
+   "verdict": "feasible",
+   "structure": "LNAV/MACH+turn",
+   "n_evals": 4128,
+   "end": "32.81S 107.19E",
+   "FL": 356,
+   "MEFE": "00:18:19",
+   "impact": "00:21:24",
+   "FOB": 34212,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:37:22",
+     "val": 164.7400119990719
+    }
+   ],
+   "worst_z": "",
+   "seed_agreement": null,
+   "at_bound": null,
+   "coverage_1d": null
+  },
+  {
+   "test": "D3_radar_bto_fuel_F",
+   "groups": "radar+bto+logon",
+   "note": "no BFO, FOB fixed",
+   "verdict": "feasible",
+   "structure": "LNAV/MACH+turn",
+   "n_evals": 1056,
+   "end": "43.81S 75.42E",
+   "FL": 313,
+   "MEFE": "00:16:52",
+   "impact": "00:19:44",
+   "FOB": 34212,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:51:43",
+     "val": 339.47959662426604
+    }
+   ],
+   "worst_z": "",
+   "seed_agreement": null,
+   "at_bound": null,
+   "coverage_1d": null
+  },
+  {
+   "test": "D4_radar_bto_cov",
+   "groups": "radar+bto+cov_p2",
+   "note": "no BFO, P2",
+   "verdict": "feasible",
+   "structure": "LNAV/MACH+turn",
+   "n_evals": 12096,
+   "end": "45.72S 73.86E",
+   "FL": 344,
+   "MEFE": "00:36:29",
+   "impact": "00:39:31",
+   "FOB": 34585,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:54:27",
+     "val": 339.4416221897191
+    }
+   ],
+   "worst_z": "",
+   "seed_agreement": null,
+   "at_bound": null,
+   "coverage_1d": null
+  },
+  {
+   "test": "D5_radar_bfo_cov",
+   "groups": "radar+bfo+cov_p2",
+   "note": "no BTO, P2",
+   "verdict": "feasible",
+   "structure": "LNAV/MACH+turn",
+   "n_evals": 336,
+   "end": "33.00S 106.64E",
+   "FL": 361,
+   "MEFE": "00:19:58",
+   "impact": "00:23:04",
+   "FOB": 34159,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:37:26",
+     "val": 165.48335503160013
+    }
+   ],
+   "worst_z": "",
+   "seed_agreement": null,
+   "at_bound": null,
+   "coverage_1d": null
+  },
+  {
+   "test": "D6_bto_bfo_cov",
+   "groups": "bto+bfo+cov_p2",
+   "note": "no radar, P2",
+   "verdict": "feasible",
+   "structure": "CTT/MACH+turn",
+   "n_evals": 25824,
+   "end": "37.80S 90.37E",
+   "FL": 383,
+   "MEFE": "00:25:16",
+   "impact": "00:28:28",
+   "FOB": 35589,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:38:59",
+     "val": 184.84038383559852
+    }
+   ],
+   "worst_z": "",
+   "seed_agreement": null,
+   "at_bound": null,
+   "coverage_1d": null
+  },
+  {
+   "test": "T01_sat",
+   "groups": "radar+bto+bfo",
+   "note": "radar + BTO + BFO",
+   "verdict": "feasible",
+   "structure": "LNAV/MACH+turn",
+   "n_evals": 96,
+   "end": "37.09S 89.66E",
+   "FL": 380,
+   "MEFE": "00:14:25",
+   "impact": "00:17:37",
+   "FOB": 35205,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:38:33",
+     "val": 185.61797820798196
+    }
+   ],
+   "worst_z": "",
+   "seed_agreement": null,
+   "at_bound": null,
+   "coverage_1d": null
+  },
+  {
+   "test": "T02F_sat_fuel_fuel0fixed",
+   "groups": "radar+bto+bfo+logon",
+   "note": "SATCOM + fuel, FOB fixed",
+   "verdict": "not_found",
+   "structure": "CTT/MACH+turn",
+   "n_evals": 72816,
+   "end": "36.24S 91.02E",
+   "FL": 391,
+   "MEFE": "00:16:15",
+   "impact": "00:19:30",
+   "FOB": 34212,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:39:28",
+     "val": 184.15571789903117
+    }
+   ],
+   "worst_z": "BTO-182703 3.1, BTO-214126 3.1, BTO-001059 3.1",
+   "seed_agreement": false,
+   "at_bound": [],
+   "coverage_1d": 0.761904761904762
+  },
+  {
+   "test": "T02M_sat_fuel_othermodes_F",
+   "groups": "radar+bto+bfo+logon",
+   "note": "SATCOM + fuel, CMT/CMH/CTH, FOB fixed",
+   "verdict": "not_found",
+   "structure": "CTH/MACH+turn",
+   "n_evals": 48564,
+   "end": "35.32S 93.17E",
+   "FL": 422,
+   "MEFE": "00:18:11",
+   "impact": "00:21:36",
+   "FOB": 34212,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:34:12",
+     "val": 183.70620543625085
+    }
+   ],
+   "worst_z": "BTO-224121 4.8, BTO-204104 4.1, BTO-182703 3.9",
+   "seed_agreement": false,
+   "at_bound": [
+    "e1.val"
+   ],
+   "coverage_1d": 0.5880952380952381
+  },
+  {
+   "test": "T02_sat_fuel",
+   "groups": "radar+bto+bfo+logon",
+   "note": "SATCOM + log-on/fuel exhaustion",
+   "verdict": "feasible",
+   "structure": "LNAV/MACH+turn",
+   "n_evals": 720,
+   "end": "37.09S 89.88E",
+   "FL": 380,
+   "MEFE": "00:16:50",
+   "impact": "00:20:01",
+   "FOB": 35274,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:38:10",
+     "val": 185.46390654012697
+    }
+   ],
+   "worst_z": "",
+   "seed_agreement": null,
+   "at_bound": null,
+   "coverage_1d": null
+  },
+  {
+   "test": "T03_sat_viirs",
+   "groups": "radar+bto+bfo+viirs",
+   "note": "SATCOM + VIIRS hard",
+   "verdict": "feasible",
+   "structure": "LNAV/MACH+turn",
+   "n_evals": 1536,
+   "end": "37.07S 89.30E",
+   "FL": 395,
+   "MEFE": "00:13:11",
+   "impact": "00:16:27",
+   "FOB": 35160,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:38:06",
+     "val": 186.14508638364947
+    }
+   ],
+   "worst_z": "",
+   "seed_agreement": null,
+   "at_bound": null,
+   "coverage_1d": null
+  },
+  {
+   "test": "T04F_sat_viirs_fuel_fuel0fixed",
+   "groups": "radar+bto+bfo+viirs+logon",
+   "note": "SATCOM + VIIRS + fuel, FOB fixed",
+   "verdict": "not_found",
+   "structure": "CTT/MACH+turn",
+   "n_evals": 72816,
+   "end": "36.02S 91.22E",
+   "FL": 391,
+   "MEFE": "00:16:12",
+   "impact": "00:19:26",
+   "FOB": 34212,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:38:04",
+     "val": 184.18980300819032
+    }
+   ],
+   "worst_z": "BTO-204104 4.6, BTO-001059 4.3, BTO-214126 4.1",
+   "seed_agreement": false,
+   "at_bound": [],
+   "coverage_1d": 0.6333333333333333
+  },
+  {
+   "test": "T04_sat_viirs_fuel",
+   "groups": "radar+bto+bfo+viirs+logon",
+   "note": "SATCOM + VIIRS + fuel",
+   "verdict": "feasible",
+   "structure": "LNAV/MACH+turn",
+   "n_evals": 1344,
+   "end": "37.19S 89.70E",
+   "FL": 398,
+   "MEFE": "00:16:45",
+   "impact": "00:20:01",
+   "FOB": 35311,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:38:24",
+     "val": 185.62829525383253
+    }
+   ],
+   "worst_z": "",
+   "seed_agreement": null,
+   "at_bound": null,
+   "coverage_1d": null
+  },
+  {
+   "test": "T05L_sat_cov_late",
+   "groups": "radar+bto+bfo+cov_p2",
+   "note": "SATCOM + P2, a change after 19:41 allowed",
+   "verdict": "feasible",
+   "structure": "LNAV/MACH+turn+late_course",
+   "n_evals": 480,
+   "end": "35.80S 92.58E",
+   "FL": 376,
+   "MEFE": "00:19:36",
+   "impact": "00:22:46",
+   "FOB": 34250,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:38:16",
+     "val": 186.04781267081228
+    },
+    {
+     "type": "course",
+     "t": "21:08:30",
+     "val": 180.2316784024844
+    }
+   ],
+   "worst_z": "",
+   "seed_agreement": null,
+   "at_bound": null,
+   "coverage_1d": null
+  },
+  {
+   "test": "T05M_sat_cov_othermodes",
+   "groups": "radar+bto+bfo+cov_p2",
+   "note": "SATCOM + P2 with CMT/CMH/CTH structures",
+   "verdict": "not_found",
+   "structure": "CMT/MACH+turn",
+   "n_evals": 48492,
+   "end": "35.88S 95.77E",
+   "FL": 364,
+   "MEFE": null,
+   "impact": null,
+   "FOB": 35406,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:39:13",
+     "val": 184.6742913498453
+    }
+   ],
+   "worst_z": "BTO-224121 4.0, BTO-204104 3.8, BTO-182703 3.5",
+   "seed_agreement": false,
+   "at_bound": [],
+   "coverage_1d": 0.6044444444444445
+  },
+  {
+   "test": "T05_sat_cov",
+   "groups": "radar+bto+bfo+cov_p2",
+   "note": "SATCOM + confirmed-sonar exclusion (POD 0.925, thr 0.5)",
+   "verdict": "not_found",
+   "structure": "CTT/MACH+turn+alt",
+   "n_evals": 72792,
+   "end": "37.39S 90.93E",
+   "FL": 390,
+   "MEFE": "00:24:37",
+   "impact": "00:27:51",
+   "FOB": 35553,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:38:32",
+     "val": 184.31788712393939
+    },
+    {
+     "type": "alt",
+     "t": "19:13:40",
+     "val": 11875.443624814976
+    }
+   ],
+   "worst_z": "BTO-182703 3.2",
+   "seed_agreement": false,
+   "at_bound": [],
+   "coverage_1d": 0.6366666666666667
+  },
+  {
+   "test": "T06_sat_fuel_cov",
+   "groups": "radar+bto+bfo+logon+cov_p2",
+   "note": "SATCOM + fuel + P2",
+   "verdict": "not_found",
+   "structure": "CTT/MACH+turn",
+   "n_evals": 72792,
+   "end": "36.18S 91.95E",
+   "FL": 394,
+   "MEFE": "00:17:55",
+   "impact": "00:21:11",
+   "FOB": 34367,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:41:21",
+     "val": 182.62145542504703
+    }
+   ],
+   "worst_z": "BFO-1840-CALL 7.2, BTO-214126 5.4, BTO-182703 3.9",
+   "seed_agreement": false,
+   "at_bound": [],
+   "coverage_1d": 0.6944444444444443
+  },
+  {
+   "test": "T07L_sat_viirs_cov_late",
+   "groups": "radar+bto+bfo+viirs+cov_p2",
+   "note": "SATCOM + VIIRS + P2, change after 19:41",
+   "verdict": "feasible",
+   "structure": "LNAV/MACH+turn+late_course",
+   "n_evals": 1536,
+   "end": "35.84S 92.94E",
+   "FL": 380,
+   "MEFE": "00:21:04",
+   "impact": "00:24:16",
+   "FOB": 34217,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:38:26",
+     "val": 185.6690202864557
+    },
+    {
+     "type": "course",
+     "t": "21:00:51",
+     "val": 179.94475057910537
+    }
+   ],
+   "worst_z": "",
+   "seed_agreement": null,
+   "at_bound": null,
+   "coverage_1d": null
+  },
+  {
+   "test": "T07_sat_viirs_cov",
+   "groups": "radar+bto+bfo+viirs+cov_p2",
+   "note": "SATCOM + VIIRS + P2",
+   "verdict": "not_found",
+   "structure": "LNAV/MACH+turn",
+   "n_evals": 72792,
+   "end": "37.62S 90.53E",
+   "FL": 392,
+   "MEFE": "00:25:36",
+   "impact": "00:28:51",
+   "FOB": 35594,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:38:51",
+     "val": 184.56958014910487
+    }
+   ],
+   "worst_z": "BTO-204104 4.0, BTO-214126 3.9, BTO-001059 3.4",
+   "seed_agreement": false,
+   "at_bound": [],
+   "coverage_1d": 0.5944444444444444
+  },
+  {
+   "test": "T08F_A_all_fuel0fixed",
+   "groups": "radar+bto+bfo+viirs+logon+cov_p2",
+   "note": "preset A, FOB fixed",
+   "verdict": "not_found",
+   "structure": "CTT/MACH+turn",
+   "n_evals": 72816,
+   "end": "35.76S 91.27E",
+   "FL": 399,
+   "MEFE": "00:15:55",
+   "impact": "00:19:13",
+   "FOB": 34212,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:38:03",
+     "val": 184.18046099870529
+    }
+   ],
+   "worst_z": "BTO-001059 6.9, BTO-204104 4.5, BTO-214126 3.3",
+   "seed_agreement": false,
+   "at_bound": [],
+   "coverage_1d": 0.6261904761904763
+  },
+  {
+   "test": "T08_A_all",
+   "groups": "radar+bto+bfo+viirs+logon+cov_p2",
+   "note": "preset A set",
+   "verdict": "not_found",
+   "structure": "CTT/MACH+turn",
+   "n_evals": 72792,
+   "end": "37.41S 90.79E",
+   "FL": 396,
+   "MEFE": "00:18:42",
+   "impact": "00:21:59",
+   "FOB": 35381,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:37:21",
+     "val": 184.5953401206341
+    }
+   ],
+   "worst_z": "BTO-001059 7.4, BTO-001937 6.3, BTO-214126 5.9",
+   "seed_agreement": false,
+   "at_bound": [],
+   "coverage_1d": 0.5922222222222222
+  },
+  {
+   "test": "T09L_sat_fuel_covall_late_F",
+   "groups": "radar+bto+bfo+logon+cov_all(strict)",
+   "note": "SATCOM + fuel + every layer strict, change after 19:41, FOB fixed",
+   "verdict": "not_found",
+   "structure": "LNAV/MACH+turn+late_course",
+   "n_evals": 48432,
+   "end": "35.67S 92.62E",
+   "FL": 375,
+   "MEFE": "00:18:16",
+   "impact": "00:21:26",
+   "FOB": 34212,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:38:48",
+     "val": 185.13146262511455
+    },
+    {
+     "type": "course",
+     "t": "21:06:49",
+     "val": 180.65119215997038
+    }
+   ],
+   "worst_z": "COV-OI18 3.5",
+   "seed_agreement": false,
+   "at_bound": [],
+   "coverage_1d": 0.5626831501831503
+  },
+  {
+   "test": "T09_sat_fuel_covall",
+   "groups": "radar+bto+bfo+logon+cov_all(strict)",
+   "note": "SATCOM + fuel + every layer strict (G)",
+   "verdict": "not_found",
+   "structure": "LNAV/LRC+turn",
+   "n_evals": 72792,
+   "end": "36.14S 91.94E",
+   "FL": 402,
+   "MEFE": "00:17:49",
+   "impact": "00:21:07",
+   "FOB": 35508,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:42:54",
+     "val": 182.53709594254607
+    }
+   ],
+   "worst_z": "BFO-1840-CALL 9.0, COV-P2 4.3, RADAR-182212 3.9",
+   "seed_agreement": false,
+   "at_bound": [],
+   "coverage_1d": 0.6955555555555556
+  },
+  {
+   "test": "T10_radar_viirs_fuel",
+   "groups": "radar+viirs+logon",
+   "note": "no SATCOM",
+   "verdict": "feasible",
+   "structure": "LNAV/MACH+turn",
+   "n_evals": 1776,
+   "end": "36.15S 83.22E",
+   "FL": 391,
+   "MEFE": "00:17:02",
+   "impact": "00:20:17",
+   "FOB": 35298,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:36:42",
+     "val": 193.4744725095816
+    }
+   ],
+   "worst_z": "",
+   "seed_agreement": null,
+   "at_bound": null,
+   "coverage_1d": null
+  },
+  {
+   "test": "T11_bto_viirs_fuel",
+   "groups": "radar+bto+viirs+logon",
+   "note": "no BFO",
+   "verdict": "feasible",
+   "structure": "LNAV/MACH+turn",
+   "n_evals": 1872,
+   "end": "37.12S 89.99E",
+   "FL": 394,
+   "MEFE": "00:16:22",
+   "impact": "00:19:38",
+   "FOB": 35233,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:38:16",
+     "val": 185.34053682797176
+    }
+   ],
+   "worst_z": "",
+   "seed_agreement": null,
+   "at_bound": null,
+   "coverage_1d": null
+  },
+  {
+   "test": "T12_bfo_viirs_fuel",
+   "groups": "radar+bfo+viirs+logon",
+   "note": "no BTO",
+   "verdict": "feasible",
+   "structure": "LNAV/MACH+turn",
+   "n_evals": 864,
+   "end": "34.57S 78.60E",
+   "FL": 403,
+   "MEFE": "00:17:46",
+   "impact": "00:21:04",
+   "FOB": 35254,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:35:19",
+     "val": 199.54702911426168
+    }
+   ],
+   "worst_z": "",
+   "seed_agreement": null,
+   "at_bound": null,
+   "coverage_1d": null
+  },
+  {
+   "test": "T13F_sat_viirs_fuel_late_fuel0fixed",
+   "groups": "radar+bto+bfo+viirs+logon",
+   "note": "changes after 19:41, FOB fixed",
+   "verdict": "feasible",
+   "structure": "LNAV/MACH+turn+late_course",
+   "n_evals": 3744,
+   "end": "35.65S 92.62E",
+   "FL": 371,
+   "MEFE": "00:17:51",
+   "impact": "00:21:00",
+   "FOB": 34212,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:38:25",
+     "val": 185.88348794885354
+    },
+    {
+     "type": "course",
+     "t": "21:04:51",
+     "val": 180.27692020930044
+    }
+   ],
+   "worst_z": "",
+   "seed_agreement": null,
+   "at_bound": null,
+   "coverage_1d": null
+  },
+  {
+   "test": "T13_sat_viirs_fuel_late",
+   "groups": "radar+bto+bfo+viirs+logon",
+   "note": "changes after 19:41 allowed",
+   "verdict": "feasible",
+   "structure": "CTT/MACH+turn+late_alt",
+   "n_evals": 27840,
+   "end": "37.33S 89.70E",
+   "FL": 379,
+   "MEFE": "00:17:02",
+   "impact": "00:20:21",
+   "FOB": 35381,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:37:09",
+     "val": 185.98717653261457
+    },
+    {
+     "type": "alt",
+     "t": "21:05:16",
+     "val": 12332.579673966271
+    }
+   ],
+   "worst_z": "",
+   "seed_agreement": null,
+   "at_bound": null,
+   "coverage_1d": null
+  },
+  {
+   "test": "T14F_A_all_late_fuel0fixed",
+   "groups": "radar+bto+bfo+viirs+logon+cov_p2",
+   "note": "preset A, change after 19:41, FOB fixed",
+   "verdict": "feasible",
+   "structure": "LNAV/MACH+turn+late_course",
+   "n_evals": 1728,
+   "end": "35.93S 92.30E",
+   "FL": 384,
+   "MEFE": "00:18:07",
+   "impact": "00:21:20",
+   "FOB": 34212,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:38:17",
+     "val": 186.2604140614262
+    },
+    {
+     "type": "course",
+     "t": "20:50:20",
+     "val": 180.99790797031758
+    }
+   ],
+   "worst_z": "",
+   "seed_agreement": null,
+   "at_bound": null,
+   "coverage_1d": null
+  },
+  {
+   "test": "T14R_A_all_late",
+   "groups": "radar+bto+bfo+viirs+logon+cov_p2",
+   "note": "preset A, change after 19:41 (rerun, richer pool)",
+   "verdict": "feasible",
+   "structure": "LNAV/MACH+turn+late_course",
+   "n_evals": 2592,
+   "end": "35.71S 92.62E",
+   "FL": 373,
+   "MEFE": "00:18:09",
+   "impact": "00:21:18",
+   "FOB": 34198,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:38:29",
+     "val": 185.8666854618545
+    },
+    {
+     "type": "course",
+     "t": "21:07:06",
+     "val": 180.2073032134256
+    }
+   ],
+   "worst_z": "",
+   "seed_agreement": null,
+   "at_bound": null,
+   "coverage_1d": null
+  },
+  {
+   "test": "T14_A_all_late",
+   "groups": "radar+bto+bfo+viirs+logon+cov_p2",
+   "note": "preset A, changes after 19:41",
+   "verdict": "not_found",
+   "structure": "LNAV/MACH+turn+late_course",
+   "n_evals": 48600,
+   "end": "37.06S 91.32E",
+   "FL": 391,
+   "MEFE": "00:18:46",
+   "impact": "00:22:01",
+   "FOB": 35155,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:37:46",
+     "val": 186.8000682395265
+    },
+    {
+     "type": "course",
+     "t": "20:56:33",
+     "val": 182.2384120683653
+    }
+   ],
+   "worst_z": "BTO-001059 7.1, BTO-001937 6.2, LOGON-001929 5.7",
+   "seed_agreement": false,
+   "at_bound": [],
+   "coverage_1d": 0.5885714285714286
+  },
+  {
+   "test": "T15F_sat_viirs_fuel_climb_fuel0fixed",
+   "groups": "radar+bto+bfo+viirs+logon",
+   "note": "climb 18:40-19:41, FOB fixed",
+   "verdict": "not_found",
+   "structure": "CTT/MACH+turn+climb1840",
+   "n_evals": 36288,
+   "end": "35.98S 91.25E",
+   "FL": 395,
+   "MEFE": "00:16:15",
+   "impact": "00:19:31",
+   "FOB": 34212,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:38:00",
+     "val": 184.16704564685037
+    },
+    {
+     "type": "alt",
+     "t": "19:35:30",
+     "val": 12046.6275965124
+    }
+   ],
+   "worst_z": "BTO-204104 4.8, BTO-001059 4.6, BTO-214126 4.2",
+   "seed_agreement": false,
+   "at_bound": [],
+   "coverage_1d": 0.6103174603174604
+  },
+  {
+   "test": "T15_sat_viirs_fuel_climb",
+   "groups": "radar+bto+bfo+viirs+logon",
+   "note": "climb between 18:40 and 19:41",
+   "verdict": "feasible",
+   "structure": "CTT/MACH+turn+climb1840",
+   "n_evals": 19212,
+   "end": "37.54S 89.60E",
+   "FL": 402,
+   "MEFE": "00:18:02",
+   "impact": "00:21:20",
+   "FOB": 35510,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:37:01",
+     "val": 186.1098465334548
+    },
+    {
+     "type": "alt",
+     "t": "19:29:41",
+     "val": 12246.181291729412
+    }
+   ],
+   "worst_z": "",
+   "seed_agreement": null,
+   "at_bound": null,
+   "coverage_1d": null
+  },
+  {
+   "test": "T16F_A_all_glide_fuel0fixed",
+   "groups": "radar+bto+bfo+viirs+logon+cov_p2",
+   "note": "preset A + piloted glide, FOB fixed",
+   "verdict": "not_found",
+   "structure": "CTT/MACH+turn+alt",
+   "n_evals": 72672,
+   "end": "37.49S 91.15E",
+   "FL": 392,
+   "MEFE": "00:15:00",
+   "impact": "00:34:44",
+   "FOB": 34212,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:37:36",
+     "val": 184.51062205494313
+    },
+    {
+     "type": "alt",
+     "t": "19:30:15",
+     "val": 11935.198319161918
+    }
+   ],
+   "worst_z": "BTO-001059 4.1, BTO-204104 4.0, BTO-182703 3.5",
+   "seed_agreement": false,
+   "at_bound": [],
+   "coverage_1d": 0.5539215686274509
+  },
+  {
+   "test": "T16_A_all_glide",
+   "groups": "radar+bto+bfo+viirs+logon+cov_p2",
+   "note": "preset A with a piloted glide after MEFE (EOF family 1)",
+   "verdict": "feasible",
+   "structure": "LNAV/MACH+turn",
+   "n_evals": 1968,
+   "end": "38.58S 90.04E",
+   "FL": 389,
+   "MEFE": "00:17:20",
+   "impact": "00:37:06",
+   "FOB": 35271,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:38:21",
+     "val": 185.38589209514654
+    }
+   ],
+   "worst_z": "",
+   "seed_agreement": null,
+   "at_bound": null,
+   "coverage_1d": null
+  },
+  {
+   "test": "T17_sat_viirs_cov_glide",
+   "groups": "radar+bto+bfo+viirs+cov_p2",
+   "note": "SATCOM + VIIRS + P2 with a piloted glide",
+   "verdict": "feasible",
+   "structure": "LNAV/MACH+turn",
+   "n_evals": 1392,
+   "end": "38.22S 91.26E",
+   "FL": 399,
+   "MEFE": "00:16:58",
+   "impact": "00:37:16",
+   "FOB": 35276,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:38:26",
+     "val": 185.35894710853844
+    }
+   ],
+   "worst_z": "",
+   "seed_agreement": null,
+   "at_bound": null,
+   "coverage_1d": null
+  },
+  {
+   "test": "T18L_A_covall_late_F",
+   "groups": "radar+bto+bfo+viirs+logon+cov_all(strict)",
+   "note": "SATCOM + VIIRS + fuel + every layer strict, change after 19:41, FOB fixed",
+   "verdict": "not_found",
+   "structure": "LNAV/MACH+turn+late_course",
+   "n_evals": 48432,
+   "end": "35.68S 92.61E",
+   "FL": 372,
+   "MEFE": "00:18:01",
+   "impact": "00:21:10",
+   "FOB": 34212,
+   "events": [
+    {
+     "type": "course",
+     "t": "18:38:17",
+     "val": 186.2351617087069
+    },
+    {
+     "type": "course",
+     "t": "20:57:51",
+     "val": 180.2835311671606
+    }
+   ],
+   "worst_z": "COV-OI18 3.5",
+   "seed_agreement": false,
+   "at_bound": [],
+   "coverage_1d": 0.47660256410256413
+  }
+ ],
+ "knobs": [
+  {
+   "knob": "K01_pda_SVF",
+   "note": "fuel-flow factor (PDA) needed for SATCOM+VIIRS+fuel",
+   "best": {
+    "pda": 0.0012942877767756003
+   },
+   "structure": "CTT/MACH+turn",
+   "verified": true,
+   "end": "-36.62, 90.59",
+   "FL": 389,
+   "MEFE": "00:16:30",
+   "all_feasible_values": [
+    {
+     "pda": -0.002591557732714321
+    },
+    {
+     "pda": -0.003489474078550145
+    },
+    {
+     "pda": -0.029850053736819183
+    },
+    {
+     "pda": -0.024002410053642224
+    },
+    {
+     "pda": 0.0012942877767756003
+    },
+    {
+     "pda": -0.0018782113130091649
+    },
+    {
+     "pda": -0.006034347733762359
+    },
+    {
+     "pda": -0.018411802232698796
+    }
+   ],
+   "violations_of_best": {}
+  },
+  {
+   "knob": "K02_fuel0_SVF",
+   "note": "fuel on board at 18:22 needed",
+   "best": {
+    "start.fuel": 34723.56065969405
+   },
+   "structure": "CTT/MACH+turn",
+   "verified": true,
+   "end": "-36.66, 90.54",
+   "FL": 392,
+   "MEFE": "00:16:24",
+   "all_feasible_values": [
+    {
+     "start.fuel": 34886.56838696944
+    },
+    {
+     "start.fuel": 35427.86470632552
+    },
+    {
+     "start.fuel": 34723.56065969405
+    },
+    {
+     "start.fuel": 35103.69117969051
+    },
+    {
+     "start.fuel": 35130.37955341668
+    },
+    {
+     "start.fuel": 35560.43267976376
+    }
+   ],
+   "violations_of_best": {}
+  },
+  {
+   "knob": "K03_kT_SVF",
+   "note": "ISA-deviation fuel-flow coefficient needed (temperature effect)",
+   "best": {
+    "kT": -0.006425298536282625
+   },
+   "structure": "CTT/MACH+turn",
+   "verified": false,
+   "end": "-36.63, 90.52",
+   "FL": 380,
+   "MEFE": "00:16:22",
+   "all_feasible_values": [
+    {
+     "kT": -0.020347445690402186
+    },
+    {
+     "kT": -0.02214617621208373
+    },
+    {
+     "kT": -0.050154806684286936
+    },
+    {
+     "kT": -0.006425298536282625
+    },
+    {
+     "kT": -0.028495420400090857
+    },
+    {
+     "kT": -0.0197782077706576
+    }
+   ],
+   "violations_of_best": {}
+  },
+  {
+   "knob": "K04_bfo_SVF",
+   "note": "BFO bias needed",
+   "best": null,
+   "structure": null,
+   "verified": null,
+   "end": "nan, nan",
+   "FL": 0,
+   "MEFE": null,
+   "all_feasible_values": [],
+   "violations_of_best": null
+  },
+  {
+   "knob": "K07_logon_SVF",
+   "note": "fuel-exhaustion timing shortfall (SATCOM+VIIRS exact)",
+   "best": {
+    "slack_logon": 52.02606741256604
+   },
+   "structure": "CTT/MACH+turn",
+   "verified": null,
+   "end": "-36.13, 90.36",
+   "FL": 396,
+   "MEFE": "00:07:34",
+   "all_feasible_values": [],
+   "violations_of_best": {
+    "BTO-001059": 5.909262153795711,
+    "BTO-001929": 4.031258143202003,
+    "BTO-001937": 5.370049547429771,
+    "LOGON-001929": 47.53197929345333,
+    "LOGON-001929(airborne)": "impact before log-on"
+   }
+  },
+  {
+   "knob": "K09_pda_SF",
+   "note": "PDA range compatible with SATCOM+fuel (no VIIRS)",
+   "best": {
+    "pda": 0.011669446118772533
+   },
+   "structure": "CTT/MACH+turn",
+   "verified": true,
+   "end": "-36.36, 90.88",
+   "FL": 391,
+   "MEFE": "00:16:17",
+   "all_feasible_values": [
+    {
+     "pda": -0.0008307229275506811
+    },
+    {
+     "pda": -0.021039583105768887
+    },
+    {
+     "pda": -0.022589785831413696
+    },
+    {
+     "pda": 0.011669446118772533
+    },
+    {
+     "pda": 0.004741066338007999
+    },
+    {
+     "pda": -0.01336540613179052
+    },
+    {
+     "pda": -0.015789061982418993
+    }
+   ],
+   "violations_of_best": {}
+  },
+  {
+   "knob": "K10_viirsmiss_SVC",
+   "note": "pixel miss needed to end outside P2 (SATCOM+P2 exact)",
+   "best": {
+    "slack_viirs": 9.148504198949526
+   },
+   "structure": "CTT/LRC+turn",
+   "verified": null,
+   "end": "-36.30, 90.04",
+   "FL": 374,
+   "MEFE": "00:11:02",
+   "all_feasible_values": [],
+   "violations_of_best": {
+    "BTO-001929": 4.308975956340756,
+    "BTO-001937": 5.7705240806234395,
+    "VIIRS-185537": 12.148504198949526
+   }
+  },
+  {
+   "knob": "K11_cov_SVC",
+   "note": "coverage violation needed (SATCOM+VIIRS exact)",
+   "best": {
+    "slack_coverage": 22.86869583129883
+   },
+   "structure": "LNAV/LRC+turn",
+   "verified": null,
+   "end": "-37.00, 89.35",
+   "FL": 398,
+   "MEFE": "00:11:56",
+   "all_feasible_values": [],
+   "violations_of_best": {
+    "COV-P2": 5.550000000000001
+   }
+  },
+  {
+   "knob": "K13_bfo_SVC",
+   "note": "BFO bias needed for SATCOM+VIIRS+P2",
+   "best": null,
+   "structure": null,
+   "verified": null,
+   "end": "nan, nan",
+   "FL": 0,
+   "MEFE": null,
+   "all_feasible_values": [],
+   "violations_of_best": null
+  },
+  {
+   "knob": "K15_pda_lo_SF",
+   "note": "smallest PDA compatible with SATCOM+fuel (pull to -6%)",
+   "best": {
+    "pda": -0.059869343361934876
+   },
+   "structure": "CTT/LRC+turn",
+   "verified": true,
+   "end": "-37.94, 88.72",
+   "FL": 367,
+   "MEFE": "00:16:43",
+   "all_feasible_values": [
+    {
+     "pda": -0.05976436494675755
+    },
+    {
+     "pda": -0.05936909492145445
+    },
+    {
+     "pda": -0.04688432728459431
+    },
+    {
+     "pda": -0.059869343361934876
+    }
+   ],
+   "violations_of_best": {}
+  },
+  {
+   "knob": "K16_pda_hi_SVF",
+   "note": "largest PDA compatible with SATCOM+VIIRS+fuel",
+   "best": {
+    "pda": 0.0026823875375280165
+   },
+   "structure": "CTT/MACH+turn",
+   "verified": true,
+   "end": "-36.60, 90.59",
+   "FL": 390,
+   "MEFE": "00:16:18",
+   "all_feasible_values": [
+    {
+     "pda": -0.0024083142241293834
+    },
+    {
+     "pda": -0.0029703708549420962
+    },
+    {
+     "pda": -0.021844436431754113
+    },
+    {
+     "pda": -0.02160719540451242
+    },
+    {
+     "pda": 0.0026823875375280165
+    },
+    {
+     "pda": -0.0054968716472695855
+    },
+    {
+     "pda": -0.0066939429498622735
+    },
+    {
+     "pda": -0.021591656334011083
+    }
+   ],
+   "violations_of_best": {}
+  },
+  {
+   "knob": "K17_pda_SVFC_glide",
+   "note": "PDA needed for the full preset-A set when a piloted glide is allowed",
+   "best": {
+    "pda": 0.004923490976067993
+   },
+   "structure": "CTT/MACH+turn",
+   "verified": false,
+   "end": "-37.89, 90.44",
+   "FL": 389,
+   "MEFE": "00:15:10",
+   "all_feasible_values": [
+    {
+     "pda": -0.007699867804810252
+    },
+    {
+     "pda": -0.00032614087878215375
+    },
+    {
+     "pda": 0.004923490976067993
+    },
+    {
+     "pda": -0.010678639924356713
+    }
+   ],
+   "violations_of_best": {}
+  },
+  {
+   "knob": "K18_fuel0_SVFC_glide",
+   "note": "FOB needed for the full preset-A set when a piloted glide is allowed",
+   "best": {
+    "start.fuel": 34581.225628885004
+   },
+   "structure": "CTT/MACH+turn",
+   "verified": false,
+   "end": "-37.88, 90.23",
+   "FL": 388,
+   "MEFE": "00:15:08",
+   "all_feasible_values": [
+    {
+     "start.fuel": 34866.448067887184
+    },
+    {
+     "start.fuel": 34581.225628885004
+    },
+    {
+     "start.fuel": 35200.19045188497
+    }
+   ],
+   "violations_of_best": {}
+  }
+ ]
+}

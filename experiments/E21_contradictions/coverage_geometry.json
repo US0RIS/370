@@ -1,0 +1,131 @@
+[
+ {
+  "lat": -37.36,
+  "lon": 89.53,
+  "p2": {
+   "C_conv": 1.0,
+   "pod": 0.925,
+   "excluded_here": true
+  },
+  "bf14": {
+   "C_conv": 0.0,
+   "pod": 0.9,
+   "excluded_here": false
+  },
+  "oi18": {
+   "C_conv": 0.0,
+   "pod": 0.8,
+   "excluded_here": false
+  },
+  "oi25": {
+   "C_conv": 0.0,
+   "pod": 0.5,
+   "excluded_here": false
+  },
+  "oi26": {
+   "C_conv": 0.0,
+   "pod": 0.5,
+   "excluded_here": false
+  },
+  "joint_P_not_detected_all_layers": 0.07499999999999996,
+  "nearest_unexcluded_km": 64.97150458567354,
+  "nearest_unexcluded_nm": 35.08180593178917,
+  "nearest_unexcluded_pt": [
+   -36.915,
+   89.055
+  ],
+  "nearest_outside_p2_km": 64.97150458567354,
+  "nearest_outside_p2_nm": 35.08180593178917,
+  "nearest_outside_p2_pt": [
+   -36.915,
+   89.055
+  ],
+  "name": "E05 Ulich-Bodin CTT 185.84 end (37.36S 89.53E)"
+ },
+ {
+  "lat": -37.38,
+  "lon": 89.46,
+  "p2": {
+   "C_conv": 1.0,
+   "pod": 0.925,
+   "excluded_here": true
+  },
+  "bf14": {
+   "C_conv": 0.0,
+   "pod": 0.9,
+   "excluded_here": false
+  },
+  "oi18": {
+   "C_conv": 0.0,
+   "pod": 0.8,
+   "excluded_here": false
+  },
+  "oi25": {
+   "C_conv": 0.0,
+   "pod": 0.5,
+   "excluded_here": false
+  },
+  "oi26": {
+   "C_conv": 0.0,
+   "pod": 0.5,
+   "excluded_here": false
+  },
+  "joint_P_not_detected_all_layers": 0.07499999999999996,
+  "nearest_unexcluded_km": 62.944116925726746,
+  "nearest_unexcluded_nm": 33.98710417155872,
+  "nearest_unexcluded_pt": [
+   -36.915,
+   89.055
+  ],
+  "nearest_outside_p2_km": 62.944116925726746,
+  "nearest_outside_p2_nm": 33.98710417155872,
+  "nearest_outside_p2_pt": [
+   -36.915,
+   89.055
+  ],
+  "name": "E05 raw LNAV FL410 end"
+ },
+ {
+  "lat": -37.78,
+  "lon": 88.69,
+  "p2": {
+   "C_conv": 1.0,
+   "pod": 0.925,
+   "excluded_here": true
+  },
+  "bf14": {
+   "C_conv": 0.0,
+   "pod": 0.9,
+   "excluded_here": false
+  },
+  "oi18": {
+   "C_conv": 0.0,
+   "pod": 0.8,
+   "excluded_here": false
+  },
+  "oi25": {
+   "C_conv": 0.0,
+   "pod": 0.5,
+   "excluded_here": false
+  },
+  "oi26": {
+   "C_conv": 0.0,
+   "pod": 0.5,
+   "excluded_here": false
+  },
+  "joint_P_not_detected_all_layers": 0.07499999999999996,
+  "nearest_unexcluded_km": 58.17834866186554,
+  "nearest_unexcluded_nm": 31.41379517379349,
+  "nearest_unexcluded_pt": [
+   -37.355000000000004,
+   88.305
+  ],
+  "nearest_outside_p2_km": 58.17834866186554,
+  "nearest_outside_p2_nm": 31.41379517379349,
+  "nearest_outside_p2_pt": [
+   -37.355000000000004,
+   88.305
+  ],
+  "name": "E05 parallax LNAV FL260 end"
+ }
+]

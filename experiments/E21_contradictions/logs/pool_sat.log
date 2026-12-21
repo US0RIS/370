@@ -1,0 +1,23 @@
+09:27:31   LNAV/MACH+turn         seed0 stage1 pen=0 stage2 feas=True pen=0
+09:27:31 witness LNAV/MACH+turn ['bfo', 'bto', 'radar'] end -37.22 MEFE 00:15:46 impact 00:18:59 FL 386
+09:27:40   LNAV/LRC+turn          seed0 stage1 pen=0 stage2 feas=False pen=14.76
+09:27:49   LNAV/LRC+turn          seed1 stage1 pen=0 stage2 feas=False pen=14.75
+09:27:57   LNAV/LRC+turn          seed2 stage1 pen=0 stage2 feas=False pen=0.8565
+09:28:07   LNAV/LRC+turn          seed3 stage1 pen=0 stage2 feas=False pen=14.96
+09:28:07 no witness LNAV/LRC+turn ['bfo', 'bto', 'radar']
+09:28:15   CTT/MACH+turn          seed0 stage1 pen=0 stage2 feas=False pen=14.69
+09:28:22   CTT/MACH+turn          seed1 stage1 pen=0 stage2 feas=True pen=0
+09:28:22 witness CTT/MACH+turn ['bfo', 'bto', 'radar'] end -36.09 MEFE 00:13:54 impact 00:17:09 FL 393
+09:28:31   CTT/LRC+turn           seed0 stage1 pen=0 stage2 feas=False pen=14.7
+09:28:39   CTT/LRC+turn           seed1 stage1 pen=0 stage2 feas=False pen=14.71
+09:28:47   CTT/LRC+turn           seed2 stage1 pen=0 stage2 feas=False pen=14.77
+09:28:55   CTT/LRC+turn           seed3 stage1 pen=0 stage2 feas=False pen=14.81
+09:28:55 no witness CTT/LRC+turn ['bfo', 'bto', 'radar']
+09:29:05   LNAV/LRC+turn+alt      seed0 stage1 pen=0 stage2 feas=False pen=14.95
+09:29:18   LNAV/LRC+turn+alt      seed1 stage1 pen=0 stage2 feas=False pen=14.75
+09:29:31   LNAV/LRC+turn+alt      seed2 stage1 pen=0 stage2 feas=False pen=28.68
+09:29:43   LNAV/LRC+turn+alt      seed3 stage1 pen=0 stage2 feas=False pen=20.1
+09:29:43 no witness LNAV/LRC+turn+alt ['bfo', 'bto', 'radar']
+09:30:00   CTT/MACH+turn+alt      seed0 stage1 pen=0 stage2 feas=False pen=14.71
+09:30:17   CTT/MACH+turn+alt      seed1 stage1 pen=0 stage2 feas=True pen=0
+09:30:17 witness CTT/MACH+turn+alt ['bfo', 'bto', 'radar'] end -36.76 MEFE 00:12:12 impact 00:15:27 FL 394

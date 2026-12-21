@@ -1,0 +1,40 @@
+09:45:10 K11_cov_SVC coverage violation needed (SATCOM+VIIRS exact)
+09:45:18   LNAV/MACH+turn     s0 feas=False pen=6684 knob={'slack_coverage': 0.0} viol=['BTO-001059', 'BTO-001929', 'BTO-001937'] MEFE=00:07:43 imp=00:10:59 FL397 end=-36.07,90.19
+09:45:25   LNAV/MACH+turn     s1 feas=False pen=6845 knob={'slack_coverage': 0.0} viol=['BTO-182703', 'BTO-214126', 'BTO-001929', 'BTO-001937'] MEFE=00:07:43 imp=00:10:59 FL395 end=-36.01,90.25
+09:45:32   LNAV/LRC+turn      s0 feas=False pen=8728 knob={'slack_coverage': 0.0} viol=['RADAR-182212', 'BTO-182703', 'BTO-214126', 'BTO-001929'] MEFE=00:07:01 imp=00:10:17 FL396 end=-36.03,90.21
+09:45:39   LNAV/LRC+turn      s1 feas=False pen=8543 knob={'slack_coverage': 0.0} viol=['BTO-182703', 'BTO-182805', 'BTO-182814', 'BTO-001929'] MEFE=00:07:33 imp=00:10:48 FL392 end=-36.06,90.14
+09:45:47   CTT/MACH+turn      s0 feas=False pen=6295 knob={'slack_coverage': 3.8792029380798336} viol=['BTO-001059', 'BTO-001929', 'BTO-001937', 'COV-P2'] MEFE=00:07:40 imp=00:10:55 FL394 end=-36.13,90.38
+09:45:55   CTT/MACH+turn      s1 feas=False pen=6302 knob={'slack_coverage': 3.57034740447998} viol=['BTO-001059', 'BTO-001929', 'BTO-001937', 'COV-P2'] MEFE=00:07:38 imp=00:10:54 FL397 end=-36.10,90.42
+09:46:03   CTT/LRC+turn       s0 feas=False pen=7498 knob={'slack_coverage': 0.0} viol=['RADAR-182212', 'BTO-182703', 'BTO-204104', 'BTO-214126'] MEFE=00:07:41 imp=00:10:57 FL397 end=-35.67,90.72
+09:46:12   CTT/LRC+turn       s1 feas=False pen=6419 knob={'slack_coverage': 0.0} viol=['BTO-001059', 'BTO-001929', 'BTO-001937'] MEFE=00:07:31 imp=00:10:46 FL392 end=-36.10,90.33
+09:46:12 K11_cov_SVC BEST slack CTT/MACH+turn {'slack_coverage': 3.8792029380798336} {'BTO-001059': 6.044644944807354, 'BTO-001929': 3.9678872934084444, 'BTO-001937': 5.278676556906565, 'COV-P2': 5.370205736160279}
+09:46:12 K10_viirsmiss_SVC pixel miss needed to end outside P2 (SATCOM+P2 exact)
+09:46:21   LNAV/MACH+turn     s0 feas=False pen=6523 knob={'slack_viirs': 15.94325639299215} viol=['BTO-214126', 'BTO-001059', 'BTO-001929', 'BTO-001937'] MEFE=00:07:22 imp=00:10:38 FL397 end=-36.18,90.16
+09:46:29   LNAV/MACH+turn     s1 feas=False pen=6663 knob={'slack_viirs': 7.846019369882608} viol=['BTO-001059', 'BTO-001929', 'BTO-001937', 'BFO-1840-CALL'] MEFE=00:07:43 imp=00:10:57 FL392 end=-36.01,90.30
+09:46:38   LNAV/LRC+turn      s0 feas=False pen=8124 knob={'slack_viirs': 33.39193353668313} viol=['BTO-182703', 'BTO-182805', 'BTO-214126', 'BTO-001059'] MEFE=00:07:43 imp=00:10:58 FL395 end=-35.86,90.48
+09:46:47   LNAV/LRC+turn      s1 feas=False pen=6719 knob={'slack_viirs': 11.479155806514466} viol=['BTO-214126', 'BTO-001059', 'BTO-001929', 'BTO-001937'] MEFE=00:06:45 imp=00:10:02 FL400 end=-36.02,90.32
+09:46:54   CTT/MACH+turn      s0 feas=False pen=6393 knob={'slack_viirs': 13.648696252596274} viol=['BTO-001059', 'BTO-001929', 'BTO-001937', 'VIIRS-185537'] MEFE=00:07:34 imp=00:10:49 FL393 end=-35.96,90.57
+09:47:03   CTT/MACH+turn      s1 feas=False pen=6392 knob={'slack_viirs': 58.96135930133292} viol=['BTO-001059', 'BTO-001929', 'BTO-001937', 'VIIRS-185537'] MEFE=00:07:43 imp=00:10:58 FL394 end=-35.65,91.05
+09:47:10   CTT/LRC+turn       s0 feas=False pen=6690 knob={'slack_viirs': 23.249594310871224} viol=['BTO-182703', 'BTO-214126', 'BTO-001059', 'BTO-001929'] MEFE=00:07:39 imp=00:10:55 FL396 end=-35.54,91.01
+09:47:17   CTT/LRC+turn       s1 feas=False pen=6446 knob={'slack_viirs': 58.65324594732077} viol=['BTO-001059', 'BTO-001929', 'BTO-001937', 'VIIRS-185537'] MEFE=00:06:58 imp=00:10:14 FL397 end=-35.65,91.01
+09:47:17 K10_viirsmiss_SVC BEST slack CTT/MACH+turn {'slack_viirs': 58.96135930133292} {'BTO-001059': 5.661025619441403, 'BTO-001929': 4.141987044012152, 'BTO-001937': 5.529581954599856, 'VIIRS-185537': 61.96135930133292}
+09:47:17 K13_bfo_SVC BFO bias needed for SATCOM+VIIRS+P2
+09:47:24   LNAV/MACH+turn     s0 feas=False pen=1.625e+04 knob={'bfo_bias': -2.9373294435167807} viol=['BTO-204104', 'BTO-214126', 'BTO-001059', 'BTO-001929'] MEFE=00:07:43 imp=00:10:59 FL396 end=-36.06,90.37
+09:47:31   LNAV/MACH+turn     s1 feas=False pen=1.676e+04 knob={'bfo_bias': 2.600465366647242} viol=['BTO-182703', 'BTO-204104', 'BTO-214126', 'BTO-001059'] MEFE=00:07:42 imp=00:10:58 FL397 end=-36.02,90.43
+09:47:39   LNAV/LRC+turn      s0 feas=False pen=2.565e+04 knob={'bfo_bias': -16.690472121158866} viol=['BTO-182703', 'BTO-182805', 'BTO-204104', 'BTO-214126'] MEFE=00:07:13 imp=00:10:29 FL395 end=-35.76,90.69
+09:47:46   LNAV/LRC+turn      s1 feas=False pen=1.799e+04 knob={'bfo_bias': -0.5627132783035833} viol=['BTO-182703', 'BTO-182805', 'BTO-182814', 'BTO-204104'] MEFE=00:07:05 imp=00:10:21 FL396 end=-36.11,90.28
+09:47:53   CTT/MACH+turn      s0 feas=False pen=1.474e+04 knob={'bfo_bias': 1.7482128291226218} viol=['BTO-182703', 'BTO-001059', 'BTO-001929', 'BTO-001937'] MEFE=00:07:15 imp=00:10:30 FL394 end=-36.08,90.39
+09:48:01   CTT/MACH+turn      s1 feas=False pen=1.498e+04 knob={'bfo_bias': 4.47296806509766} viol=['BTO-182703', 'BTO-214126', 'BTO-001059', 'BTO-001929'] MEFE=00:07:44 imp=00:10:59 FL391 end=-36.08,90.39
+09:48:09   CTT/LRC+turn       s0 feas=False pen=1.597e+04 knob={'bfo_bias': 5.3005979886424015} viol=['BTO-182703', 'BTO-204104', 'BTO-214126', 'BTO-001059'] MEFE=00:07:35 imp=00:10:51 FL394 end=-35.85,90.69
+09:48:17   CTT/LRC+turn       s1 feas=False pen=1.481e+04 knob={'bfo_bias': 5.1405627117487285} viol=['BTO-182703', 'BTO-214126', 'BTO-001059', 'BTO-001929'] MEFE=00:07:26 imp=00:10:41 FL393 end=-36.09,90.36
+09:48:17 K16_pda_hi_SVF largest PDA compatible with SATCOM+VIIRS+fuel
+09:48:25   LNAV/MACH+turn     s0 feas=True pen=62.41 knob={'pda': -0.0024083142241293834} viol=[] MEFE=00:16:18 imp=00:19:33 FL394 end=-36.76,90.29
+09:48:33   LNAV/MACH+turn     s1 feas=True pen=62.97 knob={'pda': -0.0029703708549420962} viol=[] MEFE=00:16:14 imp=00:19:29 FL393 end=-36.77,90.26
+09:48:40   LNAV/LRC+turn      s0 feas=True pen=81.84 knob={'pda': -0.021844436431754113} viol=[] MEFE=00:16:24 imp=00:19:41 FL399 end=-37.07,89.97
+09:48:47   LNAV/LRC+turn      s1 feas=True pen=81.61 knob={'pda': -0.02160719540451242} viol=[] MEFE=00:17:16 imp=00:20:32 FL394 end=-37.57,89.54
+09:48:54   CTT/MACH+turn      s0 feas=True pen=57.32 knob={'pda': 0.0026823875375280165} viol=[] MEFE=00:16:18 imp=00:19:32 FL390 end=-36.60,90.59
+09:49:00   CTT/MACH+turn      s1 feas=True pen=65.5 knob={'pda': -0.0054968716472695855} viol=[] MEFE=00:16:21 imp=00:19:32 FL379 end=-36.75,90.33
+09:49:07   CTT/LRC+turn       s0 feas=True pen=66.69 knob={'pda': -0.0066939429498622735} viol=[] MEFE=00:16:38 imp=00:19:52 FL391 end=-36.64,90.56
+09:49:13   CTT/LRC+turn       s1 feas=True pen=81.59 knob={'pda': -0.021591656334011083} viol=[] MEFE=00:17:26 imp=00:20:37 FL378 end=-37.40,89.69
+09:49:15   CTT/MACH+turn                cmaes s0 feas=True pen=0 evals=768 1s
+09:49:15 K16_pda_hi_SVF BEST CTT/MACH+turn {'pda': 0.0026823875375280165} verified

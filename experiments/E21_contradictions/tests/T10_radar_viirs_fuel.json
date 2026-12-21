@@ -1,0 +1,130 @@
+{
+ "name": "T10_radar_viirs_fuel",
+ "note": "no SATCOM",
+ "groups": {
+  "radar": "hard",
+  "viirs": "hard",
+  "logon": "hard"
+ },
+ "structures": [
+  "LNAV/MACH+turn",
+  "LNAV/LRC+turn",
+  "CTT/MACH+turn",
+  "CTT/LRC+turn",
+  "LNAV/LRC+turn+alt",
+  "CTT/MACH+turn+alt"
+ ],
+ "verdict": "feasible",
+ "detail": {
+  "witness_structure": "LNAV/MACH+turn"
+ },
+ "n_evals": 1776,
+ "wall_s": 0.9497551918029785,
+ "runs": [
+  {
+   "method": "cmaes",
+   "structure": "LNAV/MACH+turn",
+   "seed": 0,
+   "feasible": true,
+   "best_penalty": 0.0,
+   "n_evals": 1776,
+   "at_bound": [],
+   "coverage": {
+    "1d": 0.4583333333333334,
+    "2d": 0.16142857142857145,
+    "n": 1776
+   },
+   "group_slack": {
+    "radar": 0.0,
+    "logon": 0.0,
+    "physics": 0.0,
+    "viirs": 0.0
+   },
+   "warm": true,
+   "wall_s": 0.9420874118804932
+  }
+ ],
+ "best": {
+  "end_lat": -36.1497302350974,
+  "end_lon": 83.22209236173985,
+  "valid": true,
+  "t_mefe": "00:17:02",
+  "mefe_s": 87422.57161213839,
+  "t_impact": "00:20:17",
+  "fuel_at_0019": 0.0,
+  "z": {
+   "RADAR-182212": 1.9469308299315384,
+   "LOGON-001929": 0.0,
+   "LIMITS-PHYS": 0.0,
+   "VIIRS-185537": 1.4376304980022576
+  },
+  "program": {
+   "start": {
+    "lat": 6.562789646773347,
+    "lon": 96.432371963371,
+    "alt": 12102.967677858673,
+    "trk": 294.9812723386448,
+    "mass": 0.0,
+    "fuel": 35297.765759943235
+   },
+   "leg0": {
+    "lat_param": 302.3204413308222,
+    "spd_param": 0.828048828387572,
+    "alt_tgt": 11930.39947675199,
+    "vs": 5.1936185803509645,
+    "bank": 25.0,
+    "lat_mode": "LNAV",
+    "spd_mode": "MACH",
+    "turn_dir": 0.0
+   },
+   "events": [
+    {
+     "tau": 870.3920552580009,
+     "type": "course",
+     "val": 193.4744725095816,
+     "t": 67002.392055258,
+     "bank": 25.0
+    }
+   ],
+   "nuisance": {
+    "bfo_bias": 2.8670177942705894
+   }
+  },
+  "airborne_at_logon": true,
+  "nuisance": {
+   "bfo_bias": 2.8670177942705894
+  },
+  "alt_ft_1855": 39141.73056677162,
+  "lat_1855": 5.368361778266502,
+  "lon_1855": 94.21533324690253,
+  "tas_1855": 245.5256815086322,
+  "trk_1855": 193.41945985865007,
+  "alt_ft_1941": 39141.73056677162,
+  "lat_1941": -0.5385847706069455,
+  "lon_1941": 92.80931703421261,
+  "tas_1941": 245.56868805544246,
+  "trk_1941": 193.35164896399027,
+  "alt_ft_2141": 39141.73056677162,
+  "lat_2141": -16.25524937446894,
+  "lon_2141": 88.96840970990516,
+  "tas_2141": 245.14625858085856,
+  "trk_2141": 193.9154933232298,
+  "alt_ft_0011": 39141.73056677162,
+  "lat_0011": -35.08111634436571,
+  "lon_0011": 83.34032935660322,
+  "tas_0011": 246.3999059286342,
+  "trk_0011": 196.38858552301485,
+  "viirs_miss_km": 1.3480783875462512,
+  "logon_delay_s": 146.844387861609,
+  "events": [
+   {
+    "type": "course",
+    "t": "18:36:42",
+    "val": 193.4744725095816
+   }
+  ]
+ },
+ "best_structure": "LNAV/MACH+turn",
+ "probabilistic": false,
+ "note_engine": "Feasibility search (ADR-3): non-probabilistic; hit frequencies are not probabilities."
+}

@@ -1,0 +1,70 @@
+/home/user/370/experiments/E21_contradictions/pmc.py:253: RuntimeWarning: invalid value encountered in subtract
+  a = np.log(rng.random(chains)) < (ltp - lt)
+09:45:46 CTT/MACH+turn f0 s0 step 0 acc=0.52 scale=0.391 max lt=-174.7 median lt=-235.5 (0s)
+09:46:13 CTT/MACH+turn f0 s0 step 250 acc=0.21 scale=1.250 max lt=-168.4 median lt=-177.0 (28s)
+09:46:41 CTT/MACH+turn f0 s0 step 500 acc=0.24 scale=0.730 max lt=-167.8 median lt=-171.8 (55s)
+09:47:06 CTT/MACH+turn f0 s0 step 750 acc=0.25 scale=0.713 max lt=-167.3 median lt=-171.7 (81s)
+09:47:29 CTT/MACH+turn f0 s0 step 1000 acc=0.26 scale=0.713 max lt=-165.1 median lt=-172.1 (103s)
+09:47:52 CTT/MACH+turn f0 s0 step 1250 acc=0.25 scale=0.713 max lt=-166.2 median lt=-171.7 (126s)
+09:48:21 saved /home/user/370/data/cache/e21/pmc/is_CTT_MACH_turn_f0_s0.npz logZ=-153.49 ESS=67.3/4000 K=4 acc=0.25
+/home/user/370/experiments/E21_contradictions/pmc.py:253: RuntimeWarning: invalid value encountered in subtract
+  a = np.log(rng.random(chains)) < (ltp - lt)
+09:48:24 LNAV/MACH+turn f0 s0 step 0 acc=0.55 scale=0.404 max lt=-181.5 median lt=-212.9 (0s)
+09:48:48 LNAV/MACH+turn f0 s0 step 250 acc=0.20 scale=1.151 max lt=-171.6 median lt=-178.2 (25s)
+09:49:13 LNAV/MACH+turn f0 s0 step 500 acc=0.22 scale=0.697 max lt=-171.7 median lt=-177.0 (49s)
+09:49:36 LNAV/MACH+turn f0 s0 step 750 acc=0.25 scale=0.699 max lt=-172.3 median lt=-176.5 (73s)
+09:50:00 LNAV/MACH+turn f0 s0 step 1000 acc=0.26 scale=0.699 max lt=-171.8 median lt=-176.0 (96s)
+09:50:23 LNAV/MACH+turn f0 s0 step 1250 acc=0.29 scale=0.699 max lt=-170.9 median lt=-176.6 (119s)
+09:50:49 saved /home/user/370/data/cache/e21/pmc/is_LNAV_MACH_turn_f0_s0.npz logZ=-158.09 ESS=48.9/4000 K=4 acc=0.27
+/home/user/370/experiments/E21_contradictions/pmc.py:253: RuntimeWarning: invalid value encountered in subtract
+  a = np.log(rng.random(chains)) < (ltp - lt)
+09:50:51 CTT/LRC+turn f0 s0 step 0 acc=0.45 scale=0.368 max lt=-193.6 median lt=-578.3 (0s)
+09:51:13 CTT/LRC+turn f0 s0 step 250 acc=0.18 scale=0.685 max lt=-169.0 median lt=-184.6 (22s)
+09:51:35 CTT/LRC+turn f0 s0 step 500 acc=0.23 scale=0.528 max lt=-167.0 median lt=-174.9 (44s)
+09:51:57 CTT/LRC+turn f0 s0 step 750 acc=0.29 scale=0.644 max lt=-165.3 median lt=-172.3 (66s)
+09:52:19 CTT/LRC+turn f0 s0 step 1000 acc=0.27 scale=0.644 max lt=-164.8 median lt=-171.9 (88s)
+09:52:41 CTT/LRC+turn f0 s0 step 1250 acc=0.31 scale=0.644 max lt=-165.3 median lt=-171.8 (110s)
+09:53:06 saved /home/user/370/data/cache/e21/pmc/is_CTT_LRC_turn_f0_s0.npz logZ=-152.26 ESS=22.3/4000 K=4 acc=0.29
+/home/user/370/experiments/E21_contradictions/pmc.py:253: RuntimeWarning: invalid value encountered in subtract
+  a = np.log(rng.random(chains)) < (ltp - lt)
+09:53:09 LNAV/LRC+turn f0 s0 step 0 acc=0.50 scale=0.385 max lt=-188.4 median lt=-1815.8 (0s)
+09:53:34 LNAV/LRC+turn f0 s0 step 250 acc=0.19 scale=0.527 max lt=-172.2 median lt=-192.0 (25s)
+09:53:58 LNAV/LRC+turn f0 s0 step 500 acc=0.21 scale=0.414 max lt=-171.1 median lt=-185.6 (49s)
+09:54:22 LNAV/LRC+turn f0 s0 step 750 acc=0.24 scale=0.372 max lt=-171.5 median lt=-184.4 (73s)
+09:54:46 LNAV/LRC+turn f0 s0 step 1000 acc=0.24 scale=0.372 max lt=-171.0 median lt=-181.8 (97s)
+09:55:11 LNAV/LRC+turn f0 s0 step 1250 acc=0.23 scale=0.372 max lt=-170.1 median lt=-181.0 (122s)
+09:55:39 saved /home/user/370/data/cache/e21/pmc/is_LNAV_LRC_turn_f0_s0.npz logZ=-157.92 ESS=17.6/4000 K=4 acc=0.24
+/home/user/370/experiments/E21_contradictions/pmc.py:253: RuntimeWarning: invalid value encountered in subtract
+  a = np.log(rng.random(chains)) < (ltp - lt)
+09:55:42 CTT/MACH+turn f1 s0 step 0 acc=0.48 scale=0.379 max lt=-179.5 median lt=-273.6 (0s)
+09:56:04 CTT/MACH+turn f1 s0 step 250 acc=0.22 scale=1.212 max lt=-171.4 median lt=-182.5 (22s)
+09:56:26 CTT/MACH+turn f1 s0 step 500 acc=0.24 scale=0.888 max lt=-172.6 median lt=-178.4 (45s)
+09:56:49 CTT/MACH+turn f1 s0 step 750 acc=0.24 scale=0.830 max lt=-169.5 median lt=-177.5 (67s)
+09:57:12 CTT/MACH+turn f1 s0 step 1000 acc=0.27 scale=0.830 max lt=-169.5 median lt=-178.2 (91s)
+09:57:35 CTT/MACH+turn f1 s0 step 1250 acc=0.25 scale=0.830 max lt=-169.5 median lt=-177.9 (113s)
+09:58:02 saved /home/user/370/data/cache/e21/pmc/is_CTT_MACH_turn_f1_s0.npz logZ=-149.24 ESS=32.1/4000 K=4 acc=0.25
+09:58:05 LNAV/MACH+turn f1 s0 step 0 acc=0.61 scale=0.430 max lt=-188.0 median lt=-410.4 (0s)
+09:58:30 LNAV/MACH+turn f1 s0 step 250 acc=0.18 scale=0.543 max lt=-179.5 median lt=-402.3 (25s)
+09:58:58 LNAV/MACH+turn f1 s0 step 500 acc=0.27 scale=0.678 max lt=-180.2 median lt=-278.8 (53s)
+09:59:28 LNAV/MACH+turn f1 s0 step 750 acc=0.21 scale=0.569 max lt=-179.1 median lt=-210.0 (83s)
+10:00:32 LNAV/MACH+turn f1 s0 step 1000 acc=0.21 scale=0.569 max lt=-178.0 median lt=-205.1 (147s)
+10:01:46 LNAV/MACH+turn f1 s0 step 1250 acc=0.22 scale=0.569 max lt=-178.2 median lt=-203.6 (221s)
+10:03:09 saved /home/user/370/data/cache/e21/pmc/is_LNAV_MACH_turn_f1_s0.npz logZ=-164.22 ESS=2.3/4000 K=4 acc=0.22
+/home/user/370/experiments/E21_contradictions/pmc.py:253: RuntimeWarning: invalid value encountered in subtract
+  a = np.log(rng.random(chains)) < (ltp - lt)
+10:03:16 CTT/LRC+turn f1 s0 step 0 acc=0.48 scale=0.379 max lt=-196.5 median lt=-5112.9 (0s)
+10:04:22 CTT/LRC+turn f1 s0 step 250 acc=0.22 scale=0.797 max lt=-178.6 median lt=-192.4 (66s)
+10:05:36 CTT/LRC+turn f1 s0 step 500 acc=0.26 scale=0.589 max lt=-173.7 median lt=-185.5 (140s)
+10:06:42 CTT/LRC+turn f1 s0 step 750 acc=0.20 scale=0.376 max lt=-171.4 median lt=-183.2 (206s)
+10:07:43 CTT/LRC+turn f1 s0 step 1000 acc=0.20 scale=0.376 max lt=-172.7 median lt=-181.7 (267s)
+10:08:20 CTT/LRC+turn f1 s0 step 1250 acc=0.21 scale=0.376 max lt=-170.5 median lt=-181.4 (304s)
+10:09:00 saved /home/user/370/data/cache/e21/pmc/is_CTT_LRC_turn_f1_s0.npz logZ=-148.18 ESS=5.4/4000 K=4 acc=0.21
+/home/user/370/experiments/E21_contradictions/pmc.py:253: RuntimeWarning: invalid value encountered in subtract
+  a = np.log(rng.random(chains)) < (ltp - lt)
+10:09:03 LNAV/LRC+turn f1 s0 step 0 acc=0.47 scale=0.373 max lt=-193.3 median lt=-5121.3 (0s)
+10:09:39 LNAV/LRC+turn f1 s0 step 250 acc=0.21 scale=0.790 max lt=-176.6 median lt=-192.4 (36s)
+10:10:24 LNAV/LRC+turn f1 s0 step 500 acc=0.22 scale=0.456 max lt=-177.2 median lt=-187.6 (81s)
+10:11:10 LNAV/LRC+turn f1 s0 step 750 acc=0.25 scale=0.379 max lt=-175.3 median lt=-186.8 (126s)
+10:11:58 LNAV/LRC+turn f1 s0 step 1000 acc=0.26 scale=0.379 max lt=-176.6 median lt=-185.0 (174s)
+10:12:52 LNAV/LRC+turn f1 s0 step 1250 acc=0.26 scale=0.379 max lt=-176.8 median lt=-185.2 (229s)
+10:13:55 saved /home/user/370/data/cache/e21/pmc/is_LNAV_LRC_turn_f1_s0.npz logZ=-153.90 ESS=8.6/4000 K=4 acc=0.25

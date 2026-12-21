@@ -1,0 +1,13 @@
+09:30:48 T03_sat_viirs SATCOM + VIIRS hard {'radar': 1, 'bto': 14, 'bfo': 10, 'physics': 1, 'viirs': 1}
+09:31:01   LNAV/MACH+turn               cmaes s0 feas=True pen=0 evals=1536 13s
+09:31:01 T03_sat_viirs VERDICT feasible | best LNAV/MACH+turn MEFE 00:13:11 impact 00:16:27 end -37.07 89.3 FL 395 | worst z []
+09:31:01 T07_sat_viirs_cov SATCOM + VIIRS + P2 {'radar': 1, 'bto': 14, 'bfo': 10, 'physics': 1, 'viirs': 1, 'coverage': 1}
+09:31:27   LNAV/MACH+turn               cmaes s0 feas=False pen=6.503 evals=4032 26s
+09:31:48   LNAV/MACH+turn               cmaes s1 feas=False pen=6.503 evals=4032 21s
+09:32:01   LNAV/MACH+turn               de    s0 feas=False pen=54.45 evals=4032 13s
+09:32:19   LNAV/LRC+turn                cmaes s0 feas=False pen=6.503 evals=4032 18s
+09:32:39   LNAV/LRC+turn                cmaes s1 feas=False pen=6.503 evals=4032 19s
+09:32:51   LNAV/LRC+turn                de    s0 feas=False pen=9.87 evals=4032 12s
+09:33:10   CTT/MACH+turn                cmaes s0 feas=False pen=6.503 evals=4032 19s
+09:33:27   CTT/MACH+turn                cmaes s1 feas=False pen=6.503 evals=4032 17s
+09:33:38   CTT/MACH+turn                de    s0 feas=False pen=22.98 evals=4032 11s
