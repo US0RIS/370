@@ -1,0 +1,325 @@
+{
+ "E12": {
+  "pdet_estimates": {
+   "phys_T0.707_B77x_all": {
+    "n_ac": 413,
+    "p_ac": 0.32929782082324455,
+    "n_ctrl": 2740,
+    "p_ctrl": 0.05328467153284672,
+    "p_corr": 0.29154819932755976,
+    "ci95": [
+     0.24625366116950997,
+     0.3393744582126059
+    ]
+   },
+   "phys_T0.707_B77x_npp": {
+    "n_ac": 279,
+    "p_ac": 0.30824372759856633,
+    "n_ctrl": 2248,
+    "p_ctrl": 0.059163701067615655,
+    "p_corr": 0.2647432149605566,
+    "ci95": [
+     0.2057997902789176,
+     0.32282431111509546
+    ]
+   },
+   "phys_T0.707_B77x_sideview": {
+    "n_ac": 52,
+    "p_ac": 0.21153846153846154,
+    "n_ctrl": 462,
+    "p_ctrl": 0.04329004329004329,
+    "p_corr": 0.17586146884789416,
+    "ci95": [
+     0.05951143451143452,
+     0.29805521791977774
+    ]
+   },
+   "phys_T0.707_widebody_npp_vza20_55": {
+    "n_ac": 413,
+    "p_ac": 0.1016949152542373,
+    "n_ctrl": 2797,
+    "p_ctrl": 0.007508044333214158,
+    "p_corr": 0.09489937967078592,
+    "ci95": [
+     0.06645501087224176,
+     0.12575541185435074
+    ]
+   },
+   "phys_T0.707_widebody_all": {
+    "n_ac": 1428,
+    "p_ac": 0.15546218487394958,
+    "n_ctrl": 9507,
+    "p_ctrl": 0.04281056063952877,
+    "p_corr": 0.11768999907655371,
+    "ci95": [
+     0.0982089228173812,
+     0.13701227394447246
+    ]
+   },
+   "phys_T0.707_all": {
+    "n_ac": 2611,
+    "p_ac": 0.11987744159325929,
+    "n_ctrl": 17376,
+    "p_ctrl": 0.04615561694290976,
+    "p_corr": 0.07728915319925628,
+    "ci95": [
+     0.06401178971740182,
+     0.09093237510417541
+    ]
+   },
+   "D1_logit_candidate_geometry_2024noise": {
+    "p_corr": 0.15457871491835876,
+    "ci95": [
+     0.10302493145438826,
+     0.2237300921946396
+    ]
+   }
+  },
+  "P_central": 0.2647432149605566,
+  "P_envelope": [
+   0.05951143451143452,
+   0.3393744582126059
+  ],
+  "f_per_km2": [
+   8.201676321039475e-05,
+   0.0002653589220889526
+  ],
+  "lambda_per_km2": [
+   6.366197723675813e-05,
+   0.0002569215509912024
+  ],
+  "table": [
+   {
+    "pdet": "central",
+    "P": 0.2647432149605566,
+    "f": "uniform_turn_prior",
+    "lam": "lambda_same_granule",
+    "odds_light_is_MH370": 0.3410730001713079,
+    "P_light_is_MH370": 0.2543284371005452,
+    "BF_route_through_pixel": 1.341073000171308
+   },
+   {
+    "pdet": "central",
+    "P": 0.2647432149605566,
+    "f": "uniform_turn_prior",
+    "lam": "lambda_dark_nights",
+    "odds_light_is_MH370": 0.08451366375926217,
+    "P_light_is_MH370": 0.07792770767526477,
+    "BF_route_through_pixel": 1.084513663759262
+   },
+   {
+    "pdet": "central",
+    "P": 0.2647432149605566,
+    "f": "tight_turn_prior",
+    "lam": "lambda_same_granule",
+    "odds_light_is_MH370": 1.103515429485184,
+    "P_light_is_MH370": 0.5246053411432591,
+    "BF_route_through_pixel": 2.103515429485184
+   },
+   {
+    "pdet": "central",
+    "P": 0.2647432149605566,
+    "f": "tight_turn_prior",
+    "lam": "lambda_dark_nights",
+    "odds_light_is_MH370": 0.273437451553851,
+    "P_light_is_MH370": 0.2147238965056368,
+    "BF_route_through_pixel": 1.2734374515538511
+   },
+   {
+    "pdet": "low",
+    "P": 0.05951143451143452,
+    "f": "uniform_turn_prior",
+    "lam": "lambda_same_granule",
+    "odds_light_is_MH370": 0.07666955134747228,
+    "P_light_is_MH370": 0.07120991882004919,
+    "BF_route_through_pixel": 1.0766695513474722
+   },
+   {
+    "pdet": "low",
+    "P": 0.05951143451143452,
+    "f": "uniform_turn_prior",
+    "lam": "lambda_dark_nights",
+    "odds_light_is_MH370": 0.018997764935656854,
+    "P_light_is_MH370": 0.018643578611633602,
+    "BF_route_through_pixel": 1.0189977649356567
+   },
+   {
+    "pdet": "low",
+    "P": 0.05951143451143452,
+    "f": "tight_turn_prior",
+    "lam": "lambda_same_granule",
+    "odds_light_is_MH370": 0.24805842984096624,
+    "P_light_is_MH370": 0.1987554620119629,
+    "BF_route_through_pixel": 1.2480584298409663
+   },
+   {
+    "pdet": "low",
+    "P": 0.05951143451143452,
+    "f": "tight_turn_prior",
+    "lam": "lambda_dark_nights",
+    "odds_light_is_MH370": 0.061465805624310234,
+    "P_light_is_MH370": 0.05790653386913259,
+    "BF_route_through_pixel": 1.0614658056243103
+   },
+   {
+    "pdet": "high",
+    "P": 0.3393744582126059,
+    "f": "uniform_turn_prior",
+    "lam": "lambda_same_granule",
+    "odds_light_is_MH370": 0.43722164763063404,
+    "P_light_is_MH370": 0.3042130963943009,
+    "BF_route_through_pixel": 1.437221647630634
+   },
+   {
+    "pdet": "high",
+    "P": 0.3393744582126059,
+    "f": "uniform_turn_prior",
+    "lam": "lambda_dark_nights",
+    "odds_light_is_MH370": 0.10833810737750227,
+    "P_light_is_MH370": 0.09774824726891944,
+    "BF_route_through_pixel": 1.1083381073775023
+   },
+   {
+    "pdet": "high",
+    "P": 0.3393744582126059,
+    "f": "tight_turn_prior",
+    "lam": "lambda_same_granule",
+    "odds_light_is_MH370": 1.4145969749086185,
+    "P_light_is_MH370": 0.5858522103723561,
+    "BF_route_through_pixel": 2.4145969749086182
+   },
+   {
+    "pdet": "high",
+    "P": 0.3393744582126059,
+    "f": "tight_turn_prior",
+    "lam": "lambda_dark_nights",
+    "odds_light_is_MH370": 0.3505196044021357,
+    "P_light_is_MH370": 0.25954425486278515,
+    "BF_route_through_pixel": 1.3505196044021357
+   }
+  ],
+  "odds_range": [
+   0.018997764935656854,
+   1.4145969749086185
+  ],
+  "BF_range": [
+   1.0189977649356567,
+   2.4145969749086182
+  ],
+  "note": "E12 wrote LR = P_det*f/lambda; that is the odds that the light is MH370 rather than a chance light. The Bayes factor for \"the route passes the pixel\" is 1 + P_det*f/lambda (a chance light can be present either way)."
+ },
+ "VIIRS_null_segment": {
+  "P_det_per_pass": [
+   0.05951143451143452,
+   0.2647432149605566,
+   0.3393744582126059
+  ],
+  "posterior_factor_if_null": [
+   0.6606255417873941,
+   0.7352567850394434,
+   0.9404885654885655
+  ]
+ },
+ "DMSP_OLS": {
+  "tests": {
+   "proxy_D3OLS_forms": {
+    "k": 26,
+    "n": 979,
+    "p": 0.026557711950970377,
+    "ci95": [
+     0.018187043230056585,
+     0.038629436658462586
+    ],
+    "fp": 0.024282949146577512,
+    "p_corr": 0.0023313754765310456
+   },
+   "proxy_D3OLS_forms_clear": {
+    "k": 20,
+    "n": 532,
+    "p": 0.03759398496240601,
+    "ci95": [
+     0.024465883177801694,
+     0.05735232578544415
+    ],
+    "fp": 0.027152317880794703,
+    "p_corr": 0.010733095502541238
+   },
+   "proxy_D3OLS_all": {
+    "k": 52,
+    "n": 2393,
+    "p": 0.02173004596740493,
+    "ci95": [
+     0.016609400307302576,
+     0.028383810758459964
+    ],
+    "fp": 0.023896140951565732,
+    "p_corr": -0.0022191234714228503
+   },
+   "I5_D3b_forms": {
+    "k": 23,
+    "n": 979,
+    "p": 0.02349336057201226,
+    "ci95": [
+     0.01570499588006249,
+     0.03500673630546976
+    ],
+    "fp": 0.0211118930330753,
+    "p_corr": 0.002432829168101667
+   },
+   "F16_D4c_water": {
+    "k": 2,
+    "n": 122,
+    "p": 0.01639344262295082,
+    "ci95": [
+     0.0045071521687355225,
+     0.05780610513250667
+    ],
+    "fp": 0.017241379310344827,
+    "p_corr": -0.0008628127696289895
+   },
+   "F16_D4c_all": {
+    "k": 9,
+    "n": 438,
+    "p": 0.02054794520547945,
+    "ci95": [
+     0.010847131320454104,
+     0.03858596868642619
+    ],
+    "fp": 0.01929260450160772,
+    "p_corr": 0.0012800359308331435
+   },
+   "F16_D4c_forms": {
+    "k": 3,
+    "n": 71,
+    "p": 0.04225352112676056,
+    "ci95": [
+     0.014472998249826653,
+     0.11702606109684685
+    ],
+    "fp": 0.0,
+    "p_corr": NaN
+   },
+   "F16_D4v_all": {
+    "k": 0,
+    "n": 79,
+    "p": 0.0,
+    "ci95": [
+     0.0,
+     0.04637283683559951
+    ],
+    "fp": 0.0,
+    "p_corr": 0.0
+   }
+  },
+  "P_form_MH370_2224": 0.29,
+  "P_det_given_form_95upper": 0.041276387678691,
+  "P_det_MH370_contrail_95upper": 0.011970152426820388,
+  "posterior_factor_null_imaged_region_lower_bound": 0.9880298475731796,
+  "false_alarm_burden": {
+   "test_cells_per_pass": 4750.0,
+   "fp_per_cell": 0.01929260450160772,
+   "expected_false_contrail_detections_per_pass": 91.63987138263667,
+   "note": "each cell = 15 km line x 8 km (side lines); heading unknown adds a further look-elsewhere factor of ~10-36"
+  }
+ }
+}

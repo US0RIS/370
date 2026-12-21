@@ -1,0 +1,220 @@
+npp 2024-12-01: 1012 granules, 194 night in boxes
+  1_t0100392_e0102034_b67854_c20 aircraft 0  1s
+/home/user/370/mh370detect/detect.py:109: RuntimeWarning: Mean of empty slice
+  m = np.nanmean(sample(*pts_main)); sa = np.nanmean(sample(*pts_side_a)); sb = np.nanmean(sample(*pts_side_b))
+  1_t0102046_e0103288_b67854_c20 aircraft 2  17s
+  1_t0103300_e0104542_b67854_c20 aircraft 0  5s
+  1_t0104555_e0106196_b67854_c20 aircraft 1  13s
+  1_t0106209_e0107450_b67854_c20 aircraft 9  27s
+  1_t0107463_e0109104_b67854_c20 aircraft 11  30s
+  1_t0109117_e0110358_b67854_c20 aircraft 7  24s
+  1_t0110371_e0112013_b67854_c20 aircraft 0  1s
+  1_t0224346_e0225588_b67855_c20 aircraft 0  1s
+  1_t0243048_e0244290_b67855_c20 aircraft 4  23s
+  1_t0244302_e0245544_b67855_c20 aircraft 2  20s
+  1_t0245557_e0247198_b67855_c20 aircraft 4  23s
+  1_t0247211_e0248435_b67855_c20 aircraft 3  20s
+/home/user/370/mh370detect/detect.py:110: RuntimeWarning: Mean of empty slice
+  return float(m - np.nanmean([sa, sb]))
+  1_t0248447_e0250089_b67855_c20 aircraft 8  27s
+  1_t0250101_e0251343_b67855_c20 aircraft 5  17s
+  1_t0251355_e0252597_b67855_c20 aircraft 6  21s
+  1_t0424033_e0425274_b67856_c20 aircraft 13  47s
+ERR VIIRS-DNB-SDR/2024/12/01/SVDNB_npp_d20241201_t0425287_e0426528_b67856_c20241201060057789000_oeac_ops.h5 ValueError("'x' must be finite, check for nan or inf values")~~^^^^^^^^^^^
+  File "/home/user/370/experiments/E15_detectability/run_match.py", line 118, in f
+    d, k = tree.query(geo.lla2ecef(np.atleast_1d(lats), np.atleast_1d(lons)))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "scipy/spatial/_ckdtree.pyx", line 827, in scipy.spatial._ckdtree.cKDTree.query
+ValueError: 'x' must be finite, check for nan or inf values
+
+  1_t0425287_e0426528_b67856_c20 aircraft 0  69s
+  1_t0426541_e0428182_b67856_c20 aircraft 0  31s
+  1_t0428195_e0429436_b67856_c20 aircraft 1  32s
+  1_t0429449_e0431091_b67856_c20 aircraft 4  26s
+  1_t0431103_e0432345_b67856_c20 aircraft 2  18s
+  1_t0432357_e0433599_b67856_c20 aircraft 0  1s
+  1_t0434011_e0435253_b67856_c20 aircraft 0  1s
+  1_t0435265_e0436507_b67856_c20 aircraft 0  1s
+  1_t0436519_e0438161_b67856_c20 aircraft 0  1s
+  1_t0438173_e0439415_b67856_c20 aircraft 0  0s
+  1_t0439427_e0441069_b67856_c20 aircraft 1  11s
+  1_t0602126_e0603368_b67857_c20 aircraft 0  1s
+  1_t0603380_e0605022_b67857_c20 aircraft 6  27s
+  1_t0605035_e0606276_b67857_c20 aircraft 0  9s
+  1_t0606289_e0607530_b67857_c20 aircraft 0  13s
+  1_t0607543_e0609184_b67857_c20 aircraft 0  14s
+  1_t0609197_e0610438_b67857_c20 aircraft 4  30s
+  1_t0610451_e0612092_b67857_c20 aircraft 6  30s
+ERR VIIRS-DNB-SDR/2024/12/01/SVDNB_npp_d20241201_t0612105_e0613347_b67857_c20241201074229242000_oeac_ops.h5 ValueError("'x' must be finite, check for nan or inf values")~~^^^^^^^^^^^
+  File "/home/user/370/experiments/E15_detectability/run_match.py", line 118, in f
+    d, k = tree.query(geo.lla2ecef(np.atleast_1d(lats), np.atleast_1d(lons)))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "scipy/spatial/_ckdtree.pyx", line 827, in scipy.spatial._ckdtree.cKDTree.query
+ValueError: 'x' must be finite, check for nan or inf values
+
+  1_t0612105_e0613347_b67857_c20 aircraft 0  46s
+  1_t0613359_e0615001_b67857_c20 aircraft 6  23s
+  1_t0615013_e0616255_b67857_c20 aircraft 16  53s
+  1_t0616267_e0617509_b67857_c20 aircraft 9  33s
+  1_t0617521_e0619163_b67857_c20 aircraft 10  35s
+  1_t0619175_e0620417_b67857_c20 aircraft 14  43s
+  1_t0620429_e0622071_b67857_c20 aircraft 8  37s
+  1_t0622083_e0623325_b67857_c20 aircraft 4  24s
+  1_t0743128_e0744370_b67858_c20 aircraft 0  1s
+  1_t0744382_e0746024_b67858_c20 aircraft 0  1s
+  1_t0746036_e0747278_b67858_c20 aircraft 0  5s
+  1_t0747291_e0748532_b67858_c20 aircraft 2  19s
+  1_t0751453_e0753094_b67858_c20 aircraft 0  6s
+  1_t0753107_e0754348_b67858_c20 aircraft 3  21s
+  1_t0754361_e0756003_b67858_c20 aircraft 2  19s
+  1_t0756015_e0757257_b67858_c20 aircraft 4  22s
+  1_t0757269_e0758511_b67858_c20 aircraft 7  27s
+  1_t0758523_e0800165_b67858_c20 aircraft 3  17s
+  1_t0800177_e0801419_b67858_c20 aircraft 3  18s
+  1_t0801431_e0803073_b67858_c20 aircraft 2  15s
+  1_t0803085_e0804327_b67858_c20 aircraft 0  4s
+  1_t0911244_e0912486_b67859_c20 aircraft 0  1s
+  1_t0932455_e0934096_b67859_c20 aircraft 0  1s
+  1_t0934109_e0935350_b67859_c20 aircraft 2  17s
+  1_t0935363_e0937004_b67859_c20 aircraft 4  19s
+  1_t0937017_e0938259_b67859_c20 aircraft 1  13s
+  1_t0938271_e0939513_b67859_c20 aircraft 1  13s
+  1_t0939525_e0941167_b67859_c20 aircraft 1  14s
+  1_t0941179_e0942403_b67859_c20 aircraft 0  1s
+  1_t0942415_e0944057_b67859_c20 aircraft 0  1s
+ERR VIIRS-DNB-SDR/2024/12/01/SVDNB_npp_d20241201_t1113457_e1115081_b67860_c20241201125434184000_oeac_ops.h5 ValueError("'x' must be finite, check for nan or inf values")~~^^^^^^^^^^^
+  File "/home/user/370/experiments/E15_detectability/run_match.py", line 118, in f
+    d, k = tree.query(geo.lla2ecef(np.atleast_1d(lats), np.atleast_1d(lons)))
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "scipy/spatial/_ckdtree.pyx", line 827, in scipy.spatial._ckdtree.cKDTree.query
+ValueError: 'x' must be finite, check for nan or inf values
+
+  1_t1113457_e1115081_b67860_c20 aircraft 0  10s
+  1_t1115093_e1116335_b67860_c20 aircraft 2  13s
+  1_t1116347_e1117589_b67860_c20 aircraft 0  12s
+  1_t1118001_e1119243_b67860_c20 aircraft 0  10s
+  1_t1119255_e1120497_b67860_c20 aircraft 0  1s
+  1_t1120509_e1122151_b67860_c20 aircraft 0  4s
+  1_t1122163_e1123405_b67860_c20 aircraft 0  11s
+  1_t1123417_e1125059_b67860_c20 aircraft 0  11s
+  1_t1125071_e1126313_b67860_c20 aircraft 0  1s
+  1_t1140466_e1142108_b67860_c20 aircraft 0  1s
+  1_t1142120_e1143362_b67860_c20 aircraft 0  1s
+  1_t1241572_e1243214_b67861_c20 aircraft 0  1s
+  1_t1253187_e1254428_b67861_c20 aircraft 4  17s
+  1_t1254441_e1256083_b67861_c20 aircraft 0  1s
+  1_t1256095_e1257337_b67861_c20 aircraft 0  1s
+  1_t1257349_e1258591_b67861_c20 aircraft 0  1s
+  1_t1259003_e1300245_b67861_c20 aircraft 0  1s
+  1_t1300257_e1301499_b67861_c20 aircraft 0  1s
+  1_t1301511_e1303153_b67861_c20 aircraft 1  14s
+  1_t1303165_e1304407_b67861_c20 aircraft 0  1s
+  1_t1304419_e1306061_b67861_c20 aircraft 0  1s
+  1_t1306073_e1307315_b67861_c20 aircraft 0  1s
+  1_t1313143_e1314385_b67861_c20 aircraft 0  1s
+  1_t1314397_e1316039_b67861_c20 aircraft 0  1s
+  1_t1316052_e1317293_b67861_c20 aircraft 0  1s
+  1_t1317306_e1318547_b67861_c20 aircraft 0  1s
+  1_t1318560_e1320201_b67861_c20 aircraft 0  1s
+  1_t1320214_e1321455_b67861_c20 aircraft 0  1s
+  1_t1321468_e1323109_b67861_c20 aircraft 0  1s
+  1_t1323122_e1324364_b67861_c20 aircraft 0  1s
+  1_t1324376_e1326018_b67861_c20 aircraft 0  1s
+  1_t1435443_e1437084_b67862_c20 aircraft 0  1s
+  1_t1437097_e1438339_b67862_c20 aircraft 0  1s
+  1_t1438351_e1439593_b67862_c20 aircraft 0  1s
+  1_t1440005_e1441247_b67862_c20 aircraft 0  1s
+  1_t1441259_e1442501_b67862_c20 aircraft 0  1s
+  1_t1442513_e1444155_b67862_c20 aircraft 0  1s
+  1_t1444167_e1445409_b67862_c20 aircraft 0  1s
+  1_t1445421_e1447063_b67862_c20 aircraft 0  1s
+  1_t1447075_e1448317_b67862_c20 aircraft 0  1s
+  1_t1454145_e1455387_b67862_c20 aircraft 0  1s
+  1_t1455399_e1457041_b67862_c20 aircraft 0  1s
+  1_t1457053_e1458295_b67862_c20 aircraft 2  16s
+  1_t1458308_e1459549_b67862_c20 aircraft 0  1s
+  1_t1459562_e1501203_b67862_c20 aircraft 0  1s
+  1_t1501216_e1502457_b67862_c20 aircraft 0  1s
+  1_t1502470_e1504111_b67862_c20 aircraft 0  1s
+  1_t1504124_e1505348_b67862_c20 aircraft 0  1s
+  1_t1616445_e1618086_b67863_c20 aircraft 0  1s
+  1_t1618099_e1619341_b67863_c20 aircraft 0  1s
+  1_t1619353_e1620595_b67863_c20 aircraft 0  1s
+  1_t1621007_e1622249_b67863_c20 aircraft 4  24s
+  1_t1622261_e1623503_b67863_c20 aircraft 7  35s
+  1_t1623515_e1625157_b67863_c20 aircraft 16  60s
+  1_t1625169_e1626411_b67863_c20 aircraft 5  24s
+  1_t1626423_e1628065_b67863_c20 aircraft 2  15s
+  1_t1628077_e1629319_b67863_c20 aircraft 0  2s
+  1_t1629331_e1630573_b67863_c20 aircraft 0  5s
+  1_t1630585_e1632227_b67863_c20 aircraft 0  5s
+  1_t1632239_e1633481_b67863_c20 aircraft 0  5s
+  1_t1633493_e1635135_b67863_c20 aircraft 0  1s
+  1_t1635147_e1636371_b67863_c20 aircraft 1  13s
+  1_t1636384_e1638025_b67863_c20 aircraft 0  1s
+  1_t1638038_e1639279_b67863_c20 aircraft 0  1s
+  1_t1639292_e1640533_b67863_c20 aircraft 0  1s
+  1_t1640546_e1642188_b67863_c20 aircraft 0  1s
+  1_t1642200_e1643442_b67863_c20 aircraft 0  1s
+  1_t1643454_e1645096_b67863_c20 aircraft 1  12s
+  1_t1645108_e1646350_b67863_c20 aircraft 0  1s
+  1_t1646362_e1648004_b67863_c20 aircraft 0  1s
+  1_t1739144_e1740386_b67864_c20 aircraft 0  5s
+  1_t1740398_e1742040_b67864_c20 aircraft 0  9s
+  1_t1742052_e1743294_b67864_c20 aircraft 0  5s
+  1_t1800355_e1801597_b67864_c20 aircraft 0  1s
+  1_t1802009_e1803251_b67864_c20 aircraft 4  18s
+  1_t1803263_e1804505_b67864_c20 aircraft 4  23s
+  1_t1804517_e1806159_b67864_c20 aircraft 3  19s
+  1_t1806171_e1807413_b67864_c20 aircraft 8  27s
+  1_t1807425_e1809049_b67864_c20 aircraft 17  45s
+  1_t1809061_e1810303_b67864_c20 aircraft 8  24s
+  1_t1810315_e1811557_b67864_c20 aircraft 1  16s
+  1_t1811569_e1813211_b67864_c20 aircraft 6  23s
+  1_t1813223_e1814465_b67864_c20 aircraft 7  19s
+  1_t1814477_e1816119_b67864_c20 aircraft 5  14s
+  1_t1816132_e1817373_b67864_c20 aircraft 6  17s
+  1_t1817386_e1819027_b67864_c20 aircraft 2  9s
+  1_t1819040_e1820281_b67864_c20 aircraft 0  1s
+  1_t1820294_e1821535_b67864_c20 aircraft 0  1s
+  1_t1821548_e1823189_b67864_c20 aircraft 0  1s
+  1_t1823202_e1824444_b67864_c20 aircraft 0  1s
+  1_t1824456_e1826098_b67864_c20 aircraft 0  1s
+  1_t1826110_e1827352_b67864_c20 aircraft 0  1s
+  1_t1827364_e1829006_b67864_c20 aircraft 0  1s
+  1_t1829018_e1830260_b67864_c20 aircraft 0  1s
+  1_t1948409_e1950051_b67865_c20 aircraft 0  1s
+  1_t1950063_e1951305_b67865_c20 aircraft 13  21s
+  1_t1951317_e1952559_b67865_c20 aircraft 4  11s
+  1_t1952571_e1954213_b67865_c20 aircraft 7  14s
+  1_t1954225_e1955467_b67865_c20 aircraft 1  9s
+  1_t1955479_e1957121_b67865_c20 aircraft 0  1s
+  1_t1957133_e1958375_b67865_c20 aircraft 0  1s
+  1_t1958388_e2000029_b67865_c20 aircraft 0  1s
+  1_t2000042_e2001283_b67865_c20 aircraft 0  1s
+  1_t2001296_e2002537_b67865_c20 aircraft 0  1s
+  1_t2002550_e2004191_b67865_c20 aircraft 0  1s
+  1_t2004204_e2005445_b67865_c20 aircraft 0  1s
+  1_t2005458_e2007100_b67865_c20 aircraft 0  1s
+  1_t2007112_e2008354_b67865_c20 aircraft 0  1s
+  1_t2008366_e2010008_b67865_c20 aircraft 0  1s
+  1_t2129411_e2131053_b67866_c20 aircraft 21  35s
+  1_t2131065_e2132307_b67866_c20 aircraft 20  29s
+  1_t2132319_e2133561_b67866_c20 aircraft 1  9s
+  1_t2133573_e2135215_b67866_c20 aircraft 1  8s
+  1_t2135227_e2136469_b67866_c20 aircraft 0  3s
+  1_t2136481_e2138123_b67866_c20 aircraft 0  1s
+  1_t2138135_e2139377_b67866_c20 aircraft 1  9s
+  1_t2139389_e2141031_b67866_c20 aircraft 0  1s
+  1_t2141044_e2142285_b67866_c20 aircraft 0  1s
+  1_t2142298_e2143539_b67866_c20 aircraft 0  1s
+  1_t2143552_e2145193_b67866_c20 aircraft 0  1s
+  1_t2145206_e2146447_b67866_c20 aircraft 0  1s
+  1_t2146460_e2148101_b67866_c20 aircraft 0  1s
+  1_t2148114_e2149356_b67866_c20 aircraft 0  1s
+  1_t2149368_e2151010_b67866_c20 aircraft 0  1s
+  1_t2306251_e2307493_b67867_c20 aircraft 9  19s
+  1_t2307505_e2309147_b67867_c20 aircraft 4  12s
+  1_t2309159_e2310401_b67867_c20 aircraft 19  32s
+  1_t2310413_e2312055_b67867_c20 aircraft 27  42s
+  1_t2312067_e2313309_b67867_c20 aircraft 5  16s

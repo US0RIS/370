@@ -39,3 +39,11 @@ Natural Earth land; box 2–9°N, 90–97°E; 24 granules covering the site on 1
 ## Status
 The light is **reproduced**. Its identification as MH370 remains a **candidate**, with a quantified, modest
 evidential weight. Pending (needs the Earthdata L1B): pixel morphology and artefact tests, and positive controls.
+
+## Update (Round 3, E15): measured detectability
+E15 measured detection rates for airliners in VIIRS DNB against ADS-B truth (2,611 aircraft, 2024–25; the 2014 same-night check of 0/7 is consistent with these rates).
+- **Rates:** B777s are detected 29% of the time overall and 23.7% on SNPP. False-positive rates are 0.4–1.1%.
+- **P(detectable) at the candidate geometry and brightness:** 26.5% [20.6, 32.3].
+- **Terminology correction:** the quantity "P_det·f/λ" in this README is the *odds* that the light is MH370 rather than chance, not a likelihood ratio. Its range is 0.019–1.41.
+- **Likelihood ratio** for "the route passed through this pixel" is 1 + P_det·f/λ = 1.02–2.41: weak to modest evidence.
+- **Parallax** is confirmed empirically: the apparent shift is h·tan(VZA) away from the satellite, with slope 1.005.

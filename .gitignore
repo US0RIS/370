@@ -8,3 +8,4 @@ runs/
 tests/ui/screenshots/
 node_modules/
 experiments/E16_ols_pipeline/tests_out/**/*.tif
+experiments/E15_detectability/out/*.jsonl

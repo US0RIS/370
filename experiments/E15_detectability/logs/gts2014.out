@@ -1,0 +1,170 @@
+{
+ "granule": "201403/SVDNB_npp_d20140307_t1854027_e1859431_b12221_c20140308005943375376_noaa_ops.rade9.co.tif",
+ "offsets": [
+  {
+   "x_km": -900.0,
+   "t_edge": 1394218591.1787906,
+   "t_orb": 1394218612.5477016,
+   "off": -21.368911027908325,
+   "a": 987.21875,
+   "b": 1276.0625
+  },
+  {
+   "x_km": 0.0,
+   "t_edge": 1394218582.556138,
+   "t_orb": 1394218612.9241304,
+   "off": -30.367992401123047,
+   "a": 939.8125,
+   "b": 1347.625
+  },
+  {
+   "x_km": 900.0,
+   "t_edge": 1394218574.0135634,
+   "t_orb": 1394218613.2788336,
+   "off": -39.2652702331543,
+   "a": 874.65625,
+   "b": 1392.6875
+  }
+ ],
+ "offset_used": -30.367992401123047,
+ "candidate_t_edge_minus_1855_37": 0.735177755355835,
+ "candidate_t_orbit_plus_offset_minus_1855_37": 6.337351322174072,
+ "pass_": true
+}
+SVDNB_npp_d20140307_t1010333_e1016137_b12216_c2014030 flights 28 offset -23.75 spread 6.91
+SVDNB_npp_d20140307_t1016149_e1021553_b12216_c2014030 flights 28 offset -23.88 spread 12.70
+SVDNB_npp_d20140307_t1021565_e1027369_b12216_c2014030 flights 29 offset -23.59 spread 16.46
+SVDNB_npp_d20140307_t1027381_e1033185_b12216_c2014030 flights 29 offset -23.09 spread 18.02
+SVDNB_npp_d20140307_t1033198_e1039002_b12216_c2014030 flights 31 offset -22.46 spread 17.14
+SVDNB_npp_d20140307_t1039014_e1044418_b12216_c2014030 flights 31 offset -22.29 spread 13.93
+SVDNB_npp_d20140307_t1152589_e1158393_b12217_c2014030 flights 38 offset -25.23 spread 7.99
+SVDNB_npp_d20140307_t1158405_e1204209_b12217_c2014030 flights 36 offset -25.29 spread 13.46
+SVDNB_npp_d20140307_t1204221_e1210025_b12217_c2014030 flights 35 offset -24.95 spread 16.90
+SVDNB_npp_d20140307_t1210037_e1215441_b12217_c2014030 flights 35 offset -24.41 spread 18.00
+SVDNB_npp_d20140307_t1221270_e1227056_b12217_c2014030 flights 34 offset -30.87 spread 0.00
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: divide by zero encountered in divide
+  z = (x - b) / s
+/home/user/370/experiments/E12_viirs_dnb_direct/census.py:54: RuntimeWarning: invalid value encountered in divide
+  z = (x - b) / s
+/usr/local/lib/python3.13/site-packages/scipy/ndimage/_filters.py:2444: RuntimeWarning: All-NaN slice encountered
+  _nd_image.generic_filter(input, function, footprint, output, mode,
+SVDNB_npp_d20140307_t1227068_e1232472_b12217_c2014030 flights 39 offset 96.44 spread 94.72
+SVDNB_npp_d20140307_t1324012_e1329416_b12218_c2014030 flights 41 offset -27.52 spread 0.00
+SVDNB_npp_d20140307_t1335245_e1341049_b12218_c2014030 flights 40 offset -46.18 spread 0.00
+SVDNB_npp_d20140307_t1341061_e1346465_b12218_c2014030 flights 40 offset -33.51 spread 0.00
+SVDNB_npp_d20140307_t1346477_e1352281_b12218_c2014030 flights 40 offset -30.61 spread 8.50
+SVDNB_npp_d20140307_t1352293_e1358079_b12218_c2014030 flights 42 offset -30.33 spread 9.05
+SVDNB_npp_d20140307_t1358092_e1403496_b12218_c2014030 flights 41 offset -25.32 spread 16.39
+SVDNB_npp_d20140307_t1403508_e1409312_b12218_c2014030 flights 42 offset -25.28 spread 12.38
+/home/user/370/mh370detect/geo.py:64: RuntimeWarning: invalid value encountered in sqrt
+  t = (-b - np.sqrt(b * b - 4 * a * c)) / (2 * a)   # first intersection along the ray from the satellite
+SVDNB_npp_d20140307_t1409324_e1415128_b12218_c2014030 flights 43 offset 106.64 spread 0.00
+SVDNB_npp_d20140307_t1506268_e1512072_b12219_c2014030 flights 41 offset -28.25 spread 0.00
+SVDNB_npp_d20140307_t1512084_e1517488_b12219_c2014030 flights 41 offset -72.62 spread 35.15
+SVDNB_npp_d20140307_t1517501_e1523305_b12219_c2014030 flights 42 offset -28.25 spread 9.98
+SVDNB_npp_d20140307_t1523317_e1529103_b12219_c2014030 flights 43 offset -28.18 spread 14.77
+SVDNB_npp_d20140307_t1529115_e1534519_b12219_c2014030 flights 44 offset -27.73 spread 17.43
+SVDNB_npp_d20140307_t1534531_e1540335_b12219_c2014030 flights 43 offset -27.21 spread 17.94
+SVDNB_npp_d20140307_t1540348_e1546152_b12219_c2014030 flights 45 offset -26.75 spread 15.85
+SVDNB_npp_d20140307_t1546164_e1551568_b12219_c2014030 flights 45 offset -26.80 spread 11.53
+SVDNB_npp_d20140307_t1648524_e1654328_b12220_c2014030 flights 49 offset -24.30 spread 0.00
+SVDNB_npp_d20140307_t1654340_e1700126_b12220_c2014030 flights 50 offset -29.49 spread 4.35
+SVDNB_npp_d20140307_t1700139_e1705543_b12220_c2014030 flights 48 offset -29.69 spread 10.86
+SVDNB_npp_d20140307_t1705555_e1711359_b12220_c2014030 flights 48 offset -29.54 spread 15.38
+SVDNB_npp_d20140307_t1711371_e1717175_b12220_c2014030 flights 46 offset -29.07 spread 17.73
+/usr/local/lib/python3.13/site-packages/scipy/ndimage/_filters.py:2444: RuntimeWarning: All-NaN slice encountered
+  _nd_image.generic_filter(input, function, footprint, output, mode,
+/usr/local/lib/python3.13/site-packages/scipy/ndimage/_filters.py:2444: RuntimeWarning: All-NaN slice encountered
+  _nd_image.generic_filter(input, function, footprint, output, mode,
+/home/user/370/mh370detect/geo.py:64: RuntimeWarning: invalid value encountered in sqrt
+  t = (-b - np.sqrt(b * b - 4 * a * c)) / (2 * a)   # first intersection along the ray from the satellite
+SVDNB_npp_d20140307_t1717187_e1722591_b12220_c2014030 flights 46 offset -28.54 spread 17.71
+SVDNB_npp_d20140307_t1723004_e1728407_b12220_c2014030 flights 47 offset -28.17 spread 15.30
+/home/user/370/mh370detect/geo.py:64: RuntimeWarning: invalid value encountered in sqrt
+  t = (-b - np.sqrt(b * b - 4 * a * c)) / (2 * a)   # first intersection along the ray from the satellite
+SVDNB_npp_d20140307_t1728420_e1734224_b12220_c2014030 flights 45 offset -22.50 spread 30.26
+SVDNB_npp_d20140307_t1831162_e1836566_b12221_c2014030 flights 40 offset -51.27 spread 0.00
+SVDNB_npp_d20140307_t1836578_e1842382_b12221_c2014030 flights 40 offset -30.95 spread 5.52
+SVDNB_npp_d20140307_t1842395_e1848199_b12221_c2014030 flights 40 offset -31.08 spread 11.74
+SVDNB_npp_d20140307_t1848211_e1854015_b12221_c2014030 flights 42 offset -30.86 spread 15.90
+/home/user/370/mh370detect/geo.py:64: RuntimeWarning: invalid value encountered in sqrt
+  t = (-b - np.sqrt(b * b - 4 * a * c)) / (2 * a)   # first intersection along the ray from the satellite
+SVDNB_npp_d20140307_t1854027_e1859431_b12221_c2014030 flights 41 offset -30.37 spread 17.90
+/usr/local/lib/python3.13/site-packages/scipy/ndimage/_filters.py:2444: RuntimeWarning: All-NaN slice encountered
+  _nd_image.generic_filter(input, function, footprint, output, mode,
+SVDNB_npp_d20140307_t1859443_e1905247_b12221_c2014030 flights 41 offset -29.83 spread 17.50
+/home/user/370/mh370detect/geo.py:64: RuntimeWarning: invalid value encountered in sqrt
+  t = (-b - np.sqrt(b * b - 4 * a * c)) / (2 * a)   # first intersection along the ray from the satellite
+SVDNB_npp_d20140307_t1905259_e1911063_b12221_c2014030 flights 42 offset -29.57 spread 14.69
+SVDNB_npp_d20140307_t1911076_e1916462_b12221_c2014030 flights 43 offset 4.91 spread 60.34
+SVDNB_npp_d20140307_t2013418_e2019222_b12222_c2014030 flights 42 offset -44.88 spread 0.00
+SVDNB_npp_d20140307_t2019234_e2025038_b12222_c2014030 flights 42 offset -32.41 spread 6.68
+SVDNB_npp_d20140307_t2025051_e2030455_b12222_c2014030 flights 42 offset -32.43 spread 12.61
+SVDNB_npp_d20140307_t2030467_e2036271_b12222_c2014030 flights 42 offset -32.14 spread 16.38
+SVDNB_npp_d20140307_t2036283_e2042087_b12222_c2014030 flights 45 offset -31.60 spread 18.01
+/usr/local/lib/python3.13/site-packages/scipy/ndimage/_filters.py:2444: RuntimeWarning: All-NaN slice encountered
+  _nd_image.generic_filter(input, function, footprint, output, mode,
+/home/user/370/mh370detect/geo.py:64: RuntimeWarning: invalid value encountered in sqrt
+  t = (-b - np.sqrt(b * b - 4 * a * c)) / (2 * a)   # first intersection along the ray from the satellite
+SVDNB_npp_d20140307_t2042099_e2047503_b12222_c2014030 flights 45 offset -31.09 spread 17.20
+SVDNB_npp_d20140307_t2047515_e2053302_b12222_c2014030 flights 45 offset -30.82 spread 14.07
+SVDNB_npp_d20140307_t2053314_e2059118_b12222_c2014030 flights 45 offset 47.45 spread 92.98
+/home/user/370/mh370detect/geo.py:64: RuntimeWarning: invalid value encountered in sqrt
+  t = (-b - np.sqrt(b * b - 4 * a * c)) / (2 * a)   # first intersection along the ray from the satellite
+SVDNB_npp_d20140307_t2156074_e2201478_b12223_c2014030 flights 45 offset -84.70 spread 106.43
+SVDNB_npp_d20140307_t2201490_e2207294_b12223_c2014030 flights 46 offset -33.81 spread 7.79
+SVDNB_npp_d20140307_t2207307_e2213110_b12223_c2014030 flights 44 offset -33.78 spread 13.35
+SVDNB_npp_d20140307_t2213123_e2218527_b12223_c2014030 flights 44 offset -33.42 spread 16.76
+SVDNB_npp_d20140307_t2218539_e2224325_b12223_c2014030 flights 44 offset -32.89 spread 18.02
+SVDNB_npp_d20140307_t2224337_e2230141_b12223_c2014030 flights 44 offset -32.38 spread 16.83
+SVDNB_npp_d20140307_t2230154_e2235557_b12223_c2014030 flights 44 offset -32.20 spread 13.27
+SVDNB_npp_d20140307_t2235570_e2241374_b12223_c2014030 flights 45 offset 74.38 spread 89.32
+SVDNB_npp_d20140307_t2338330_e2344134_b12224_c2014030 flights 39 offset -78.66 spread 100.33
+SVDNB_npp_d20140307_t2344146_e2349550_b12224_c2014030 flights 41 offset -35.25 spread 8.84
+SVDNB_npp_d20140307_t2349562_e2355349_b12224_c2014030 flights 40 offset -35.17 spread 14.04
+SVDNB_npp_d20140307_t2355361_e0001165_b12224_c2014030 flights 40 offset -34.75 spread 17.17
+SVDNB_npp_d20140308_t0001177_e0006581_b12224_c2014030 flights 40 offset -34.19 spread 18.01
+SVDNB_npp_d20140308_t0006593_e0012397_b12224_c2014030 flights 41 offset -33.73 spread 16.41
+SVDNB_npp_d20140308_t0012409_e0018213_b12224_c2014030 flights 40 offset -33.65 spread 12.55
+SVDNB_npp_d20140308_t0018226_e0024030_b12224_c2014030 flights 39 offset 80.83 spread 0.00
+SVDNB_npp_d20140308_t0115170_e0120574_b12225_c2014030 flights 38 offset -36.79 spread 0.00
+SVDNB_npp_d20140308_t0120586_e0126372_b12225_c2014030 flights 39 offset -38.68 spread 39.54
+SVDNB_npp_d20140308_t0126384_e0132188_b12225_c2014030 flights 39 offset -36.70 spread 9.79
+SVDNB_npp_d20140308_t0132201_e0138004_b12225_c2014030 flights 39 offset -36.53 spread 14.66
+SVDNB_npp_d20140308_t0138017_e0143421_b12225_c2014030 flights 39 offset -36.07 spread 17.41
+SVDNB_npp_d20140308_t0143433_e0149237_b12225_c2014030 flights 39 offset -35.50 spread 17.89
+SVDNB_npp_d20140308_t0149249_e0155053_b12225_c2014030 flights 40 offset -35.12 spread 15.93
+SVDNB_npp_d20140308_t0155065_e0200469_b12225_c2014030 flights 39 offset -35.13 spread 11.68
+SVDNB_npp_d20140308_t0200482_e0206285_b12225_c2014030 flights 39 offset 163.79 spread 0.00
+SVDNB_npp_d20140308_t0257426_e0303212_b12226_c2014030 flights 36 offset -37.48 spread 0.00
+SVDNB_npp_d20140308_t0303224_e0309028_b12226_c2014030 flights 35 offset -37.84 spread 4.09
+SVDNB_npp_d20140308_t0309040_e0314444_b12226_c2014030 flights 36 offset -38.15 spread 10.72
+SVDNB_npp_d20140308_t0314456_e0320260_b12226_c2014030 flights 33 offset -38.00 spread 15.27
+SVDNB_npp_d20140308_t0320273_e0326077_b12226_c2014030 flights 33 offset -37.44 spread 17.68
+SVDNB_npp_d20140308_t0326089_e0331493_b12226_c2014030 flights 34 offset -36.89 spread 17.66
+SVDNB_npp_d20140308_t0331505_e0337309_b12226_c2014030 flights 34 offset -36.58 spread 15.37
+SVDNB_npp_d20140308_t0337321_e0343125_b12226_c2014030 flights 35 offset -35.13 spread 24.36
+SVDNB_npp_d20140308_t0440064_e0445468_b12227_c2014030 flights 35 offset -48.43 spread 0.00
+SVDNB_npp_d20140308_t0445480_e0451284_b12227_c2014030 flights 35 offset -39.38 spread 5.36
+SVDNB_npp_d20140308_t0451296_e0457100_b12227_c2014030 flights 36 offset -39.60 spread 11.61
+SVDNB_npp_d20140308_t0457112_e0502516_b12227_c2014030 flights 37 offset -39.38 spread 15.76
+SVDNB_npp_d20140308_t0502529_e0508333_b12227_c2014030 flights 37 offset -38.81 spread 17.84
+SVDNB_npp_d20140308_t0508345_e0514149_b12227_c2014030 flights 36 offset -38.30 spread 17.49
+SVDNB_npp_d20140308_t0514161_e0519547_b12227_c2014030 flights 35 offset -38.02 spread 14.84
+SVDNB_npp_d20140308_t0519559_e0525363_b12227_c2014030 flights 36 offset -11.19 spread 53.40
+SVDNB_npp_d20140308_t0622320_e0628124_b12228_c2014030 flights 32 offset -52.15 spread 0.00
+SVDNB_npp_d20140308_t0628136_e0633540_b12228_c2014030 flights 32 offset -40.83 spread 6.50
+SVDNB_npp_d20140308_t0633552_e0639356_b12228_c2014030 flights 31 offset -40.93 spread 12.40
+SVDNB_npp_d20140308_t0639368_e0645172_b12228_c2014030 flights 31 offset -40.68 spread 16.35
+SVDNB_npp_d20140308_t0645185_e0650571_b12228_c2014030 flights 30 offset -40.08 spread 17.99
+SVDNB_npp_d20140308_t0650583_e0656387_b12228_c2014030 flights 30 offset -39.57 spread 17.26
+SVDNB_npp_d20140308_t0656399_e0702203_b12228_c2014030 flights 29 offset -39.37 spread 14.15
+SVDNB_npp_d20140308_t0702215_e0708019_b12228_c2014030 flights 28 offset 25.68 spread 80.67
+SVDNB_npp_d20140308_t0804576_e0810380_b12229_c2014030 flights 19 offset -102.15 spread 124.51
+SVDNB_npp_d20140308_t0810392_e0816196_b12229_c2014030 flights 20 offset -42.13 spread 7.62
+SVDNB_npp_d20140308_t0816208_e0821594_b12229_c2014030 flights 18 offset -42.18 spread 13.15
+SVDNB_npp_d20140308_t0822006_e0827410_b12229_c2014030 flights 17 offset -41.93 spread 16.72
+SVDNB_npp_d20140308_t0827423_e0833227_b12229_c2014030 flights 17 offset -41.28 spread 18.02
+SVDNB_npp_d20140308_t0833239_e0839043_b12229_c2014030 flights 14 offset -40.78 spread 16.89
+SVDNB_npp_d20140308_t0839055_e0844459_b12229_c2014030 flights 13 offset -40.64 spread 13.45
+SVDNB_npp_d20140308_t0844471_e0850275_b12229_c2014030 flights 11 offset 86.49 spread 138.32

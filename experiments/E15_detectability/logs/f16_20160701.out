@@ -1,0 +1,21 @@
+2016-07-01 orbits ['0103', '0244', '0426', '0608', '0750', '0932', '1114', '1256', '1438', '1620', '1802', '1944', '2125', '2307'] ephem 1467327167.0 1467425023.0
+/home/user/370/experiments/E15_detectability/run_ols16.py:27: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  d = dt.datetime.utcfromtimestamp(unix_t)
+  orbit 0103: candidates 3, aircraft 1, 39s
+  orbit 0244: candidates 52, aircraft 23, 75s
+  orbit 0426: candidates 38, aircraft 1, 45s
+  orbit 0608: candidates 63, aircraft 0, 48s
+  orbit 0750: candidates 15, aircraft 4, 45s
+/home/user/370/mh370detect/detect.py:109: RuntimeWarning: Mean of empty slice
+  m = np.nanmean(sample(*pts_main)); sa = np.nanmean(sample(*pts_side_a)); sb = np.nanmean(sample(*pts_side_b))
+/home/user/370/mh370detect/detect.py:110: RuntimeWarning: Mean of empty slice
+  return float(m - np.nanmean([sa, sb]))
+  orbit 0932: candidates 205, aircraft 82, 160s
+  orbit 1114: candidates 131, aircraft 0, 80s
+  orbit 1256: candidates 62, aircraft 0, 59s
+  orbit 1438: candidates 11, aircraft 1, 49s
+  orbit 1620: candidates 4, aircraft 4, 50s
+  orbit 1802: candidates 24, aircraft 9, 57s
+  orbit 1944: candidates 14, aircraft 1, 43s
+  orbit 2125: candidates 18, aircraft 9, 51s
+  orbit 2307: candidates 3, aircraft 0, 29s
