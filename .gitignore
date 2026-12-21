@@ -7,3 +7,4 @@ data/raw/docs/atsb_operational_search_2017.pdf
 runs/
 tests/ui/screenshots/
 node_modules/
+experiments/E16_ols_pipeline/tests_out/**/*.tif

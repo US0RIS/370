@@ -1,0 +1,399 @@
+{
+ "started": "2026-12-21T08:48:57Z",
+ "inputs": [
+  {
+   "path": "data/cache/ols_synth/SYNTH_F16_20140307_2215_bgF18_2013.OIS",
+   "sha256": "ea75c37510716e2b35ca518aea32c39687a350837181f4849f1b1bc2f8fd5f10"
+  }
+ ],
+ "scenes": [
+  {
+   "name": "SYNTH_F16_20140307_2215_bgF18_2013.OIS",
+   "tag": "TEST_SYNTH_F16_20140307_2215_bgF18_2013_OIS",
+   "kind": "swath",
+   "sat": 16,
+   "resolution": "smooth",
+   "shape": [
+    2858,
+    1465
+   ],
+   "meta": {
+    "file": "data/cache/ols_synth/SYNTH_F16_20140307_2215_bgF18_2013.OIS",
+    "inner_name": "SYNTH_F16_20140307_2215_bgF18_2013.OIS",
+    "endian": "big (XDR)",
+    "nscan": 2858,
+    "nsamp": 1465,
+    "record_bytes": 3040,
+    "band_names": [
+     "OLS Visible .4-1.1um",
+     "OLS Thermal 10.5-12.6um"
+    ],
+    "thermal_offset": 190.0,
+    "thermal_scale": 0.47,
+    "sat": 16,
+    "resolution": "smooth",
+    "t_start": 1394230500.0,
+    "t_end": 1394231699.94
+   },
+   "steps": [
+    [
+     "08:49:03",
+     "coastline check {'status': 'inconclusive (low contrast)', 'best_shift_px': [0, 1], 'best_shift_native_px': [np.float64(0.0), np.float64(0.78)], 'contrast': 1.119, 'n_edge': 13495, 'score_at_zero': 3.1351115703582764, 'score_best': 3.1702425479888916}"
+    ],
+    [
+     "08:49:22",
+     "census: 7072 linear (z<=-5), 1449 point (z>=6) over 6895282 km2 observable"
+    ],
+    [
+     "08:49:22",
+     "projection: 1.000 of draws scanned inside the swath during the scene"
+    ],
+    [
+     "08:49:27",
+     "random-segment null: 5179 valid of 10000; bin MAD [0.1   0.101 0.187 0.348 0.564] K"
+    ],
+    [
+     "08:50:50",
+     "translation null: 1000 accepted of 1333 tries; G_null median 7.85, 99.5% quantile z* = 28.34"
+    ],
+    [
+     "08:50:51",
+     "injection w=0.1 km tau=0.1: n=199 P(detect at z*)=0.000 median z=-1.23 line dT=-0.20 K"
+    ],
+    [
+     "08:50:52",
+     "injection w=0.1 km tau=0.2: n=194 P(detect at z*)=0.000 median z=-1.64 line dT=-0.26 K"
+    ],
+    [
+     "08:50:52",
+     "injection w=0.1 km tau=0.3: n=193 P(detect at z*)=0.000 median z=-1.68 line dT=-0.27 K"
+    ],
+    [
+     "08:50:53",
+     "injection w=0.1 km tau=0.5: n=192 P(detect at z*)=0.000 median z=-2.81 line dT=-0.57 K"
+    ],
+    [
+     "08:50:54",
+     "injection w=0.1 km tau=1.0: n=192 P(detect at z*)=0.000 median z=-4.00 line dT=-0.84 K"
+    ],
+    [
+     "08:50:54",
+     "injection w=0.3 km tau=0.1: n=196 P(detect at z*)=0.000 median z=-1.72 line dT=-0.27 K"
+    ],
+    [
+     "08:50:55",
+     "injection w=0.3 km tau=0.2: n=189 P(detect at z*)=0.000 median z=-3.00 line dT=-0.69 K"
+    ],
+    [
+     "08:50:56",
+     "injection w=0.3 km tau=0.3: n=194 P(detect at z*)=0.000 median z=-3.68 line dT=-1.07 K"
+    ],
+    [
+     "08:50:57",
+     "injection w=0.3 km tau=0.5: n=184 P(detect at z*)=0.000 median z=-7.10 line dT=-1.64 K"
+    ],
+    [
+     "08:50:57",
+     "injection w=0.3 km tau=1.0: n=185 P(detect at z*)=0.222 median z=-12.66 line dT=-2.70 K"
+    ],
+    [
+     "08:50:58",
+     "injection w=1.0 km tau=0.1: n=189 P(detect at z*)=0.000 median z=-6.89 line dT=-1.39 K"
+    ],
+    [
+     "08:50:59",
+     "injection w=1.0 km tau=0.2: n=185 P(detect at z*)=0.108 median z=-13.12 line dT=-2.59 K"
+    ],
+    [
+     "08:51:00",
+     "injection w=1.0 km tau=0.3: n=184 P(detect at z*)=0.234 median z=-11.98 line dT=-3.77 K"
+    ],
+    [
+     "08:51:00",
+     "injection w=1.0 km tau=0.5: n=184 P(detect at z*)=0.402 median z=-17.78 line dT=-5.79 K"
+    ],
+    [
+     "08:51:01",
+     "injection w=1.0 km tau=1.0: n=186 P(detect at z*)=0.581 median z=-31.16 line dT=-9.63 K"
+    ],
+    [
+     "08:51:01",
+     "computing S1 target statistic on the posterior segments"
+    ],
+    [
+     "08:51:01",
+     "S1: G=8.883 p=0.4006 sensitive fraction=0.243 observed fraction=0.976"
+    ]
+   ],
+   "is_target": false,
+   "coast_check": {
+    "status": "inconclusive (low contrast)",
+    "best_shift_px": [
+     0,
+     1
+    ],
+    "best_shift_native_px": [
+     0.0,
+     0.78
+    ],
+    "contrast": 1.119,
+    "n_edge": 13495,
+    "score_at_zero": 3.1351115703582764,
+    "score_best": 3.1702425479888916
+   },
+   "cloud_classes": {
+    "clear_uniform": 0.2238,
+    "low_or_thin": 0.0305,
+    "heterogeneous": 0.1213,
+    "opaque_high": 0.6243,
+    "mid": 0.0001
+   },
+   "census": {
+    "linear_n": 7072,
+    "point_n": 1449,
+    "observable_area_km2": 6895281.546637848,
+    "linear_per_1e4km2": 10.256288959583268,
+    "point_per_1e4km2": 0.789506566476902
+   },
+   "posterior_in_scene": 1.0,
+   "S1": {
+    "G": 8.88305872449509,
+    "p": 0.4005994005994006,
+    "frac_valid": 0.243,
+    "frac_observed": 0.9755,
+    "z_star": 28.344373349309755,
+    "n_null": 1000,
+    "posterior_mean_d_tau0.3_w0.1": 0.0,
+    "uninformative": true,
+    "decision": "UNINFORMATIVE",
+    "injection": {
+     "0.1": {
+      "0.1": {
+       "n": 199,
+       "p_detect": 0.0,
+       "p_detect_bin": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       "z_median": -1.2271133021841238,
+       "z_shift_median": -1.1147054752882357,
+       "line_dT_median_K": -0.20135498046875
+      },
+      "0.2": {
+       "n": 194,
+       "p_detect": 0.0,
+       "p_detect_bin": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       "z_median": -1.6394086131686647,
+       "z_shift_median": -1.316636621169199,
+       "line_dT_median_K": -0.2637939453125
+      },
+      "0.3": {
+       "n": 193,
+       "p_detect": 0.0,
+       "p_detect_bin": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       "z_median": -1.6840064459066917,
+       "z_shift_median": -1.2613229515637503,
+       "line_dT_median_K": -0.272216796875
+      },
+      "0.5": {
+       "n": 192,
+       "p_detect": 0.0,
+       "p_detect_bin": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       "z_median": -2.8099459896592505,
+       "z_shift_median": -2.864245724235654,
+       "line_dT_median_K": -0.5694580078125
+      },
+      "1.0": {
+       "n": 192,
+       "p_detect": 0.0,
+       "p_detect_bin": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       "z_median": -3.998635228324714,
+       "z_shift_median": -3.4000247021291132,
+       "line_dT_median_K": -0.843353271484375
+      }
+     },
+     "0.3": {
+      "0.1": {
+       "n": 196,
+       "p_detect": 0.0,
+       "p_detect_bin": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       "z_median": -1.7218763439250766,
+       "z_shift_median": -1.3954194069678838,
+       "line_dT_median_K": -0.274749755859375
+      },
+      "0.2": {
+       "n": 189,
+       "p_detect": 0.0,
+       "p_detect_bin": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       "z_median": -3.00317010656954,
+       "z_shift_median": -2.611768374617424,
+       "line_dT_median_K": -0.69378662109375
+      },
+      "0.3": {
+       "n": 194,
+       "p_detect": 0.0,
+       "p_detect_bin": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       "z_median": -3.6764126201600913,
+       "z_shift_median": -3.555760058352555,
+       "line_dT_median_K": -1.0673370361328125
+      },
+      "0.5": {
+       "n": 184,
+       "p_detect": 0.0,
+       "p_detect_bin": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       "z_median": -7.096815290021988,
+       "z_shift_median": -6.476960002117548,
+       "line_dT_median_K": -1.640350341796875
+      },
+      "1.0": {
+       "n": 185,
+       "p_detect": 0.22162162162162163,
+       "p_detect_bin": [
+        0.8214285714285714,
+        0.6428571428571429,
+        0.0,
+        0.0,
+        0.0
+       ],
+       "z_median": -12.657750626465749,
+       "z_shift_median": -12.727849487539924,
+       "line_dT_median_K": -2.70159912109375
+      }
+     },
+     "1.0": {
+      "0.1": {
+       "n": 189,
+       "p_detect": 0.0,
+       "p_detect_bin": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       "z_median": -6.892877209913587,
+       "z_shift_median": -6.093857566401854,
+       "line_dT_median_K": -1.386749267578125
+      },
+      "0.2": {
+       "n": 185,
+       "p_detect": 0.10810810810810811,
+       "p_detect_bin": [
+        0.5,
+        0.3125,
+        0.0,
+        0.0,
+        0.0
+       ],
+       "z_median": -13.122495677341984,
+       "z_shift_median": -12.858706060898923,
+       "line_dT_median_K": -2.587860107421875
+      },
+      "0.3": {
+       "n": 184,
+       "p_detect": 0.23369565217391305,
+       "p_detect_bin": [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       "z_median": -11.984452550013053,
+       "z_shift_median": -11.682655639832653,
+       "line_dT_median_K": -3.7711029052734375
+      },
+      "0.5": {
+       "n": 184,
+       "p_detect": 0.40217391304347827,
+       "p_detect_bin": [
+        1.0,
+        1.0,
+        0.7948717948717948,
+        0.0,
+        0.0
+       ],
+       "z_median": -17.77640105746136,
+       "z_shift_median": -17.692442073163534,
+       "line_dT_median_K": -5.7931060791015625
+      },
+      "1.0": {
+       "n": 186,
+       "p_detect": 0.5806451612903226,
+       "p_detect_bin": [
+        1.0,
+        1.0,
+        1.0,
+        0.32,
+        0.0
+       ],
+       "z_median": -31.16026864003392,
+       "z_shift_median": -30.62295353371841,
+       "line_dT_median_K": -9.630325317382812
+      }
+     }
+    }
+   },
+   "S3": {
+    "G": 6.0704169273376465,
+    "p": 0.6345514950166113,
+    "n_null": 300,
+    "hit": false
+   }
+  }
+ ],
+ "errors": [],
+ "freeze_sha256": "9bcbeb7c0786d1c9d020e932523bfcc7f863834fe2b42f3ff3585576e08fedae",
+ "finished": "2026-12-21T08:51:16Z"
+}
