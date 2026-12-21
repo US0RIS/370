@@ -1,0 +1,17 @@
+# MH370 engine requirements. Each workstream keeps its own section; add packages only to your section.
+
+# --- UI server + map layers (mh370engine/server, mh370engine/ui, scripts/fetch_basemap.py) -----------------------
+fastapi>=0.110
+uvicorn>=0.27
+websockets>=12            # WebSocket transport for uvicorn (live feed)
+python-multipart>=0.0.9   # GeoJSON file upload
+numpy>=1.26
+pandas>=2.1               # ADS-B track + ATSB ephemeris CSVs for the evidence layers
+shapely>=2.0              # geometric search-gap layer
+jsonschema>=4.20          # experiment-config validation in fixture/dev mode
+Pillow>=10                # bathymetry hillshade PNG (scripts/fetch_basemap.py)
+# optional, only to (re)build the bathymetry hillshade without data/cache/bathy/bathy_ov4.npz:
+#   rasterio>=1.3  pyproj>=3.6
+# tests (tests/ui): pytest, httpx (FastAPI TestClient); browser smoke test uses Node + the playwright npm package
+pytest>=8
+httpx>=0.27

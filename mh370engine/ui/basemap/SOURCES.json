@@ -1,0 +1,17 @@
+{
+ "ne_50m_land.geojson": {
+  "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_land.geojson",
+  "sha256": "db3fd6a64964e0b71e8ce989d463ebe564157500121b2cbd5b2f0b88b48dcb94",
+  "features": 1420
+ },
+ "ne_50m_coastline.geojson": {
+  "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_coastline.geojson",
+  "sha256": "5b2de49e763a0926f2d45d37bbea4513b6a28669568d7a7fa48e24acf9f0b797",
+  "features": 1428
+ },
+ "ne_110m_land.geojson": {
+  "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson",
+  "sha256": "1c187e9c9d62de0943ce72bb98325af4c7eab6c192a72bb535b08c9ce7573101",
+  "features": 127
+ }
+}

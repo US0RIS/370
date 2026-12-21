@@ -1,0 +1,27 @@
+{
+ "coordinates": [
+  [
+   83.99741979923792,
+   -21.996874885865655
+  ],
+  [
+   105.99895773789322,
+   -21.996874885865655
+  ],
+  [
+   105.99895773789322,
+   -41.99945974859507
+  ],
+  [
+   83.99741979923792,
+   -41.99945974859507
+  ]
+ ],
+ "source": "data/cache/bathy/bathy_ov4.npz (from https://ausseabed-public-bathymetry.s3.amazonaws.com/L3/4421-30_mh370_2017_eCat100315/bathymetry_150m_all_3857.tif)",
+ "licence": "CC BY 4.0, Geoscience Australia (AusSeabed)",
+ "shape": [
+  2208,
+  2041
+ ],
+ "note": "AusSeabed MH370 150 m bathymetry at overview 4, hillshade az 315 alt 45, 3x exaggeration. Survey corridor only; no global bathymetry (GEBCO/ETOPO hosts not reachable when built)."
+}

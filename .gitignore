@@ -3,3 +3,7 @@ data/cache/
 *.h5
 __pycache__/
 data/raw/docs/atsb_operational_search_2017.pdf
+.venv/
+runs/
+tests/ui/screenshots/
+node_modules/

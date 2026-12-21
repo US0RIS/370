@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MH370 trajectory engine</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/maplibre-gl/maplibre-gl.css">
+<link rel="stylesheet" href="vendor/uplot/uPlot.min.css">
+<link rel="stylesheet" href="css/app.css">
+<script src="vendor/uplot/uPlot.iife.min.js"></script>
+</head>
+<body>
+<div id="fixture-banner" class="fixture-banner" hidden>DEVELOPMENT FIXTURE: synthetic recorded data, not engine results. Nothing shown under "Engine results" is a finding.</div>
+<header id="topbar">
+  <div class="brand">MH370 <span>engine</span></div>
+  <div id="runtime-chip" class="chip" title="Runtime connection">connecting...</div>
+  <label class="sel">Experiment
+    <select id="exp-select" aria-label="Experiment"><option value="">(none)</option></select>
+  </label>
+  <label class="sel">Run
+    <select id="run-select" aria-label="Run"><option value="">(none)</option></select>
+  </label>
+  <div class="ctl">
+    <button id="btn-start" title="Start / resume the selected run">&#9654; Start</button>
+    <button id="btn-pause" title="Pause (checkpoint at the next stage boundary)">&#10074;&#10074; Pause</button>
+    <button id="btn-resume" title="Resume from checkpoint">&#8635; Resume</button>
+    <button id="btn-stop" title="Stop (checkpoint, then exit)">&#9632; Stop</button>
+  </div>
+  <div id="progress" class="progress" title="Run progress"><div class="bar"></div><span class="txt">-</span></div>
+  <div class="spacer"></div>
+  <button id="btn-config" class="primary" title="Create or edit an experiment configuration">Configure</button>
+  <button id="btn-import" title="Import a GeoJSON file as a layer">Import</button>
+  <button id="btn-export" title="Export the visible layers as one GeoJSON file">Export</button>
+  <input type="file" id="file-import" accept=".geojson,.json,application/geo+json" hidden>
+</header>
+
+<main id="main">
+  <aside id="sidebar">
+    <section class="panel">
+      <h2>Evidence classes</h2>
+      <ul id="evidence-legend" class="evlegend"></ul>
+    </section>
+    <section class="panel grow">
+      <h2>Layers <button id="btn-basemap" class="link" title="Basemap options">basemap</button></h2>
+      <div id="basemap-opts" class="basemap-opts" hidden></div>
+      <div id="layer-list"></div>
+    </section>
+  </aside>
+
+  <div id="mapwrap">
+    <div id="map" role="application" aria-label="Map"></div>
+    <div id="maptools">
+      <button id="btn-measure" title="Measure distance (click points; double-click or Esc to finish)">&#8596; Measure</button>
+      <button id="btn-home" title="Zoom to the flight area">&#8962; Fit</button>
+    </div>
+    <div id="readout" class="readout">lat, lon</div>
+    <div id="measure-out" class="measure-out" hidden></div>
+  </div>
+
+  <aside id="inspector" class="collapsed">
+    <div class="insp-head">
+      <div class="tabs">
+        <button data-tab="traj" class="active">Trajectory</button>
+        <button data-tab="run">Run diagnostics</button>
+        <button data-tab="events">Live feed</button>
+      </div>
+      <button id="insp-toggle" class="link" title="Show/hide panel">&#9654;</button>
+    </div>
+    <div class="tab" id="tab-traj">
+      <div id="traj-empty" class="empty">Click a candidate trajectory or a resting location on the map to inspect its full time-dependent state.</div>
+      <div id="traj-body" hidden>
+        <div id="traj-summary" class="summary"></div>
+        <div class="timeline">
+          <button id="tl-play" title="Play / pause">&#9654;</button>
+          <input id="tl-slider" type="range" min="0" max="1000" value="0" aria-label="Timeline">
+          <span id="tl-time">--:--:--</span>
+          <select id="tl-speed" aria-label="Playback speed"><option value="60">60x</option><option value="300" selected>300x</option><option value="1200">1200x</option></select>
+        </div>
+        <div id="tl-state" class="state"></div>
+        <div id="traj-plots" class="plots"></div>
+      </div>
+    </div>
+    <div class="tab" id="tab-run" hidden>
+      <div id="run-empty" class="empty">Select a run to see the objective, search progress, resting-location distribution and complexity.</div>
+      <div id="run-summary" class="summary"></div>
+      <div id="run-plots" class="plots"></div>
+    </div>
+    <div class="tab" id="tab-events" hidden>
+      <ul id="event-log" class="eventlog"></ul>
+    </div>
+  </aside>
+</main>
+
+<dialog id="config-dlg">
+  <form method="dialog" id="config-form-wrap">
+    <header>
+      <h2>Experiment configuration</h2>
+      <div class="cfg-src">
+        <label>Start from <select id="cfg-preset"><option value="">(preset)</option></select></label>
+        <label><select id="cfg-draft"><option value="">(saved draft)</option></select></label>
+        <label><select id="cfg-exp"><option value="">(existing experiment)</option></select></label>
+      </div>
+    </header>
+    <div id="cfg-note" class="note">Form generated from the runtime's experiment JSON schema. Nothing here runs science in the browser: the runtime validates and executes.</div>
+    <div id="cfg-form" class="cfgform"></div>
+    <details><summary>Raw JSON</summary><textarea id="cfg-raw" spellcheck="false"></textarea></details>
+    <div id="cfg-errors" class="errors"></div>
+    <footer>
+      <button value="cancel" formnovalidate>Close</button>
+      <button id="cfg-validate" type="button">Validate</button>
+      <button id="cfg-save" type="button">Save draft</button>
+      <button id="cfg-launch" type="button" class="primary">Launch</button>
+    </footer>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" hidden></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
