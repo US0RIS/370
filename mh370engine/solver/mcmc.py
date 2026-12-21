@@ -18,6 +18,16 @@ kernels is pi-invariant), except birth vs death, which are chosen independently 
 1/2-1/2 mixture is pi-invariant (tests/solver/test_mcmc_resample.py checks prior invariance of the RJ kernel).
 Event-time random walks are rejected if they would leave the window or change the event order (keeps the
 selection probability 1/k identical in both directions).
+  rw_pop  population-adapted Gaussian random walk (SMC only; Kernel(population=True) + set_population()): particles
+          are grouped by their discrete structure (lateral/speed mode, turn direction, number, types and modes of the
+          in-window events); within a group all continuous coordinates (start, leg0, in-window event times/values,
+          nuisances) move jointly, x' = x + s * L_g eps, with L_g the Cholesky factor of the group's weighted
+          population covariance (circular coordinates unwrapped around the group's circular mean, plus a small
+          diagonal floor) and s = 2.38 / sqrt(d_g) times an adaptive factor. The covariance is fixed during the move
+          and the structure is unchanged by it, so each particle sees a symmetric proposal: ratio = pi'/pi. Proposals
+          that leave the window or reorder events are rejected. This follows the posterior's correlation ridge (along
+          the 7th arc, position / speed / fuel / turn time trade off), which the block random walks with prior-scale
+          steps cross only with tiny steps. Groups with fewer than max(20, 2 d_g + 2) particles do not move.
 """
 from __future__ import annotations
 import math
@@ -38,12 +48,22 @@ class Target:
         self.extra = list(extra_obs)
         # nested-tolerance annealing of the current stage's HARD observations: indicator 1[z/tol <= relax]
         self.relax = {o.id: float(relax) for o in st[stage].hard} if relax is not None else None
+        # SMC guides (twisting potentials, problem.guides {stage: Observation}): stage s's target carries G_s; the
+        # previous stage's G_{s-1} is part of 'done' and divided out by 'cur', so at phi = 0 the target equals the
+        # previous stage's final target and at phi = 1 it carries G_s only. No guide at the last stages.
+        g = getattr(problem, 'guides', None) or {}
+        self.g_prev = g.get(stage - 1); self.g_cur = g.get(stage)
 
     def evaluate(self, prog: Program):
         lp = log_prior(self.pb.space, prog)
-        r = self.pb.evaluate(prog, self.tau, self.hard + self.done + self.cur + self.extra, relax=self.relax)
+        gl = [x for x in (self.g_prev, self.g_cur) if x is not None]
+        r = self.pb.evaluate(prog, self.tau, self.hard + self.done + self.cur + self.extra + gl, relax=self.relax)
         ok = r.hard_ok(self.hard) & np.isfinite(lp)
         ll_done = r.sum(self.done); ll_cur = r.sum(self.cur)
+        if self.g_prev is not None:
+            gp = r.ll[self.g_prev.id]; ll_done = ll_done + gp; ll_cur = ll_cur - gp
+        if self.g_cur is not None:
+            ll_cur = ll_cur + r.ll[self.g_cur.id]
         return {'lp': lp, 'ok': ok, 'll_done': ll_done, 'll_cur': ll_cur, 'feat': r.feat, 'll': r.ll}
 
     def combine(self, parts, beta=None):
@@ -66,24 +86,147 @@ def _rows(parts, mask, new):
 
 
 class Kernel:
-    MOVES = ('rw_start', 'rw_leg0', 'rw_event', 'rw_nuis', 'redraw', 'bd')
+    MOVES = ('rw_start', 'rw_leg0', 'rw_event', 'rw_nuis', 'redraw', 'bd', 'rw_pop')
+    POP_TARGET_ACC = 0.25
 
     def __init__(self, space: ProgramSpace, move_probs: dict | None = None, adapt: bool = True, target_acc: float = 0.3,
-                 tau_scale: float = 300.0):
+                 tau_scale: float = 300.0, population: bool = False):
         self.space = space
-        mp = {'rw_start': 0.2, 'rw_leg0': 0.2, 'rw_event': 0.2, 'rw_nuis': 0.05, 'redraw': 0.15, 'bd': 0.2}
+        mp = {'rw_start': 0.2, 'rw_leg0': 0.2, 'rw_event': 0.2, 'rw_nuis': 0.05, 'redraw': 0.15, 'bd': 0.2,
+              'rw_pop': 0.5 if population else 0.0}
         mp.update(move_probs or {})
         if not space.nuisance: mp['rw_nuis'] = 0.0
+        if not population: mp['rw_pop'] = 0.0
         tot = sum(mp.values()); self.move_probs = {k: v / tot for k, v in mp.items()}
-        self.scale = {k: 0.5 for k in self.MOVES}
+        self.scale = {k: 0.5 for k in self.MOVES}; self.scale['rw_pop'] = 1.0
         self.adapt = adapt; self.target_acc = target_acc; self.tau_scale = tau_scale
         self.stats = {k: [0, 0] for k in self.MOVES}   # proposals, accepts
+        self.pop = None
+        self.fix_lat_mode = False     # stratified SMC: leg0 lateral mode is the stratum label, never redrawn
 
     def state(self):
         return {'scale': dict(self.scale), 'stats': {k: list(v) for k, v in self.stats.items()}}
 
     def load_state(self, s):
-        self.scale.update(s['scale']); self.stats = {k: list(v) for k, v in s['stats'].items()}
+        self.scale.update(s['scale']); self.stats.update({k: list(v) for k, v in s['stats'].items()})
+
+    # ------------------------------------------------------------------------------------------- population move
+    def _columns(self):
+        sp = self.space
+        cols = []          # (kind, name/slot, dist for scale/wrap)
+        for k, d in sp.start.items():
+            if not d.fixed: cols.append(('start', k, d))
+        for k, d in (('lat_param', sp.l0lp()), ('alt_tgt', sp.alt), ('vs', sp.vs), ('bank', sp.bank)):
+            if not d.fixed: cols.append(('leg0', k, d))
+        cols.append(('leg0', 'spd_param', None))
+        for k, d in sp.nuisance.items():
+            if not d.fixed: cols.append(('nuis', k, d))
+        return cols
+
+    def _matrix(self, prog: Program, tau_w: float):
+        """(X (N, D) with NaN for absent coordinates, wrap (N, D) bool, floor scale (N, D), group key (N,))."""
+        sp = self.space; n = prog.n; E = prog.E
+        cols = self._columns(); D0 = len(cols)
+        X = np.full((n, D0 + 3 * E), np.nan); WR = np.zeros(X.shape, bool); SC = np.ones(X.shape)
+        for c, (kind, k, d) in enumerate(cols):
+            src = prog.start if kind == 'start' else prog.leg0 if kind == 'leg0' else prog.nuis
+            X[:, c] = src[k]
+            if d is not None:
+                WR[:, c] = bool(d.wrap); SC[:, c] = max(d.scale(), 1e-9)
+            else:
+                for cc in sp.speed.codes:
+                    m = prog.leg0['spd_mode'] == cc; SC[m, c] = max(sp.speed_ranges[SPEED_MODES[cc]].scale(), 1e-9)
+        inw = prog.ev_tau <= tau_w
+        kin = inw.sum(1)
+        for j in range(E):
+            m = inw[:, j]; ty = prog.ev_type[:, j]
+            c = D0 + 3 * j
+            X[m, c] = prog.ev_tau[m, j]; SC[:, c] = self.tau_scale
+            lat = m & ((ty == P.COURSE) | (ty == P.MODE))
+            X[lat, c + 1] = prog.ev_val[lat, j]; WR[lat, c + 1] = bool(sp.lat_param.wrap); SC[lat, c + 1] = max(sp.lat_param.scale(), 1e-9)
+            if not sp.bank.fixed: X[lat, c + 2] = prog.ev_aux[lat, j]; SC[lat, c + 2] = max(sp.bank.scale(), 1e-9)
+            al = m & (ty == P.ALT)
+            X[al, c + 1] = prog.ev_val[al, j]; SC[al, c + 1] = max(sp.alt.scale(), 1e-9)
+            if not sp.vs.fixed: X[al, c + 2] = prog.ev_aux[al, j]; SC[al, c + 2] = max(sp.vs.scale(), 1e-9)
+            spd = m & (ty == P.SPEED)
+            for cc in sp.speed.codes:
+                mm = spd & (prog.ev_mode[:, j] == cc)
+                X[mm, c + 1] = prog.ev_val[mm, j]; SC[mm, c + 1] = max(sp.speed_ranges[SPEED_MODES[cc]].scale(), 1e-9)
+        key = np.stack([prog.leg0['lat_mode'], prog.leg0['spd_mode'], prog.leg0['turn_dir'], kin]
+                       + [np.where(inw[:, j], prog.ev_type[:, j] * 16 + prog.ev_mode[:, j] + 1, -99) for j in range(E)], 1)
+        key = np.ascontiguousarray(key.astype(np.int64))
+        _, gid = np.unique(key, axis=0, return_inverse=True)
+        gid = gid.reshape(-1)
+        names = {int(g): key[np.flatnonzero(gid == g)[0]].tobytes() for g in np.unique(gid)}
+        return X, WR, SC, gid, D0, names
+
+    def set_population(self, prog: Program, W: np.ndarray, tau_w: float, floor: float = 1e-3):
+        """Fix the per-group proposal covariances from the current (weighted) population."""
+        X, WR, SC, gid, D0, names = self._matrix(prog, tau_w)
+        W = np.asarray(W, float)
+        groups = {}
+        for g in np.unique(gid):
+            rows = np.flatnonzero(gid == g)
+            cols = np.flatnonzero(~np.any(np.isnan(X[rows]), 0))
+            d = len(cols)
+            w = W[rows]
+            if d == 0 or len(rows) < max(20, 2 * d + 2) or not w.sum() > 0: continue
+            w = w / w.sum()
+            if 1.0 / np.sum(w * w) < d + 2: continue
+            x = X[np.ix_(rows, cols)]; wr = WR[rows[0], cols]
+            mu = (w[:, None] * x).sum(0)
+            if wr.any():
+                a = np.radians(x[:, wr]); mu[wr] = np.degrees(np.arctan2((w[:, None] * np.sin(a)).sum(0), (w[:, None] * np.cos(a)).sum(0)))
+                x = x.copy(); x[:, wr] = (x[:, wr] - mu[wr] + 180.0) % 360.0 - 180.0
+                mu = mu.copy(); mu[wr] = 0.0
+            xc = x - (w[:, None] * x).sum(0)
+            C = (w[:, None] * xc).T @ xc
+            C = C + np.diag((floor * SC[rows[0], cols]) ** 2)
+            try:
+                L = np.linalg.cholesky(C)
+            except np.linalg.LinAlgError:
+                L = np.diag(np.sqrt(np.maximum(np.diag(C), 0.0)))
+            groups[names[int(g)]] = (cols, L, wr)
+        self.pop = {'tau_w': tau_w, 'groups': groups, 'D0': D0, 'n_groups': int(len(np.unique(gid))),
+                    'frac_covered': float(np.mean([names[int(g)] in groups for g in gid])) if groups else 0.0}
+        return self.pop
+
+    def _propose_pop(self, prog: Program, tau_w: float, rng):
+        n = prog.n; q = prog.copy(); corr = np.zeros(n); act = np.zeros(n, bool)
+        if not self.pop or not self.pop['groups']: return q, corr, act
+        X, WR, SC, gid, D0, names = self._matrix(prog, tau_w)
+        cols_all = self._columns()
+        s0 = self.scale['rw_pop']
+        Xp = X.copy()
+        for g, nm in names.items():
+            if nm not in self.pop['groups']: continue
+            cols, L, wr = self.pop['groups'][nm]
+            rows = np.flatnonzero(gid == g)
+            d = len(cols)
+            dx = (rng.normal(0.0, 1.0, (len(rows), d)) @ L.T) * (2.38 / math.sqrt(d)) * s0
+            x = X[np.ix_(rows, cols)] + dx
+            if wr.any(): x[:, wr] = x[:, wr] % 360.0
+            Xp[np.ix_(rows, cols)] = x
+            act[rows] = True
+        # write back
+        for c, (kind, k, d) in enumerate(cols_all):
+            dst = q.start if kind == 'start' else q.leg0 if kind == 'leg0' else q.nuis
+            dst[k] = np.where(act, Xp[:, c], dst[k])
+        E = prog.E
+        for j in range(E):
+            c = D0 + 3 * j
+            m = act & ~np.isnan(X[:, c])
+            q.ev_tau[m, j] = Xp[m, c]
+            mv = m & ~np.isnan(X[:, c + 1]); q.ev_val[mv, j] = Xp[mv, c + 1]
+            ma = m & ~np.isnan(X[:, c + 2]); q.ev_aux[ma, j] = Xp[ma, c + 2]
+        # event times: stay in (0, tau_w] and keep their order (in-window events occupy the first slots, sorted)
+        inw = prog.ev_tau <= tau_w
+        t = q.ev_tau
+        bad = np.any(inw & ((t <= 0.0) | (t > tau_w)), 1)
+        for j in range(E - 1):
+            bad |= inw[:, j + 1] & (t[:, j + 1] <= t[:, j])
+        corr[act & bad] = -np.inf
+        return q, corr, act
 
     def acceptance(self):
         p = sum(v[0] for v in self.stats.values()); a = sum(v[1] for v in self.stats.values())
@@ -182,6 +325,8 @@ class Kernel:
                 pr = sp.nuisance_bool[nm]; q.nuis[nm] = rng.random(n) < pr
                 lpf = lambda b: np.where(b, math.log(max(pr, 1e-300)), math.log(max(1 - pr, 1e-300)))
                 corr += lpf(prog.nuis[nm]) - lpf(q.nuis[nm])
+        elif move == 'rw_pop':
+            return self._propose_pop(prog, tau_w, rng)
         else:
             raise ValueError(move)
         return q, corr, act
@@ -192,7 +337,7 @@ class Kernel:
             names = list(self.move_probs); move = names[rng.choice(len(names), p=[self.move_probs[k] for k in names])]
         sub = move
         if move == 'redraw':
-            opts = ['redraw_mode', 'redraw_event']
+            opts = ['redraw_event'] if self.fix_lat_mode else ['redraw_mode', 'redraw_event']
             if len(self.space.speed.codes) > 1: opts.append('redraw_speed')
             if self.space.nuisance_bool: opts.append('redraw_bool')
             sub = opts[rng.integers(len(opts))]
@@ -217,5 +362,6 @@ class Kernel:
         nact = int(act.sum()); nacc = int(acc.sum())
         self.stats[move][0] += nact; self.stats[move][1] += nacc
         if self.adapt and move.startswith('rw') and nact:
-            self.scale[move] = float(np.clip(self.scale[move] * math.exp(0.6 * (nacc / nact - self.target_acc)), 1e-3, 5.0))
+            ta = self.POP_TARGET_ACC if move == 'rw_pop' else self.target_acc
+            self.scale[move] = float(np.clip(self.scale[move] * math.exp(0.6 * (nacc / nact - ta)), 1e-3, 5.0))
         return prog, lt, parts, move, (nacc / nact if nact else float('nan'))

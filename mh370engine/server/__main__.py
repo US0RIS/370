@@ -22,6 +22,9 @@ def main(argv=None) -> int:
     app = create_app(store=a.store, fixture=a.fixture)
     b = app.state.bridge
     print(f'[mh370engine.server] runtime mode: {b.mode} - {b.message}')
+    inf = b.info()
+    if inf.get('data_ready') is False:
+        print(f"[mh370engine.server] WARNING: {inf.get('data_message')}")
     url = f'http://{a.host}:{a.port}/'
     if a.open:
         threading.Thread(target=lambda: (time.sleep(1.5), webbrowser.open(url)), daemon=True).start()

@@ -5,7 +5,7 @@ import argparse, json, sys
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='python -m mh370engine')
-    ap.add_argument('--store', default=None, help='SQLite store path (default runs/mh370.sqlite)')
+    ap.add_argument('--store', default=None, help='SQLite store path (default <repo>/runs/mh370.sqlite)')
     sub = ap.add_subparsers(dest='cmd', required=True)
     p = sub.add_parser('run', help='launch an experiment (config path or preset letter A-H)')
     p.add_argument('config'); p.add_argument('--foreground', action='store_true'); p.add_argument('--workers', type=int)
@@ -18,6 +18,8 @@ def main(argv=None):
     q.add_argument('-o', '--output'); q.add_argument('--store', dest='store2')
     q = sub.add_parser('compare'); q.add_argument('run_ids', nargs='+'); q.add_argument('--store', dest='store2')
     sub.add_parser('presets')
+    q = sub.add_parser('data', help='report which engine data caches are present; --fetch builds the missing ones')
+    q.add_argument('--fetch', action='store_true', help='run the bootstrap (scripts/bootstrap_data.py)')
     q = sub.add_parser('validate'); q.add_argument('config')
     q = sub.add_parser('schema'); q.add_argument('--write', action='store_true')
     q = sub.add_parser('worker', help='internal: worker process'); q.add_argument('--run'); q.add_argument('--loop', action='store_true')
@@ -27,8 +29,17 @@ def main(argv=None):
     from . import api as rt
     from .config import list_presets, validate_config, load_config, config_schema, write_schema
     pr = lambda o: print(json.dumps(o, indent=1, default=str))
+    if a.cmd == 'data':
+        from .. import bootstrap
+        return bootstrap.main([] if a.fetch else ['--check'])
     if a.cmd == 'run':
-        rids = rt.launch(a.config, store=store, detach=not a.foreground, workers=a.workers); pr({'runs': rids})
+        try:
+            rids = rt.launch(a.config, store=store, detach=not a.foreground, workers=a.workers)
+        except rt.DataMissing as e:
+            print(f'ERROR: {e}', file=sys.stderr)
+            print('Check with "python -m mh370engine data"; build with "python -m mh370engine data --fetch".', file=sys.stderr)
+            return 2
+        pr({'runs': rids})
     elif a.cmd == 'pause': rt.pause(a.run_id, store); pr({'pause': a.run_id})
     elif a.cmd == 'stop': rt.stop(a.run_id, store); pr({'stop': a.run_id})
     elif a.cmd == 'resume': pr({'resume': a.run_id, 'action': rt.resume(a.run_id, store, detach=not a.foreground)})

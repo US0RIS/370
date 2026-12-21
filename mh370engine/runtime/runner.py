@@ -318,6 +318,7 @@ class Runner:
         out = {k: s[k] for k in ('status', 'stage', 'n_stages', 'logZ', 'ess', 'n_evals', 'families', 'structural_families',
                                  'fail_info', 'acceptance', 'skipped_obs')}
         out['records'] = s['records']; out['verdict'] = s.get('verdict'); out['verdict_note'] = s.get('verdict_note')
+        if s.get('strata'): out['strata'] = s['strata']
         if s['status'] == 'no_admissible_particles':
             self.ev('verdict', {'subset': 'smc:' + str((s['fail_info'] or {}).get('label')), 'verdict': 'not_found', 'detail': s['fail_info']})
             return out
@@ -325,6 +326,11 @@ class Runner:
         for f in s['families']:
             self.store.upsert_family(self.run_id, f['family'], mass=f['mass'], log_evidence=f['log_evidence'], n_particles=f['n_particles'],
                                      status='alive', last_stage=smc.stage)
+        # resting-point distribution from all weighted particles: mass per 1-deg end-latitude band (replica agreement)
+        if smc.parts is not None and 'lat' in smc.parts['feat']:
+            el = np.asarray(smc.parts['feat']['lat'], float); ok = np.isfinite(el) & (smc.W > 0)
+            bands = np.floor(el[ok]).astype(int); wb = smc.W[ok] / smc.W[ok].sum()
+            out['end_band_mass'] = {f'{b:+d}': float(wb[bands == b].sum()) for b in np.unique(bands)}
         M = int((self.cfg.get('solver') or {}).get('n_posterior_store', 200))
         rng = self.rng(11)
         idx = systematic(rng, smc.W, max(M, 1))
@@ -575,20 +581,48 @@ class Runner:
         r = self.pb.evaluate(allp, self.pb.space.T, list(dict.fromkeys(prob + cover)), want_hist=True, want_diag=True,
                              mode_override=ConstraintMode.PROB)
         plaus = RK.physical_plausibility(r.hist)
+        # 'fit' is a chi-square: only observations whose PROB log-likelihood is Gaussian in their z (ll = c - z^2/2,
+        # e.g. BTO, BFO, radar) enter it. For the others (VIIRS mixture, coverage, log-on delay box) z is the HARD-rule
+        # scale, not a residual: a VIIRS miss is the 'not MH370' branch of the B mixture and gave z^2 ~ 3000, and a
+        # log-on z was inf after an impact before 00:19:29 (fit = Infinity). Their information is in 'posterior' and
+        # 'unsearched'; they are listed in fit_excluded.
+        zs, gauss = {}, []
+        for oid in prob:
+            z = zscore(self.pb.obs[oid], r.diag.get(oid), r.ll[oid]); zs[oid] = z
+            if z is None or self.pb.obs[oid].kind == 'coverage': continue     # coverage is the 'unsearched' criterion
+            ll = np.asarray(r.ll[oid], float); ok = np.isfinite(ll) & np.isfinite(z)
+            c = -2.0 * ll[ok] - z[ok] ** 2
+            if ok.sum() >= 3 and np.ptp(z[ok]) > 1e-6:
+                if float(np.ptp(c)) < 0.5: gauss.append(oid)
+            elif self.pb.obs[oid].model in ('bto', 'bfo', 'radar_position'):   # too few candidates to test
+                gauss.append(oid)
+        excluded = [o for o in prob if o not in gauss]
         for k, mt in enumerate(meta):
-            chi2 = 0.0; ok = True
-            for oid in prob:
-                z = zscore(self.pb.obs[oid], r.diag.get(oid), r.ll[oid])
-                if z is None: chi2 += -2 * float(r.ll[oid][k]) if np.isfinite(r.ll[oid][k]) else np.inf
-                else: chi2 += float(z[k]) ** 2
+            chi2 = 0.0; inf_terms = []
+            for oid in gauss:
+                z = zs[oid]
+                term = float(z[k]) ** 2 if np.isfinite(z[k]) else (np.inf if not np.isfinite(r.ll[oid][k]) else -2 * float(r.ll[oid][k]))
+                if not np.isfinite(term): inf_terms.append(oid)
+                chi2 += term
+            if inf_terms: mt = {**mt, 'fit_infinite_terms': inf_terms}
             uns = float(np.prod([math.exp(min(0.0, float(r.ll[c][k]))) for c in cover])) if cover else None
-            cands.append({**mt, 'fit': chi2 if prob else None, 'complexity': int(allp.n_events()[k]), 'plausibility': float(plaus[k]),
+            cands.append({**mt, 'fit': chi2 if gauss else None, 'complexity': int(allp.n_events()[k]), 'plausibility': float(plaus[k]),
                           'unsearched': uns, 'end_lat': float(r.feat['lat'][k]), 'end_lon': float(r.feat['lon'][k])})
         out = RK.rank(cands)
-        out['note'] = ('Each criterion is reported separately; the Pareto front is the set not dominated on all available criteria. '
+        out['fit_observations'] = gauss; out['fit_excluded'] = excluded
+        out['note'] = ("'fit' = chi-square over the Gaussian-residual observations in fit_observations. "
+                       'Each criterion is reported separately; the Pareto front is the set not dominated on all available criteria. '
                        "'unsearched' assumes the coverage model's PROB log-likelihood is log P(not detected | trajectory).")
         self.state['results']['ranking'] = out
         self.store.add_analysis(self.run_id, 'ranking', out)
+
+    @staticmethod
+    def _rep(s):
+        d = {'logZ': s['logZ'], 'family_mass': {k: v.get('mass', 0.0) for k, v in s.get('structural_families', {}).items() if v.get('status') != 'dead'},
+             'end_lat_q': [s['end_lat_q'][i] for i in (0, 2, 4)], 'end_lon_q': [s['end_lon_q'][i] for i in (0, 2, 4)]}
+        if s.get('end_band_mass'): d['end_band_mass'] = s['end_band_mass']
+        if s.get('strata'): d['strata_mass'] = {k: v['mass'] for k, v in s['strata'].items()}
+        return d
 
     def step_diagnostics(self):
         out = {}
@@ -604,12 +638,10 @@ class Runner:
             res = (self.store.get_run(r['id']) or {}).get('result') or {}
             s = res.get('smc')
             if s and 'end_lat_q' in s:
-                reps.append({'logZ': s['logZ'], 'family_mass': {k: v.get('mass', 0.0) for k, v in s.get('structural_families', {}).items() if v.get('status') != 'dead'},
-                             'end_lat_q': [s['end_lat_q'][i] for i in (0, 2, 4)], 'end_lon_q': [s['end_lon_q'][i] for i in (0, 2, 4)]})
+                reps.append(self._rep(s))
         s = self.state['results'].get('smc')
         if s and 'end_lat_q' in s:
-            reps.append({'logZ': s['logZ'], 'family_mass': {k: v.get('mass', 0.0) for k, v in s.get('structural_families', {}).items() if v.get('status') != 'dead'},
-                         'end_lat_q': [s['end_lat_q'][i] for i in (0, 2, 4)], 'end_lon_q': [s['end_lon_q'][i] for i in (0, 2, 4)]})
+            reps.append(self._rep(s))
         out['replica_agreement'] = DG.replica_agreement(reps)
         self.state['results']['diagnostics'] = out
         self.store.add_analysis(self.run_id, 'diagnostics', out)

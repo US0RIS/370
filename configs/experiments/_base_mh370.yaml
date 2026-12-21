@@ -36,7 +36,10 @@ constraints:
     - {match: {kind: debris}, mode: "off", note: drift modelling is out of scope of the trajectory engine}
 solver:
   pipeline: [smc, pt, ranking, diagnostics]
-  smc: {n_particles: 4000, n_mcmc: 6, ess_target: 0.5, min_quota: 20, lat_band: 2.0, guided: true, guided_k: 8, guided_beta: 0.3}
+  # smc: stratified by autopilot mode, fuel-lookahead guide, population-covariance moves, adaptive rejuvenation and
+  # finer tempering (2026-12-21; see SOLVER.md section 2 and the replica-agreement measurements there)
+  smc: {n_particles: 4000, n_mcmc: 4, n_mcmc_max: 12, min_moves: 2, ess_target: 0.8, min_quota: 20, lat_band: 2.0,
+        guided: true, guided_k: 8, guided_beta: 0.3, stratify: lat_mode, fuel_lookahead: true}
   pt: {n_chains: 4, n_temps: 6, beta_min: 0.02, n_iter: 600, restrict_family: true}
   feasibility: {max_events: 3, seeds: [0, 1, 2], methods: [de, cmaes], max_evals_per_run: 40000}
   contradiction: {max_events: 2, seeds: [0, 1, 2], methods: [de, cmaes], max_evals_per_run: 15000}

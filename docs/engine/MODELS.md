@@ -7,10 +7,14 @@ unless stated otherwise.
 
 ## 1. Atmosphere (`physics/atmosphere.py`)
 
+* **First run**: every cache below is built by `scripts/bootstrap_data.py` from public sources (see
+  docs/engine/QUICKSTART.md); checksums in `data/bootstrap_manifest.json`.
 * **Data**: ERA5 pressure-level subsets in `data/cache/era5_{u,v,t,z}_2014030{7,8}.nc` (hourly 15-23 Z on 7 Mar and
   0-2 Z on 8 Mar, 27 levels 100-1000 hPa, 25N-50S, 55-125E) packed into one float32 cube
   `data/cache/era5_cube_f32.npz` (time 12 x level 27 x lat 245 x lon 137 x {u, v, T, z}; lat -46..15, lon 78..112,
-  0.25 deg; 174 MB). Build: `python scripts/fetch_era5_cube.py`.
+  0.25 deg; 174 MB). Build: `python scripts/bootstrap_data.py` (downloads the subsets from the public
+  NSF-NCAR mirror `nsf-ncar-era5.s3.amazonaws.com` by HTTP range requests: one global hour is one HDF5 chunk, so
+  ~3.0 GB are transferred for ~180 MB of subsets).
 * **Lookup**: quadrilinear (time, ln p, lat, lon), Numba. Verified identical (max |diff| ~1e-13) to
   `src/flight.Wind` (scipy RegularGridInterpolator in ln p): `tests/core/test_physics.py`.
 * **Outside the cube**: ISA temperature, zero wind, flag `ATM_OUTSIDE` (propagator flag `FLAG_ATM_OUTSIDE`).
@@ -31,6 +35,17 @@ within the night (negligible), no crustal anomalies.
 
 * **Speeds**: TAS = M a(T); CAS<->Mach by the subsonic compressible pitot formula (ISA pressure at the pressure
   altitude). MMO 0.87, VMO 330 KCAS, max operating altitude 43,100 ft (Boeing 777 limits; FCOM-level values).
+* **Where the tables come from on a fresh machine** (decision 2026-12-21): the Boeing-derived grids are **not** in
+  git (they are B. Ulich's transcriptions, partly of confidential FPPM pages; we do not redistribute the values).
+  `scripts/bootstrap_data.py` downloads the public workbook *9M-MRO Fuel Model V5.6* from a commit-pinned public
+  copy (`raw.githubusercontent.com/gmkf7vfyfb-web/flight-mh370-revisited/ea0d1ae/...`, the copy recorded in
+  `registry/access_log.md`; the repository's provenance records no URL for Ulich's own original posting), refuses it unless its SHA-256 is
+  `a45373a2...f75a3`, and extracts `data/cache/fuel/tables.json` locally with openpyxl (same procedure as
+  `experiments/E09_fuel_model/extract_tables.py`; the canonical SHA-256 of the extracted tables is checked against
+  `data/bootstrap_manifest.json`). Because a stable, checksum-verifiable public URL exists, no fitted coefficients
+  are committed either (option 2 of the decision, kept in reserve: commit only the derived log-polynomial
+  coefficients and envelope, and parametric LRC/holding-Mach fits). Risk: if that public copy disappears, a fresh
+  clone cannot build the fuel tables; the bootstrap then stops with a clear error, and option 2 would be needed.
 * **Fuel flow**: port of E09 `FuelModel` (Boeing-derived FPPM tables for 9M-MRO: LRC, M0.84 and holding grids;
   log-polynomial in weight/delta and Mach, ISA-deviation correction kT = 0.03 per K-equivalent as in E09).
   Total = 2 engines x table flow x (1 + PDA). **PDA** (performance degradation) nuisance: 1.5 % +- 1 % (E09/Boeing
@@ -65,12 +80,20 @@ After MEFE (tier >= 1), per-particle nuisance parameters:
 
 | family | description | parameters (prior) | sources |
 |---|---|---|---|
-| 0 uncontrolled | wings level for `eof_t_wl` (20-180 s), then a roll (left with p = 0.7) at `eof_roll_rate` (0.2-1.0 deg/s) up to `eof_bank_max` (35-70 deg); descent rate ramps from glide (L/D 17) to `eof_vs_max` (15,000-25,000 fpm) over `eof_vs_tau` (30-120 s) | as listed | SIR 2018 (Boeing sims: gentle left roll, end within ~10 NM), ATSB 2016 (BFO-consistent runs within 15 NM, some airborne 20 min), Holland 2017 (descent 3,900-14,800 fpm at 00:19:29 and 14,800-25,300 fpm at 00:19:37) |
+| 0 uncontrolled | wings level for `eof_t_wl` (default 40 s, prior 10-90 s), then a roll (left with p = 0.7) at `eof_roll_rate` (default 0.8, prior 0.5-1.5 deg/s) up to `eof_bank_max` (35-70 deg); descent rate ramps from glide (L/D 17) to `eof_vs_max` (15,000-25,000 fpm) over `eof_vs_tau` (30-120 s) | as listed | SIR 2018 (Boeing sims: gentle left roll, end within ~10 NM), ATSB 2016 (BFO-consistent runs within 15 NM, some airborne 20 min), Holland 2017 (descent 3,900-14,800 fpm at 00:19:29 and 14,800-25,300 fpm at 00:19:37) |
 | 1 controlled glide | wings level on heading at MEFE + `eof_glide_dpsi` (N(0, 30 deg)), CAS `eof_glide_kcas` (220-270 kt), descent TAS/L-D with L/D N(17, 1) in [15, 19] | as listed | ATSB 2015 (120 NM from FL350 two-engine-out glide; 90 NM OEI from FL290), ATSB 2017 (L/D ~17, 2.8 NM per 1000 ft) |
 
 Log-on delay (MEFE -> 00:19:29 log-on): U(100, 240) s (APU start ~1 min + SDU boot ~1-2 min 40 s; SIR 2018,
-ATSB 2015); APU endurance ~14 min (SIR 2018). Range after MEFE is therefore not a fixed number: family 0 gives a
-few to ~20 km, family 1 up to ~200 km from FL350. **Limitation**: no flight-dynamics model (phugoid, flaperon
+ATSB 2015); APU endurance ~14 min (SIR 2018). Range after MEFE is therefore not a fixed number. Family 0, measured
+with the propagator from FL360 at Mach 0.77 in the preset-B winds: the defaults (used by presets A-G, where the EOF
+parameters are not sampled) end 19.8 km (10.7 NM) from the MEFE point, 169 s after MEFE; the prior (preset H) gives
+7-36 km (3.7-19.7 NM, 2.5-97.5 %, median 22 km), 136-235 s. Targets: SIR 2018 s.1.6 (Boeing/MAS simulator, no
+intervention: end of flight 'within a 100 nm2 box that extended 10 nm beyond fuel exhaustion and 10 nm to the left')
+and ATSB 2015 (BEA upset cases: 'all the impact points occurred within 20 NM from the point at which the emergency
+began and, in the majority of cases, within 10 NM'); ATSB 2016 (runs consistent with the 00:19 BFOs impacted within
+15 NM of the arc; up to ~21 NM rearwards). Before 2026-12-21 the defaults gave 36.8 km (19.9 NM) and the prior a median
+of 42 km (61 % beyond 20 NM), which contradicted the 'few to ~20 km' stated here (found by E21); the defaults and
+prior were retuned to the envelope above (tests/core/test_eof.py). Family 1 reaches up to ~200 km from FL350. **Limitation**: no flight-dynamics model (phugoid, flaperon
 flutter, ditching attempt); the family is a parametrised envelope of the published simulation summaries, not a
 simulation.
 

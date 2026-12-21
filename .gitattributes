@@ -1,0 +1,4 @@
+# Windows launchers must have CRLF line endings (cmd.exe can misparse labels in LF-only batch files)
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.sh text eol=lf

@@ -74,8 +74,18 @@ class Bridge:
         return self.mode == 'fixture'
 
     def info(self) -> dict:
-        return {'mode': self.mode, 'store': self.store_path, 'message': self.message, 'fixture': self.fixture,
-                'fixture_path': self.fixture_path}
+        d = {'mode': self.mode, 'store': self.store_path, 'message': self.message, 'fixture': self.fixture,
+             'fixture_path': self.fixture_path}
+        if self.mode == 'engine':
+            try:
+                from mh370engine.bootstrap import engine_data_ready
+                ok, msg = engine_data_ready()
+            except Exception as e:  # never break /api/info
+                ok, msg = False, f'data check failed: {type(e).__name__}: {e}'
+            d['data_ready'] = ok
+            if not ok:
+                d['data_message'] = msg
+        return d
 
     def _need(self):
         if self.mode == 'unavailable' or self.store is None:
@@ -434,6 +444,12 @@ def make_bridge(store_path: str | None = None, fixture: str | None = None) -> Br
     except Exception as e:  # runtime not yet installed / import error
         return Bridge('unavailable', message=f'mh370engine.runtime not importable ({type(e).__name__}: {e})',
                       store_path=store_path)
+    try:  # the runtime imports without the numerical core; experiments need it (numba, scipy, ...)
+        import mh370engine.traj.propagator  # noqa: F401
+        import mh370engine.obs  # noqa: F401
+    except Exception as e:
+        return Bridge('unavailable', rt=rt, message=f'engine core not importable ({type(e).__name__}: {e}); run '
+                      f'"python -m pip install -r requirements.txt"', store_path=store_path)
     try:
         os.makedirs(os.path.dirname(store_path), exist_ok=True)
         store = Store(store_path)

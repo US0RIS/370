@@ -142,3 +142,63 @@ def test_dedup_merges_equivalent_paths():
     d = dedup(lat, lon, alt, np.array([0.1, 0.4, 0.3, 0.2]), threshold_m=1000.0)
     assert len(d['leaders']) == 2 and np.isclose(d['leader_weight'].sum(), 1.0)
     assert set(d['leaders']) == {1, 2}
+
+
+def test_stratified_smc_evidence_and_stratum_masses():
+    """stratify='lat_mode': one sub-population per leg0 lateral mode, combined through the per-stratum evidence.
+    The test double ignores the lateral mode, so every stratum has the same evidence and the stratum masses must equal
+    the prior mode probabilities (3:1); the combined logZ must match brute-force importance sampling."""
+    sp = space(t_end=3600.0, changes_per_hour=0.0, lateral_modes={'CTT': 3, 'CTH': 1},
+               start={'lat': 0.0, 'lon': 0.0, 'alt': 10000.0, 'trk': {'dist': 'uniform', 'lo': 150, 'hi': 210},
+                      'mass': 2e5, 'fuel': 4e4})
+    sp.speed_ranges['MACH'] = __import__('mh370engine.solver.dists', fromlist=['Uniform']).Uniform(0.74, 0.84)
+    obs = [fakes.pos_obs('A', 1800, -3.4, -0.3, 8000), fakes.pos_obs('B', 3600, -6.9, -0.7, 8000)]
+    pb = problem(sp, obs, substep=120.0, dt=300.0)
+    rng = np.random.default_rng(0)
+    p = sample_prior(sp, rng, 100000)
+    r = pb.evaluate(p, 3600.0, ['A', 'B'])
+    logZ_is = logsumexp(r.ll['A'] + r.ll['B']) - np.log(p.n)
+    zs, m_ctt = [], []
+    for seed in (1, 2):
+        smc = ArcBridgingSMC(pb, SMCConfig(n_particles=1600, n_mcmc=6, ess_target=0.7, stratify='lat_mode'), seed=seed)
+        assert smc.run() == 'completed'
+        zs.append(smc.logZ); st = smc.strata_summary(); m_ctt.append(st['CTT']['mass'])
+        assert set(st) == {'CTT', 'CTH'} and np.isclose(sum(v['mass'] for v in st.values()), 1.0)
+        assert np.all(smc.prog.leg0['lat_mode'][smc.S == 0] == smc.strata_codes[0])     # labels never change
+    assert abs(np.mean(zs) - logZ_is) < 0.6, (zs, logZ_is)
+    assert abs(np.mean(m_ctt) - 0.75) < 0.12, m_ctt
+
+
+def test_stratified_smc_checkpoint_roundtrip():
+    sp = space(t_end=3600.0, changes_per_hour=0.5, lateral_modes={'CTT': 1, 'CTH': 1})
+    obs = [fakes.pos_obs('A', 1800, -3.4, -0.3, 8000), fakes.pos_obs('B', 3600, -6.9, -0.7, 8000)]
+    pb = problem(sp, obs, substep=120.0, dt=300.0)
+    a = ArcBridgingSMC(pb, SMCConfig(n_particles=300, n_mcmc=2, stratify='lat_mode'), seed=4)
+    for _ in range(4): a.advance()
+    st = a.get_state()
+    b = ArcBridgingSMC(pb, SMCConfig(n_particles=300, n_mcmc=2, stratify='lat_mode'), seed=99)
+    b.load_state(st)
+    assert np.array_equal(a.S, b.S) and np.allclose(a.Wm, b.Wm) and np.allclose(a.logZm, b.logZm)
+    assert b.run() == 'completed' and np.isfinite(b.logZ) and set(b.strata_summary()) == {'CTT', 'CTH'}
+
+
+def test_guides_telescope_and_leave_evidence_unchanged():
+    """problem.guides (twisting potentials, used by fuel_lookahead) change the intermediate targets only: with an
+    arbitrary (even misleading) guide on stage 0, the final logZ must still match brute-force importance sampling."""
+    sp = space(t_end=3600.0, changes_per_hour=0.0,
+               start={'lat': 0.0, 'lon': 0.0, 'alt': 10000.0, 'trk': {'dist': 'uniform', 'lo': 150, 'hi': 210},
+                      'mass': 2e5, 'fuel': 4e4})
+    sp.speed_ranges['MACH'] = __import__('mh370engine.solver.dists', fromlist=['Uniform']).Uniform(0.74, 0.84)
+    obs = [fakes.pos_obs('A', 1800, -3.4, -0.3, 8000), fakes.pos_obs('B', 3600, -6.9, -0.7, 8000)]
+    pb = problem(sp, obs, substep=120.0, dt=300.0)
+    rng = np.random.default_rng(0)
+    p = sample_prior(sp, rng, 100000)
+    r = pb.evaluate(p, 3600.0, ['A', 'B'])
+    logZ_is = logsumexp(r.ll['A'] + r.ll['B']) - np.log(p.n)
+    zs = []
+    for seed in (1, 2, 3):
+        smc = ArcBridgingSMC(pb, SMCConfig(n_particles=1500, n_mcmc=8, ess_target=0.7), seed=seed)
+        pb.guides = {0: fakes.pos_obs('GUIDE', 1800, -3.0, -0.1, 30000)}      # off-centre on purpose
+        smc.run(); zs.append(smc.logZ)
+    pb.guides = {}
+    assert abs(np.mean(zs) - logZ_is) < 0.6, (zs, logZ_is)

@@ -25,7 +25,10 @@ The convolved field is cached (data/cache/coverage_engine_<hash>.npz).
 
 Likelihood for the impact point x (StateHistory at t_impact, else the last state; diag['impacted'] says which):
   probabilistic: logL = log(1 - POD * C_conv(x))          strict: logL = log(1 - C_conv(x)) (POD = 1)
-  HARD: accept if POD * C_conv(x) <= hard_threshold (default 0.5); z = POD*C/threshold * tol_sigma.
+  HARD: accept if POD * C_conv(x) <= hard_threshold (default 0.5); z = POD*C/threshold * tol_sigma outside the
+  excluded region and z = tol_sigma + 0.1 + d_edge/edge_km inside it (d_edge = km to the nearest non-excluded cell,
+  meta['edge_km'] default 1 km per unit of z), so the feasibility search sees a slope toward the edge instead of a
+  plateau. The accepted set is unchanged. diag['edge_km'] holds d_edge (0 outside).
   Outside the grid: C = 0 (not searched).
 Layers are independent observations (group 'coverage'); the product over layers is P(miss).
 """
@@ -169,6 +172,28 @@ def impact_point(hist: StateHistory):
     return lat, lon, imp
 
 
+_EDGE = {}
+
+
+def edge_distance_km(grid: CoverageGrid, key, pod, thr, lat, lon):
+    """km from (lat, lon) to the nearest grid cell where the layer does not exclude (POD*C_conv <= thr): exact
+    Euclidean distance transform on the 0.01 deg grid, with the lon spacing at the mean latitude of the excluded
+    cells (adequate for distances of tens of km; the search layers span ~-40..-25 deg). Moved from E21 e21lib."""
+    from scipy import ndimage as ndi
+    k = (id(grid), key, round(float(pod), 6), round(float(thr), 6))
+    if k not in _EDGE:
+        excl = (pod * grid.fields[key]) > thr
+        lat0 = float(np.mean(grid.lat[np.any(excl, axis=1)])) if excl.any() else -35.0
+        _EDGE[k] = ndi.distance_transform_edt(excl, sampling=(G * 111.195, G * 111.195 * np.cos(np.radians(lat0)))).astype(np.float32)
+    d = _EDGE[k]
+    lat = np.asarray(lat, float); lon = np.asarray(lon, float)
+    iy = np.floor((LAT1 - lat) / G).astype(np.int64); ix = np.floor((lon - LON0) / G).astype(np.int64)
+    ok = np.isfinite(lat) & np.isfinite(lon) & (iy >= 0) & (iy < d.shape[0]) & (ix >= 0) & (ix < d.shape[1])
+    out = np.zeros(lat.shape)
+    out[ok] = d[iy[ok], ix[ok]]
+    return out
+
+
 class CoverageModel:
     name = 'coverage'
 
@@ -194,7 +219,12 @@ class CoverageModel:
         ll = np.log(np.maximum(1.0 - pc, 1e-12))
         thr = float(m.get('hard_threshold', 0.5))
         z = pc / thr * obs.tol_sigma          # HARD accepts z <= tol_sigma  <=>  POD*C <= threshold
-        return finish(obs, ll, z, {'residual': pc, 'predicted': C, 'impacted': imp, 'lat': lat, 'lon': lon})
+        excl = pc > thr
+        dkm = np.zeros(n)
+        if np.any(excl):
+            dkm[excl] = edge_distance_km(grid, key, pod, thr, lat[excl], lon[excl])
+            z = np.where(excl, np.maximum(z, obs.tol_sigma + 0.1 + dkm / float(m.get('edge_km', 1.0))), z)
+        return finish(obs, ll, z, {'residual': pc, 'predicted': C, 'impacted': imp, 'lat': lat, 'lon': lon, 'edge_km': dkm})
 
 
     def coverage_gaps_geojson(self, obs: Observation, threshold: float = 0.5, max_features: int = 5000):

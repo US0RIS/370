@@ -31,10 +31,17 @@ Model family (per particle; `params.nuisance[...]`, arrays of shape (N,) or scal
   oei_fl         [FL]  single-engine drift-down level, default 290 [ATSB15 Table 1 'OEI altitude of FL290'].
   oei_vs         [m/s] drift-down rate magnitude, default 1.5 (300 ft/min): ASSUMPTION.
   eof_family     {0,1} 0 = uncontrolled (no inputs; spiral), 1 = controlled glide (pilot, wings level).
-  eof_t_wl       [s]   uncontrolled: time after MEFE before the roll-off starts. Prior U(20, 180): chosen so that,
-                       with the default spiral, impacts fall within ~10-20 NM of the MEFE point [SIR18, ATSB16].
+  eof_t_wl       [s]   uncontrolled: time after MEFE before the roll-off starts. Default 40, prior U(10, 90).
+                       With roll_rate (default 0.8, prior U(0.5, 1.5)) it sets the distance from the MEFE point to
+                       the impact: measured with the propagator (FL360, Mach 0.77, preset-B winds) the defaults give
+                       10.7 NM (19.8 km) in 169 s, and the prior gives 3.7 / 12.0 / 19.7 NM (2.5 / 50 / 97.5 %),
+                       136-235 s. Targets: [SIR18] end of flight within 10 NM beyond fuel exhaustion; [ATSB15] BEA
+                       upset cases all within 20 NM, most within 10 NM. (Until 2026-12-21 the defaults were 60 s /
+                       0.5 deg/s, giving 19.9 NM, and the prior U(20, 180) / U(0.2, 1.0) gave a median of 22.8 NM with
+                       61 % beyond 20 NM, outside the envelope this comment claimed; found by E21.)
   eof_roll_dir   {-1,+1} roll direction; prior P(left) = 0.7 (Boeing/MAS left roll [SIR18]; both seen [ATSB16]).
-  eof_roll_rate  [deg/s] bank build-up rate after t_wl, prior U(0.2, 1.0) (gentle roll [SIR18]).
+  eof_roll_rate  [deg/s] bank build-up rate after t_wl, default 0.8, prior U(0.5, 1.5) (gentle roll [SIR18]: 35 deg
+                       in 23-70 s).
   eof_bank_max   [deg] prior U(35, 70).
   eof_vs_max     [m/s] terminal descent-rate magnitude, prior U(15,000, 25,000) ft/min [HOL17, ATSB16].
   eof_vs_tau     [s]   time from roll-off start to vs_max (linear ramp), prior U(30, 120): reproduces the
@@ -47,8 +54,9 @@ Model family (per particle; `params.nuisance[...]`, arrays of shape (N,) or scal
                        [SIR18] ~120 s, [ATSB15] ~220 s -> default prior U(100, 240) s.
 
 What the model does NOT do: phugoid oscillations, structural failure, APU-powered control, engine relight, flaps.
-The uncontrolled-family priors are tuned to reproduce the published *envelopes* (10-21 NM), not individual
-simulator traces (which are not public). Test: tests/core/test_eof.py checks the impact-distance envelope.
+The uncontrolled-family priors are tuned to reproduce the published *envelopes* (within 10-20 NM of the MEFE point),
+not individual simulator traces (which are not public). Test: tests/core/test_eof.py checks the default point and the
+prior envelope with the real propagator.
 """
 from __future__ import annotations
 import numpy as np
@@ -56,7 +64,7 @@ import numpy as np
 from .geo import FPM
 
 DEFAULTS = dict(eof_imbalance=0.0, oei_ff_factor=1.0, oei_fl=290.0, oei_vs=1.5,
-                eof_family=0, eof_t_wl=60.0, eof_roll_dir=-1.0, eof_roll_rate=0.5, eof_bank_max=50.0,
+                eof_family=0, eof_t_wl=40.0, eof_roll_dir=-1.0, eof_roll_rate=0.8, eof_bank_max=50.0,
                 eof_vs_max=20000 * FPM, eof_vs_tau=60.0, eof_ld=17.0, eof_glide_kcas=245.0, eof_glide_dpsi=0.0,
                 logon_delay=120.0)
 
@@ -74,9 +82,9 @@ def sample_prior(n, rng=None, p_controlled=0.0, tier=2):
         oei_ff_factor=U(0.9, 1.1, n),
         oei_fl=np.full(n, 290.0), oei_vs=np.full(n, 1.5),
         eof_family=(rng.random(n) < p_controlled).astype(np.int64),
-        eof_t_wl=U(20.0, 180.0, n),
+        eof_t_wl=U(10.0, 90.0, n),
         eof_roll_dir=np.where(rng.random(n) < 0.7, -1.0, 1.0),
-        eof_roll_rate=U(0.2, 1.0, n), eof_bank_max=U(35.0, 70.0, n),
+        eof_roll_rate=U(0.5, 1.5, n), eof_bank_max=U(35.0, 70.0, n),
         eof_vs_max=U(15000.0, 25000.0, n) * FPM, eof_vs_tau=U(30.0, 120.0, n),
         eof_ld=ld, eof_glide_kcas=U(220.0, 270.0, n), eof_glide_dpsi=rng.normal(0.0, 30.0, n),
         logon_delay=U(*LOGON_DELAY_RANGE, n))

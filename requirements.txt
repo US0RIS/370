@@ -22,3 +22,24 @@ numpy>=1.26
 scipy>=1.11               # differential evolution, special functions, Poisson tables
 jsonschema>=4.20          # experiment-config validation (configs/experiments/schema.json)
 psutil>=5.9               # CPU/RAM monitoring and resource limits (optional: monitoring degrades gracefully)
+
+# --- core numerics + first-run data bootstrap (mh370engine/physics, traj, obs, evidence; scripts/bootstrap_data.py) ---
+# Audited from every import in mh370engine/ and scripts/ (2026-12-21). Python 3.11-3.13 (wheels for all of these
+# exist for Windows x64 and Linux x86_64).
+numba>=0.59               # propagator, ERA5 lookup, fuel model kernels (physics/*, traj/propagator.py)
+scipy>=1.11
+pandas>=2.1               # satcom ephemeris / AFC tables (obs/satcom.py)
+ppigrf>=1.0               # IGRF declination grid (physics/magvar.py; built once by the bootstrap)
+xarray>=2023.1            # ERA5 subsets -> cube (physics/atmosphere.build_cube, bootstrap; src/flight.py in tests)
+h5py>=3.9                 # reads the public ERA5 HDF5/netCDF4 files by HTTP range requests (bootstrap)
+h5netcdf>=1.2             # netCDF writer/reader backend for xarray (no netCDF4 C library needed)
+rasterio>=1.3             # rasterises the search-coverage polygons (obs/coverage.py; built once by the bootstrap)
+affine>=2.4               # (rasterio dependency, imported directly by obs/coverage.py)
+openpyxl>=3.1             # extracts the fuel-model grids from the public Ulich workbook (bootstrap; no macros run)
+# optional:
+#   cupy-cuda12x          GPU array backend (mh370engine/xp.py). The engine does NOT need it and runs on the CPU
+#                         without it; on an RTX 5080 (Blackwell) use a CuPy build for CUDA 12.8+:
+#                         python -m pip install cupy-cuda12x   (only if a benchmark shows a gain; see INSTALL.md)
+#   pyarrow               only to rebuild the evidence registry (python -m mh370engine.evidence.build_registry)
+#   skyfield              only for scripts/fetch_snpp_tle.py and src/data_io TLE helpers
+#   rasterio + pyproj     scripts/fetch_basemap.py rebuild of the bathymetry hillshade (pyproj is optional)

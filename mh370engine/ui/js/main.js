@@ -24,6 +24,10 @@ function renderRuntime(info) {
   chip.className = `chip ${rt.mode}`;
   chip.textContent = { engine: 'engine connected', unavailable: 'engine runtime unavailable', fixture: 'FIXTURE (dev only)' }[rt.mode] || rt.mode;
   chip.title = rt.message || '';
+  if (rt.mode === 'engine' && rt.data_ready === false) {
+    chip.textContent = 'engine: data missing'; chip.className = 'chip unavailable';
+    chip.title = rt.data_message || '';
+  }
   $('fixture-banner').hidden = !rt.fixture;
   const ul = $('evidence-legend');
   ul.innerHTML = EV_ORDER.map((c) => `<li title="${esc(info.evidence_classes[c] || '')}">${evidenceSwatch(c)}<span><b>${esc(EVIDENCE[c].label)}</b><small>${esc(EVIDENCE[c].short)}</small></span></li>`).join('');

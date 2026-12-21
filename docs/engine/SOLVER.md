@@ -61,7 +61,37 @@ Each stage runs these units of work, which are also the checkpoint units:
 3. **temper**: φ increments chosen by bisection so that the conditional ESS
    CESS = (Σ W_i w_i)² / Σ W_i w_i² ≥ `ess_target`·N (Zhou, Johansen & Aston 2016; correct for non-uniform W).
    Then W ← W·L^Δφ and logZ += log Σ W_i w_i. If ESS < `resample_threshold`·N, family-stratified resampling.
-   Always followed by `n_mcmc` MH moves under π_{s,φ}.
+   Always followed by `n_mcmc` MH moves under π_{s,φ}; with `n_mcmc_max` > `n_mcmc`, moves continue until the median
+   particle has made `min_moves` accepted moves (or `n_mcmc_max` moves were made).
+
+**Stratification by autopilot mode** (`stratify: lat_mode`, on in the presets since 2026-12-21). The population is
+split into one sub-population per leg0 lateral mode m (LNAV, CTT, CMT, CTH, CMH; N/K particles each, the mode label
+fixed and never redrawn). Each stratum runs the same stage/temper sequence with its own normalised weights and its
+own evidence estimate Ẑ_m (starting at the prior mode probability p(m)); resampling happens inside a stratum, the
+tempering increment is the largest one that keeps every live stratum's relative CESS ≥ `ess_target`, and the global
+weights are W_i = W_{m,i} Ẑ_m / Σ_m Ẑ_m, with Ẑ = Σ_m Ẑ_m (unbiased as a sum of unbiased estimates). Slots of a stratum
+that dies go to the live ones at the next resampling. Why: the modes are well-separated in parameter space (a
+CTT and a CMT path with the same parameter drift apart by the declination change), MCMC cannot switch between them,
+and in a single population whichever mode happened to be better placed after the middle arcs took all the mass
+("rich get richer" through resampling): replicas ended in different modes with almost disjoint family
+distributions. With strata, mass moves between modes only through the Ẑ_m estimates. `test_stratified_smc_*`
+check the combined evidence against brute force and the stratum masses against the prior when the likelihood
+ignores the mode. The per-stratum evidence is in `smc.strata` and in each stage record.
+
+**Fuel lookahead guide** (`fuel_lookahead: true`, on in the presets since 2026-12-21). The 00:19:29 log-on requires
+main-engine fuel exhaustion 100–240 s earlier, which depends on the fuel burned over the whole flight, but it only
+enters at the 00:19 stage. Without help the middle stages keep paths whose speed/altitude profile cannot reach 00:17
+with the fuel on board, and the 00:19 stage keeps a tiny, poorly explored fraction of them (replica-to-replica
+evidence differences of 2–15 nats arose at that one stage). The guide G_s(θ) = P(MEFE in the log-on window | state
+at the stage time) multiplies the intermediate target of every stage before the log-on stage
+(`obs.kinematic_models.LogonLookaheadModel`: fuel F and mass M at t_s, burn rate r over the last 30 min, fuel flow ∝
+mass, t̂ = t_s + (M/r)·ln(M/(M−F)), σ = √(10² + (κ·H_h·H)²) s with horizon H = t̂ − t_s and κ = `lookahead_kappa` = 0.02 per hour, matching the
+spread of actual/predicted measured on posterior paths: 2 % at 1–1.6 h, 5 % at 2.6 h, 8 % at 4.6 h, 10 % at 5.6 h;
+a constant 8 % made the guide loose at 1 h and then nearly exact at 00:11, which moved the bottleneck to that stage). Stage s carries G_s; the next stage's tempered
+increment divides it out (`mcmc.Target`: G_{s−1} sits in "done" and is subtracted from "cur"), and the log-on and
+final stages carry none, so the final target and Ẑ are exactly those without the guide; G only redistributes
+particles earlier (twisted SMC). `test_guides_telescope_and_leave_evidence_unchanged` checks Ẑ against brute force
+with a deliberately misplaced guide.
 
 **Evidence**: Ẑ = Π (normalised incremental weights) is unbiased for Z, so log Ẑ is slightly biased low. Poor mixing
 makes it low and variable. The tests check it against brute-force prior importance sampling, both unguided and
@@ -85,7 +115,17 @@ Target per particle: log p(θ) + β·[Σ_done l + φ Σ_cur l] + log 1[hard ∧ 
   toward 0.3 acceptance). Circular variables wrap, which keeps the proposal symmetric. An event-time step that would
   leave the window or reorder events is rejected, so the 1/k event-selection probability is the same in both
   directions.
-* `redraw`: an independent prior redraw of one component: the leg0 lateral mode (the **mode-switch** move), the leg0
+* `rw_pop` (SMC only, on by default: `pop_move`): a population-adapted Gaussian random walk. Particles are grouped
+  by discrete structure (lateral and speed mode, turn direction, number/types/modes of in-window events); within a
+  group every continuous coordinate (start, leg0, in-window event times and values, nuisances) moves jointly,
+  x′ = x + s·L_g·ε, where L_g is the Cholesky factor of the group's weighted population covariance (angles unwrapped
+  about the circular mean, plus a diagonal floor of 10⁻³ prior scales) and s = 2.38/√d·(adaptive factor, target
+  acceptance 0.25). The covariance is fixed during a sweep and the move never changes the structure, so the proposal
+  is symmetric (ratio π′/π); event times that would leave the window or reorder are rejected. Groups with fewer than
+  max(20, 2d+2) particles are not moved by it. It follows the correlated ridge of the posterior (start position,
+  speed, fuel and turn times trade off along the arcs), which the block random walks cross only in tiny steps.
+  `test_population_random_walk_leaves_prior_invariant` checks invariance.
+* `redraw`: an independent prior redraw of one component (the leg0 lateral mode is not redrawn when stratified): the leg0 lateral mode (the **mode-switch** move), the leg0
   speed mode and parameter, all values of one in-window event, or a Bernoulli nuisance. With q = prior, the ratio is
   the likelihood ratio alone.
 * `bd` (reversible jump, Green 1995): birth of an event at u ~ U(0, W) with type and values from the prior, and death
@@ -157,9 +197,55 @@ order of weight; leaders keep their members' summed weight. This collapses diffe
 * **Ranking** (`ranking.py`): Pareto fronts over fit (χ²), complexity, physical plausibility (a heuristic envelope
   score, not a probability), posterior (SMC/PT only) and unsearched probability (assumes the coverage model's PROB
   log-likelihood is log P(not detected)). Each criterion stays separate and is explained, with no weighted sum.
+  *fit* = Σ z² over the PROB observations whose log-likelihood is Gaussian in their standardised residual
+  (ll = c − z²/2 across the candidates: BTO, BFO, radar; listed in `fit_observations`). Observations whose z is a
+  HARD-rule scale rather than a residual (VIIRS mixture, log-on delay box, coverage) are listed in `fit_excluded`;
+  their information is in *posterior* and *unsearched*. (Fix 2026-12-21: before, every PROB observation entered
+  with z², so in preset B the log-on's HARD-only "airborne at 00:19:29" condition made z = ∞ for every candidate
+  that impacts before the log-on (fit = Infinity), and a VIIRS miss, which the B mixture explains as "not MH370",
+  added z² ≈ 3000.) A candidate whose fit is still infinite names the responsible observations in
+  `fit_infinite_terms`.
+  Log-on and impact (fixed 2026-12-21): the log-on observation now requires "still airborne at 00:19:29" in every
+  mode, as a graded term: PROB adds log Φ((t_impact − t_logon)/edge_sigma) and z ≥ tol + 0.1 + (t_logon −
+  t_impact)/edge_sigma after an early impact (HARD rejects; the PROB-mode feasibility/contradiction searches see the
+  same rule; E21 found they accepted paths impacting 45–75 s before the log-on). Before, the condition was HARD-only,
+  and on preset B (2000 particles, 2 replicas) 52–69 % of the posterior mass impacted before 00:19:29.
 * **Diagnostics** (`diagnostics.py`): per-stage ESS, tempering steps and acceptance; dead and alive families;
   weighted parameter coverage; **replica agreement** (sd of logZ, total-variation distance between family
-  distributions, end-quantile spread; `converged` := sd(logZ) < 1 and TV < 0.2).
+  distributions, end-quantile spread; `converged` := sd(logZ) < 1 and TV < 0.2). Since 2026-12-21 also
+  `end_band_tv_max` (TV between replicas of the posterior mass in 1° end-latitude bands, from all weighted particles)
+  with `resting_point_converged` := sd(logZ) < 1 and end_band_tv_max < 0.2, and `strata_tv_max` (TV of the
+  autopilot-mode masses). `converged` is about the structure (mode labels and event counts); `resting_point_converged`
+  is about where the paths end. They can disagree, and a run can be quoted for the resting point only when the second
+  holds.
+
+### Replica agreement on preset B, measured 2026-12-21 (4-core VM; 2 replicas per row; SMC + ranking + diagnostics)
+
+All rows use the current observation models (log-on requires "airborne at 00:19:29" in every mode; EOF defaults
+retuned) except the first. "family TV" is the documented `converged` criterion (structural families: mode sequence,
+event count, turn sign); "end-band TV" is the TV of the 1° end-latitude band masses; both need < 0.2.
+
+| configuration | particles | sd(logZ) | family TV | end-band TV | wall (2 replicas in parallel) |
+|---|---|---|---|---|---|
+| before (old log-on model, old sampler, n_mcmc 4) | 2000 | 1.12 | 0.79 | n/a | ~8-16 min (machine loaded) |
+| old sampler, n_mcmc 4 | 2000 | 1.99 | 0.97 | 0.95 | 3.3 min |
+| + rw_pop | 2000 | 0.25 | 0.98 | 0.73 | 2.9 min |
+| + rw_pop, adaptive moves | 2000 | 1.68 | 0.92 | 0.88 | 5.0 min |
+| + rw_pop, n_mcmc 6 | 4000 | 1.87 | 0.93 | 0.96 | 7.4 min |
+| + stratified | 2000 | 1.04 | 0.85 | 0.36 | 4.0 min |
+| + stratified, ess_target 0.8, adaptive moves | 2000 | 0.12 | 0.88 | 0.09 | 10.4 min |
+| same | 4000 | 0.13 | 0.99 | 0.37 | 18.1 min |
+| same + EOF parameters sampled | 2000 | 1.36 | 0.51 | 0.31 | 11 min |
+| same + fuel lookahead (constant 8 %) | 2000 | 0.51 | 0.70 | 0.42 | 11 min |
+| same + fuel lookahead (2 %/h, **preset default**) | 2000 | 0.92 | 0.39 | 0.20 | 10.3 min |
+| same, preset default | 4000 | 0.66 | 0.53 | 0.41 | 20 min |
+
+Result: the log-evidence now agrees (sd 0.1-0.9 instead of 1-2), but **the replicas still do not meet the documented
+threshold**: they split the posterior mass differently between autopilot modes (CTT/CMT/CTH/CMH/LNAV have evidences
+within ~1-3 nats of each other, and each stratum's evidence estimate still carries an error of 0.2-3 nats), and in
+some runs between the -33..-37 and -25..-28 end regions. Do not quote posterior masses of families or end regions
+from a single run; run >= 3 replicas and read `replica_agreement`. The remaining error is concentrated in the last
+two arcs (00:11 and 00:19 stages), where the fuel/log-on timing selects a small part of the earlier posterior.
 
 ## 9. Diagnostics to read before quoting a result
 
@@ -177,5 +263,8 @@ activity. A posterior statement needs `smc.status == completed`, agreeing replic
 * Restarting a step resumes from its last checkpoint. Feasibility, contradiction and MITM-backward checkpoint only
   at step or sub-step boundaries.
 * WPT/HOLD lateral modes are not sampled (they need waypoint tables in the prior).
+* **Replica agreement is not reached on preset B** at 2000-4000 particles (see the table above section 9):
+  sd(logZ) < 1 holds, family TV is 0.4-0.5 and end-band TV 0.2-0.4. Posterior masses of autopilot modes and of
+  distinct end regions are therefore not reliable at the default settings.
 * The kinematic backward fallback is tier 0. Backward results are proposals unless re-verified forwards (MITM does
   this).

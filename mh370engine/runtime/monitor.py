@@ -13,7 +13,9 @@ def gpu_sample():
     if not exe: return {}
     try:
         out = subprocess.run([exe, '--query-gpu=utilization.gpu,memory.used', '--format=csv,noheader,nounits'],
-                             capture_output=True, text=True, timeout=5).stdout.strip().splitlines()
+                             capture_output=True, text=True, timeout=5,
+                             # Windows: workers are detached, so a console child would flash a window every sample
+                             creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0)).stdout.strip().splitlines()
         if not out: return {}
         u, m = out[0].split(',')
         return {'gpu_util': float(u), 'gpu_mem_mb': float(m)}
@@ -39,6 +41,13 @@ def set_limits(threads=None, nice=None):
     if threads:
         for k in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMBA_NUM_THREADS'):
             os.environ[k] = str(int(threads))
+        import sys
+        if 'numba' in sys.modules:      # already imported (e.g. a foreground run): the env var is too late
+            try:
+                nb = sys.modules['numba']
+                nb.set_num_threads(max(1, min(int(threads), nb.config.NUMBA_NUM_THREADS)))
+            except Exception:
+                pass
     if nice is not None and psutil is not None:
         try:
             p = psutil.Process()

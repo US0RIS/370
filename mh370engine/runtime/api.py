@@ -8,8 +8,9 @@ from .store import Store
 from .config import load_config, validate_config, config_schema, list_presets, deep_merge
 from ..api import ConstraintMode
 
-DEFAULT_STORE = 'runs/mh370.sqlite'
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# the workspace store the UI server reads (mh370engine/server/bridge.py), independent of the caller's cwd
+DEFAULT_STORE = os.path.join(ROOT, 'runs', 'mh370.sqlite')
 
 
 def _store(store):
@@ -82,8 +83,37 @@ def pid_alive(pid) -> bool:
         return False
 
 
+class DataMissing(RuntimeError):
+    """The default (real-data) core needs caches that are not built yet (see mh370engine/bootstrap.py)."""
+
+
+def uses_real_core(cfg: dict) -> bool:
+    """True if the config runs the real propagator / observation models / evidence registry (no test factories)."""
+    m = cfg.get('model') or {}
+    return not ((m.get('propagator') or {}).get('factory') or (m.get('observation_models') or {}).get('factory')
+                or m.get('observations_inline') is not None)
+
+
+def check_engine_data(cfg: dict):
+    """Raise DataMissing with instructions if a real-data config cannot run because caches are missing."""
+    if not uses_real_core(cfg):
+        return
+    # find_spec, not import: importing numba here would fix its thread count before the worker applies
+    # resources.threads_per_worker (foreground runs execute in this process)
+    import importlib.util
+    lack = [m for m in ('numba', 'scipy', 'pandas', 'yaml') if importlib.util.find_spec(m) is None]
+    if lack:
+        raise DataMissing(f'engine core cannot run: missing Python packages {lack}. Install the requirements: '
+                          f'"python -m pip install -r requirements.txt".')
+    from ..bootstrap import engine_data_ready
+    ok, msg = engine_data_ready()
+    if not ok:
+        raise DataMissing(msg)
+
+
 def launch(cfg_or_path, store=None, detach=True, workers=None) -> list[str]:
     cfg = load_config(cfg_or_path)
+    check_engine_data(cfg)
     S = _store(store or cfg.get('store'))
     eid = S.create_experiment(cfg['name'], cfg.get('preset'), yaml.safe_dump(cfg, sort_keys=False))
     rids = []

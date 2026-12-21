@@ -22,22 +22,38 @@ def smc_diagnostics(summary: dict) -> dict:
 
 
 def _tv(p: dict, q: dict) -> float:
+    # normalise first: the structural-family masses passed in can sum to more than 1 (a family keeps the mass it
+    # had when last seen), which gave TV distances > 1
+    sp, sq = sum(p.values()) or 1.0, sum(q.values()) or 1.0
     keys = set(p) | set(q)
-    return 0.5 * sum(abs(p.get(k, 0.0) - q.get(k, 0.0)) for k in keys)
+    return 0.5 * sum(abs(p.get(k, 0.0) / sp - q.get(k, 0.0) / sq) for k in keys)
 
 
 def replica_agreement(replicas: list[dict]) -> dict:
-    """replicas: list of dicts with 'logZ', 'family_mass' {name: mass}, 'end_lat_q' [q2.5, q50, q97.5], 'end_lon_q'."""
+    """replicas: list of dicts with 'logZ', 'family_mass' {name: mass}, 'end_lat_q' [q2.5, q50, q97.5], 'end_lon_q', and
+    optionally 'end_band_mass' {1-deg end-latitude band: mass} and 'strata_mass' {leg0 lateral mode: mass}.
+    Two verdicts: `converged` (structure: logZ and the structural-family distribution, which includes the
+    autopilot-mode labels and event counts) and `resting_point_converged` (logZ and the distribution of the end point
+    over 1-deg latitude bands, i.e. the answer to 'where does it end'). They can differ: replicas can agree on where the
+    aircraft ends while splitting the mass differently between autopilot modes that predict the same end points."""
     if len(replicas) < 2: return {'n': len(replicas), 'note': 'need >= 2 replicas'}
     lz = np.array([r['logZ'] for r in replicas])
-    tv = [_tv(replicas[i]['family_mass'], replicas[j]['family_mass']) for i in range(len(replicas)) for j in range(i + 1, len(replicas))]
+    pairs = [(i, j) for i in range(len(replicas)) for j in range(i + 1, len(replicas))]
+    tv = [_tv(replicas[i]['family_mass'], replicas[j]['family_mass']) for i, j in pairs]
     out = {'n': len(replicas), 'logZ_mean': float(lz.mean()), 'logZ_sd': float(lz.std(ddof=1)), 'family_tv_max': float(max(tv)),
            'family_tv_mean': float(np.mean(tv))}
     for k in ('end_lat_q', 'end_lon_q'):
         if all(k in r for r in replicas):
             a = np.array([r[k] for r in replicas]); out[k + '_spread'] = (a.max(0) - a.min(0)).tolist()
+    if all(r.get('end_band_mass') for r in replicas):
+        out['end_band_tv_max'] = float(max(_tv(replicas[i]['end_band_mass'], replicas[j]['end_band_mass']) for i, j in pairs))
+    if all(r.get('strata_mass') for r in replicas):
+        out['strata_tv_max'] = float(max(_tv(replicas[i]['strata_mass'], replicas[j]['strata_mass']) for i, j in pairs))
     out['converged'] = bool(out['logZ_sd'] < 1.0 and out['family_tv_max'] < 0.2)
-    out['criteria'] = 'converged := sd(logZ) < 1 and max pairwise family TV distance < 0.2'
+    if 'end_band_tv_max' in out:
+        out['resting_point_converged'] = bool(out['logZ_sd'] < 1.0 and out['end_band_tv_max'] < 0.2)
+    out['criteria'] = ('converged := sd(logZ) < 1 and max pairwise structural-family TV < 0.2; '
+                       'resting_point_converged := sd(logZ) < 1 and max pairwise TV of the 1-deg end-latitude band masses < 0.2')
     return out
 
 

@@ -1,0 +1,174 @@
+{
+ "note": "Expected checksums for scripts/bootstrap_data.py. Exact SHA-256 for downloaded/copied data (ERA5 data arrays, cube data array, workbook file, canonical fuel-table JSON); fingerprints with tolerances for locally computed grids (IGRF, coverage).",
+ "era5_nc": {
+  "u_20140307": {
+   "sha256": "35702fd4e297826b3cb5900ea52be9800a62a6abd80c33cc8224ef72678bc6a1",
+   "shape": [
+    9,
+    27,
+    301,
+    281
+   ],
+   "approx_download_mb": 588
+  },
+  "u_20140308": {
+   "sha256": "1abb848c8f50114737fe8eee271914004bba63d587cab460b5e50e554fc2e398",
+   "shape": [
+    3,
+    27,
+    301,
+    281
+   ],
+   "approx_download_mb": 195
+  },
+  "v_20140307": {
+   "sha256": "3c688b8768386fd6e0cba23f45c9f5a634e49d4c4b16cc2cc2c502313d47fe25",
+   "shape": [
+    9,
+    27,
+    301,
+    281
+   ],
+   "approx_download_mb": 627
+  },
+  "v_20140308": {
+   "sha256": "a5e16689e90704fde42e974f5853633d336782228b63a4e7fa1a4bfba7c6c63c",
+   "shape": [
+    3,
+    27,
+    301,
+    281
+   ],
+   "approx_download_mb": 210
+  },
+  "t_20140307": {
+   "sha256": "1f03be73e86e8279ac9c164a885fff992bbb72dfb0a912f37eadffa05f6b55ab",
+   "shape": [
+    9,
+    27,
+    301,
+    281
+   ],
+   "approx_download_mb": 483
+  },
+  "t_20140308": {
+   "sha256": "b579c1b3dd5c7a2bef7194e18cc48b0d8b08cfdd6f9fef181c44d1d45cc899fe",
+   "shape": [
+    3,
+    27,
+    301,
+    281
+   ],
+   "approx_download_mb": 160
+  },
+  "z_20140307": {
+   "sha256": "9fa01b64038061457ff430ba664c00a5ecb14697a5ff20cb13b10758c5c20d95",
+   "shape": [
+    9,
+    27,
+    301,
+    281
+   ],
+   "approx_download_mb": 410
+  },
+  "z_20140308": {
+   "sha256": "26400da981ad7f184085e53333eec129bf18d7d90ad7aea4db1a1ab42c3942bf",
+   "shape": [
+    3,
+    27,
+    301,
+    281
+   ],
+   "approx_download_mb": 136
+  }
+ },
+ "era5_cube": {
+  "sha256": "c3e4894296822e2a5ab258cef07871d6f1c0043b611bb3e6eeb80a752cb40aa4",
+  "shape": [
+   12,
+   27,
+   245,
+   137,
+   4
+  ]
+ },
+ "igrf": {
+  "shape": [
+   91,
+   81
+  ],
+  "mean": -14.775063090428155,
+  "min": -75.15477459180605,
+  "max": 4.164862582588216,
+  "probe": [
+   -55.184889247175335,
+   -5.758209710726338,
+   -0.23017913414631494,
+   -2.8527487145438224
+  ]
+ },
+ "fuel": {
+  "url": "https://raw.githubusercontent.com/gmkf7vfyfb-web/flight-mh370-revisited/ea0d1ae/Archive%20Sep%2029%20loose%20files/downloads/MH370/9M-MRO%20Fuel%20Model%20V5.X.xlsm",
+  "workbook_sha256": "a45373a2c1a66e920510145a45bfd576a316deced64dde472f8fbb86971f75a3",
+  "workbook_bytes": 2376741,
+  "tables_sha256": "4b635490e40ad1676c932e1576b28a858a960e65134585458ef40a409050c45b"
+ },
+ "coverage": {
+  "p2": {
+   "shape": [
+    2700,
+    3200
+   ],
+   "sum": 124112.75001922311,
+   "max": 1.0
+  },
+  "bf14": {
+   "shape": [
+    2700,
+    3200
+   ],
+   "sum": 669.9999993637189,
+   "max": 1.0
+  },
+  "oi18": {
+   "shape": [
+    2700,
+    3200
+   ],
+   "sum": 98676.25003061375,
+   "max": 1.0
+  },
+  "oi18u": {
+   "shape": [
+    2700,
+    3200
+   ],
+   "sum": 2881.500002411092,
+   "max": 1.0
+  },
+  "oi18c": {
+   "shape": [
+    2700,
+    3200
+   ],
+   "sum": 140742.7500491366,
+   "max": 1.0
+  },
+  "oi25": {
+   "shape": [
+    2700,
+    3200
+   ],
+   "sum": 7441.499994082375,
+   "max": 0.9990205764770508
+  },
+  "oi26": {
+   "shape": [
+    2700,
+    3200
+   ],
+   "sum": 1016.2499996785217,
+   "max": 1.0
+  }
+ }
+}

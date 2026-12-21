@@ -48,6 +48,12 @@ class SMCConfig:
     max_evals: float = float('inf')   # particle propagations budget
     max_wall_s: float = float('inf')
     move_probs: dict = field(default_factory=dict)
+    pop_move: bool = True             # population-covariance random walk (mcmc 'rw_pop')
+    n_mcmc_max: int = 0               # > n_mcmc: keep moving until min_moves accepted moves per particle (adaptive)
+    min_moves: float = 0.0            # accepted moves each particle should have made (median) before stopping
+    stratify: str = 'none'            # 'lat_mode': one independent sub-population per leg0 lateral mode (see below)
+    fuel_lookahead: bool = False      # guide the middle stages with P(MEFE in the log-on window | state) (see below)
+    lookahead_kappa: float = 0.02     # fractional sd of the predicted MEFE time per hour of horizon
 
     @classmethod
     def from_dict(cls, d):
@@ -83,7 +89,7 @@ class ArcBridgingSMC:
     def __init__(self, problem, cfg: SMCConfig, seed: int = 0, rng=None, log=None):
         self.pb = problem; self.cfg = cfg
         self.rng = rng if rng is not None else np.random.default_rng(seed)
-        self.kernel = Kernel(problem.space, cfg.move_probs)
+        self.kernel = Kernel(problem.space, cfg.move_probs, population=cfg.pop_move)
         self.log = log or (lambda *a, **k: None)
         self.stage = 0; self.phase = 'init'; self.phi = 0.0
         self.prog: Program | None = None; self.W = None; self.logZ = 0.0
@@ -95,6 +101,35 @@ class ArcBridgingSMC:
         self.relax = None                     # current tolerance multiplier during hard-constraint annealing
         self.events: list[dict] = []          # emitted since last drain
         self._acc = []
+        self.S = None; self.Wm = None; self.logZm = None; self.strata_codes = None    # stratification (cfg.stratify)
+        if cfg.stratify not in ('none', None, 'lat_mode'):
+            raise ValueError(f"smc.stratify must be 'none' or 'lat_mode', not {cfg.stratify!r}")
+        self.kernel.fix_lat_mode = cfg.stratify == 'lat_mode'
+        self._install_guides()
+
+    def _install_guides(self):
+        """fuel_lookahead: one guide observation per stage before the end-of-flight log-on stage (see
+        obs.kinematic_models.LogonLookaheadModel). Guides change only the intermediate targets (Target telescopes them),
+        never the final target or Z."""
+        pb = self.pb
+        if not self.cfg.fuel_lookahead:
+            if getattr(pb, 'guides', None): pb.guides = {}
+            return
+        from dataclasses import replace as _replace
+        from ..api import ConstraintMode
+        from ..obs.kinematic_models import LogonLookaheadModel
+        lg = [o for st in pb.stages for o in st.prob + st.hard if o.model == 'logon' and (o.meta or {}).get('type', 'eof_logon') == 'eof_logon']
+        if not lg or pb.space.direction != 1:
+            pb.guides = {}; return
+        o = lg[0]
+        s_log = next(i for i, st in enumerate(pb.stages) if o in st.prob + st.hard)
+        pb.models.setdefault('logon_lookahead', LogonLookaheadModel())
+        m = o.meta or {}
+        meta = {'t_logon': float(o.t), 'delay_range_s': tuple(m.get('delay_range_s', (100.0, 240.0))),
+                'edge_sigma_s': float(m.get('edge_sigma_s', 10.0)), 'kappa': float(self.cfg.lookahead_kappa)}
+        pb.guides = {i: _replace(o, id=f'GUIDE-{o.id}-s{i}', kind='guide', t=float(pb.stages[i].t), model='logon_lookahead',
+                                 mode=ConstraintMode.PROB, meta=dict(meta), group=None, depends_on=[o.id])
+                     for i in range(s_log)}
 
     # ------------------------------------------------------------------------------------------- state
     def get_state(self) -> dict:
@@ -103,6 +138,9 @@ class ArcBridgingSMC:
                     families=self.families, n_temper=self.n_temper, wall=self.wall, status=self.status, relax=self.relax,
                     fail_info=self.fail_info, kernel=self.kernel.state(), n_evals=self.pb.n_evals,
                     rng=self.rng.bit_generator.state, cfg=asdict(self.cfg))
+        if self.S is not None:
+            arr = {**arr, 'S': self.S, 'Wm': self.Wm}
+            meta.update(logZm=[float(x) for x in self.logZm], strata_codes=[int(c) for c in self.strata_codes])
         return {'arrays': {**arr, **({'W': self.W} if self.W is not None else {})}, 'meta': meta}
 
     def load_state(self, st: dict):
@@ -115,6 +153,9 @@ class ArcBridgingSMC:
         self.rng.bit_generator.state = m['rng']
         if 'p_ev_tau' in a:
             self.prog = Program.from_arrays(a, 'p_'); self.W = np.asarray(a['W'])
+            if 'S' in a:
+                self.S = np.asarray(a['S']); self.Wm = np.asarray(a['Wm'])
+                self.logZm = np.asarray(m['logZm'], float); self.strata_codes = np.asarray(m['strata_codes'])
             if self.phase == 'temper':
                 self._refresh()
         self.t_stage0 = time.time()
@@ -138,13 +179,89 @@ class ArcBridgingSMC:
 
     def ess(self): return ess_of(self.W)
 
+    # ---- stratification: K independent sub-populations (one per leg0 lateral mode), each with its own normalised
+    # weights Wm and evidence Z_m (log p(m) included); global weights W_i = Wm_i Z_{S_i} / sum_m Z_m. Mass moves
+    # between strata only through the Z_m estimates, never through resampling noise.
+    def _strata_init(self):
+        sp = self.pb.space
+        codes = np.array([c for c in sp.lateral.codes if sp.lateral.p[c] > 0])
+        K = len(codes); cnt = np.full(K, self.N // K); cnt[: self.N % K] += 1
+        self.S = np.repeat(np.arange(K), cnt); self.strata_codes = codes
+        self.prog.leg0['lat_mode'] = codes[self.S].astype(self.prog.leg0['lat_mode'].dtype)
+        p = sp.lateral.p[codes] / np.sum(sp.lateral.p[codes])
+        self.logZm = np.log(p); self.Wm = 1.0 / cnt[self.S]
+        self._sync()
+
+    def _sync(self):
+        ok = np.isfinite(self.logZm)
+        mx = np.max(self.logZm[ok]) if ok.any() else 0.0
+        self.logZ = float(mx + math.log(np.sum(np.exp(self.logZm[ok] - mx)))) if ok.any() else -np.inf
+        f = np.where(ok, np.exp(np.where(ok, self.logZm, 0.0) - self.logZ), 0.0)
+        self.W = self.Wm * f[self.S]
+
+    def _reweight_log(self, lw):
+        """W *= exp(lw) (lw may be -inf); logZ (and logZ_m) += log of the weighted mean. Returns False if all die."""
+        lw = np.asarray(lw, float)
+        if self.S is None:
+            ok = np.isfinite(lw) & (self.W > 0)
+            if not ok.any(): return False
+            mx = float(np.max(lw[ok])); w = np.exp(np.where(ok, lw - mx, -np.inf))
+            a = float(np.sum(self.W * w))
+            if not a > 0: return False
+            self.logZ += math.log(a / self.W.sum()) + mx; self.W = self.W * w / a
+            return True
+        for m in range(len(self.strata_codes)):
+            r = self.S == m
+            ok = r & np.isfinite(lw) & (self.Wm > 0)
+            if not ok.any() or not np.isfinite(self.logZm[m]):
+                self.logZm[m] = -np.inf; self.Wm[r] = 0.0; continue
+            mx = float(np.max(lw[ok])); w = np.exp(np.where(ok, lw - mx, -np.inf))
+            a = float(np.sum(self.Wm[r] * w[r]))
+            if not a > 0:
+                self.logZm[m] = -np.inf; self.Wm[r] = 0.0; continue
+            self.logZm[m] += math.log(a / self.Wm[r].sum()) + mx; self.Wm[r] = self.Wm[r] * w[r] / a
+        if not np.any(np.isfinite(self.logZm)): return False
+        self._sync()
+        return True
+
+    def _reweight(self, w):
+        w = np.asarray(w, float)
+        with np.errstate(divide='ignore'):
+            return self._reweight_log(np.log(w))
+
+    def _needs_resample(self):
+        if self.S is None: return self.ess() < self.cfg.resample_threshold * self.N
+        for m in range(len(self.strata_codes)):
+            r = self.S == m
+            if np.isfinite(self.logZm[m]) and self.Wm[r].sum() > 0 and ess_of(self.Wm[r]) < self.cfg.resample_threshold * r.sum():
+                return True
+        return False
+
     def _resample(self):
         st = self.pb.stages[self.stage]
         codes, _ = family_codes(self.prog, self.parts['feat'], st.tau, self.cfg.lat_band, self.cfg.turn_deadband)
-        alive = self.W > 0
-        idx, neww, alloc = family_stratified(self.rng, np.where(alive, self.W, 0.0), codes, self.N,
-                                             self.cfg.min_quota, self.cfg.quota_frac, self.cfg.mass_floor)
-        self.prog = self.prog.take(idx); self.W = neww
+        if self.S is None:
+            alive = self.W > 0
+            idx, neww, alloc = family_stratified(self.rng, np.where(alive, self.W, 0.0), codes, self.N,
+                                                 self.cfg.min_quota, self.cfg.quota_frac, self.cfg.mass_floor)
+            self.prog = self.prog.take(idx); self.W = neww
+        else:
+            K = len(self.strata_codes)
+            alive = np.array([np.isfinite(self.logZm[m]) and self.Wm[self.S == m].sum() > 0 for m in range(K)])
+            cnt = np.array([np.sum(self.S == m) for m in range(K)])
+            if (~alive).any() and alive.any():        # slots of dead strata go to the live ones
+                free = int(cnt[~alive].sum()); cnt[~alive] = 0
+                live = np.flatnonzero(alive); add = np.full(len(live), free // len(live)); add[: free % len(live)] += 1
+                cnt[live] += add
+            idx, S, Wm, alloc = [], [], [], {}
+            for m in np.flatnonzero(alive):
+                rows = np.flatnonzero(self.S == m)
+                i_m, w_m, a_m = family_stratified(self.rng, self.Wm[rows], codes[rows], int(cnt[m]),
+                                                  self.cfg.min_quota, self.cfg.quota_frac, self.cfg.mass_floor)
+                idx.append(rows[i_m]); S.append(np.full(len(i_m), m)); Wm.append(w_m / w_m.sum())
+                for k, v in a_m.items(): alloc[k] = alloc.get(k, 0) + v
+            idx = np.concatenate(idx); self.S = np.concatenate(S); self.Wm = np.concatenate(Wm)
+            self.prog = self.prog.take(idx); self._sync()
         self.lt = self.lt[idx]
         self.parts = {'lp': self.parts['lp'][idx], 'ok': self.parts['ok'][idx], 'll_done': self.parts['ll_done'][idx],
                       'll_cur': self.parts['ll_cur'][idx], 'feat': {k: v[idx] for k, v in self.parts['feat'].items()},
@@ -154,10 +271,21 @@ class ArcBridgingSMC:
     def _move(self, n):
         t = self._target()
         acc = []
-        for _ in range(n):
+        if self.cfg.pop_move:
+            self.kernel.set_population(self.prog, self.W if self.S is None else self.Wm, t.tau)
+        nmax = max(n, int(self.cfg.n_mcmc_max or 0))
+        moved = np.zeros(self.N)
+        i = 0
+        while i < nmax:
+            lt0 = self.lt.copy()
             self.prog, self.lt, self.parts, mv, a = self.kernel.step(self.prog, self.lt, self.parts, t, self.rng)
             if a == a: acc.append(a)
+            moved += (self.lt != lt0)
+            i += 1
+            if i >= n and (not self.cfg.min_moves or np.median(moved[self.W > 0]) >= self.cfg.min_moves):
+                break
         self._acc += acc
+        self.n_moves_last = i
         return float(np.mean(acc)) if acc else float('nan')
 
     def budget_exceeded(self):
@@ -175,6 +303,7 @@ class ArcBridgingSMC:
                 return False
             if self.phase == 'init':
                 self.prog = sample_prior(self.pb.space, self.rng, self.N); self.W = np.full(self.N, 1.0 / self.N)
+                if self.cfg.stratify == 'lat_mode': self._strata_init()
                 self.phase = 'hard'; self.t_stage0 = time.time()
                 return True
             if self.phase == 'extend':
@@ -210,8 +339,7 @@ class ArcBridgingSMC:
             corr = np.where(alive, (gs / K) / np.maximum(g[np.arange(N), sel], 1e-300), 0.0)
             Wn = self.W * corr
             if Wn.sum() > 0:
-                self.logZ += math.log(Wn.sum() / self.W.sum()) if self.W.sum() > 0 else 0.0
-                self.prog = new; self.W = Wn / Wn.sum()
+                self.prog = new; self._reweight(corr)
                 self._emit('log', msg=f'guided extension stage {self.stage}: K={K}, alive {alive.mean():.2f}')
                 return
             self._emit('warning', msg=f'guided extension killed all particles at stage {self.stage}; unguided fallback')
@@ -236,10 +364,10 @@ class ArcBridgingSMC:
             keep = zn <= c
             Wn = self.W * keep
             if not Wn.sum() > 0: break
-            self.logZ += math.log(Wn.sum() / self.W.sum()); self.W = Wn / Wn.sum()
+            self._reweight(keep)
             self.relax = c; cprev = c
             self._refresh()
-            if self.ess() < self.cfg.resample_threshold * self.N: self._resample()
+            if self._needs_resample(): self._resample()
             self._move(self.cfg.n_mcmc)
             self._emit('progress', stage=self.stage, phi=0.0, relax=c, ess=self.ess(), logZ=self.logZ)
             zn = self.pb.hard_z(self.prog, st.tau, st.hard)
@@ -251,7 +379,7 @@ class ArcBridgingSMC:
         self.phi = 0.0
         if st.hard and self.cfg.hard_annealing:
             self._anneal_hard(st)
-        prev = (self.prog.copy(), self.W.copy())
+        prev = (self.prog.copy(), self.W.copy(), None if self.S is None else (self.S.copy(), self.Wm.copy(), self.logZm.copy(), self.logZ))
         for attempt in range(self.cfg.rescue_attempts + 1):
             self._refresh()
             ok = self.parts['ok']
@@ -270,12 +398,13 @@ class ArcBridgingSMC:
             # rescue: restore, re-draw futures (guided if possible) and retry
             self._emit('log', msg=f'rescue attempt {attempt + 1} at stage {self.stage}')
             self.prog, self.W = prev[0].copy(), prev[1].copy()
+            if prev[2] is not None:
+                self.S, self.Wm, self.logZm, self.logZ = prev[2][0].copy(), prev[2][1].copy(), prev[2][2].copy(), prev[2][3]
             g0 = self.cfg.guided; self.cfg.guided = True
             self._extend(); self.cfg.guided = g0
         # family deaths caused by hard constraints
         fam_before = self._structural_mass(self.W)
-        self.logZ += math.log(Wn.sum() / self.W.sum())
-        self.W = Wn / Wn.sum()
+        self._reweight(ok)
         fam_after = self._structural_mass(self.W)
         for f in fam_before:
             if fam_after.get(f, 0.0) <= 0:
@@ -309,12 +438,22 @@ class ArcBridgingSMC:
             ll = np.where(self.W > 0, ll, -np.inf)
             target = self.cfg.ess_target
 
+            groups = [None] if self.S is None else [self.S == m for m in range(len(self.strata_codes))
+                                                    if np.isfinite(self.logZm[m]) and self.Wm[self.S == m].sum() > 0]
+
             def cess(d):
-                lw = np.where(np.isfinite(ll), d * np.where(np.isfinite(ll), ll, 0.0), -np.inf); m = np.max(lw[np.isfinite(lw)]) if np.any(np.isfinite(lw)) else 0.0
-                w = np.exp(lw - m); a = np.sum(self.W * w); b = np.sum(self.W * w * w)
-                return (a * a / b if b > 0 else 0.0), w, m
+                lw = np.where(np.isfinite(ll), d * np.where(np.isfinite(ll), ll, 0.0), -np.inf)
+                out = np.inf
+                for r in groups:          # stratified: the smallest relative CESS over the live strata
+                    Wr = self.W if r is None else np.where(r, self.Wm, 0.0)
+                    f = np.isfinite(lw) & (Wr > 0)
+                    if not f.any(): continue          # this stratum dies in the reweighting
+                    m = np.max(lw[f]); w = np.exp(np.where(f, lw - m, -np.inf))
+                    a = np.sum(Wr * w); b = np.sum(Wr * w * w)
+                    out = min(out, (a * a / b / Wr.sum() if b > 0 else 0.0))
+                return out, lw
             rem = 1.0 - self.phi
-            c, _, _ = cess(rem)
+            c, _ = cess(rem)
             if c >= target or self.n_temper >= self.cfg.max_temper_steps - 1:
                 d = rem
             else:
@@ -324,18 +463,15 @@ class ArcBridgingSMC:
                     if cess(mid)[0] >= target: lo = mid
                     else: hi = mid
                 d = max(lo, 1e-6 * rem)
-            _, w, m = cess(d)
-            inc = np.sum(self.W * w)
-            if not inc > 0:
+            _, lw = cess(d)
+            if not self._reweight_log(lw):
                 self.fail_info = {'stage': self.stage, 'label': st.label, 'reason': 'all weights zero in tempering'}
                 self.phase = 'failed'; self.status = 'no_admissible_particles'; return False
-            self.logZ += math.log(inc) + m
-            self.W = self.W * w; self.W /= self.W.sum()
             self.phi = min(1.0, self.phi + d); self.n_temper += 1
             if 1.0 - self.phi < 1e-9: self.phi = 1.0
             self.lt = self._target().combine(self.parts)
         resampled = None
-        if self.ess() < self.cfg.resample_threshold * self.N:
+        if self._needs_resample():
             resampled = self._resample()
         acc = self._move(self.cfg.n_mcmc)
         # families that lost all mass during tempering / resampling
@@ -365,6 +501,7 @@ class ArcBridgingSMC:
                    log_z=self.logZ, n_alive=int(np.sum(self.W > 0)), n_families=len(fams),
                    acc_rate=float(np.mean(self._acc)) if self._acc else float('nan'), wall_s=time.time() - self.t_stage0,
                    n_evals=self.pb.n_evals, scales=dict(self.kernel.scale))
+        if self.S is not None: rec['strata'] = self.strata_summary()
         self._acc = []
         self.records.append(rec); self._emit('stage', **rec)
 
@@ -393,13 +530,18 @@ class ArcBridgingSMC:
         out.sort(key=lambda d: -d['mass'])
         return out, codes, names
 
+    def strata_summary(self):
+        if self.S is None: return None
+        return {LATERAL_MODES[int(c)]: {'logZ': float(self.logZm[m]), 'mass': float(self.W[self.S == m].sum()),
+                                        'n_particles': int(np.sum(self.S == m))} for m, c in enumerate(self.strata_codes)}
+
     def summary(self):
         ok = self.status in ('completed', 'budget_exhausted', 'running')
         fams = self.final_families()[0] if ok and self.prog is not None and self.W is not None and self.W.sum() > 0 else []
         return {'status': self.status, 'stage': self.stage, 'n_stages': len(self.pb.stages), 'logZ': self.logZ,
                 'ess': self.ess() if self.W is not None else 0.0, 'n_evals': self.pb.n_evals, 'records': self.records,
                 'families': fams, 'structural_families': self.families, 'fail_info': self.fail_info,
-                'acceptance': self.kernel.acceptance(), 'skipped_obs': self.pb.skipped,
+                'acceptance': self.kernel.acceptance(), 'skipped_obs': self.pb.skipped, 'strata': self.strata_summary(),
                 'verdict': None if self.status != 'no_admissible_particles' else 'not_found',
                 'verdict_note': None if self.status != 'no_admissible_particles' else
                 ('no admissible particle within the particle budget at stage %s; this is NOT a proof of infeasibility '

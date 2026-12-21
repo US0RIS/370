@@ -36,6 +36,8 @@ RUN_LAYERS = [  # per-run layers produced by the engine (scope 'run'); url fille
 def _err(e: Exception):
     if isinstance(e, RuntimeUnavailable):
         return HTTPException(503, str(e))
+    if type(e).__name__ == 'DataMissing':          # mh370engine.runtime.api.DataMissing: caches not built yet
+        return HTTPException(409, str(e))
     if isinstance(e, KeyError):
         return HTTPException(404, f'not found: {e}')
     if isinstance(e, ValueError):

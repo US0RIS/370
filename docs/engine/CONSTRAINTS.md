@@ -50,7 +50,9 @@ which constrains the model's MEFE time; `FUEL-MEFE` (kind `fuel_derived`) can re
 ## Mode semantics (all models)
 
 HARD: logL = 0 if z <= tol_sigma else -inf (z = standardised discrepancy, e.g. Mahalanobis distance; coverage:
-z = tol POD C / threshold). PROB: full log-likelihood. DIAG: logL = 0, diagnostics filled. OFF: zeros, no
+z = tol POD C / threshold where POD C <= threshold, and tol + 0.1 + (km to the nearest non-excluded cell) inside the
+excluded region, so feasibility searches see a slope toward the edge; log-on: z >= tol + 0.1 + (t_logon - t_impact)/10 s
+after an impact before 00:19:29, in every mode). PROB: full log-likelihood. DIAG: logL = 0, diagnostics filled. OFF: zeros, no
 computation. Every model returns `diag['z']`, `diag['residual']`, `diag['predicted']`.
 
 ## What is NOT a measurement here
