@@ -92,17 +92,19 @@ feat(g, name='2014-2017 ATSB-led underwater search: sonar/bathymetry coverage', 
      note='Derived from AusSeabed L3 survey grids at 0.005 deg; small gaps below ~0.5 km not resolved. '
           'Coverage is not the same as detection: the ATSB estimated high but <1 POD; see E08.',
      source='Geoscience Australia AusSeabed MH370 L3 products; experiments/E08_search_coverage')
-o18 = 'experiments/E09_fuel_endurance/ocean_infinity_2018.geojson'
-if os.path.exists(o18):
-    for f in json.load(open(o18))['features']:
-        f['properties'].update(category='searched_area', name=f['properties'].get('name', 'Ocean Infinity 2018 search'))
+SC = 'data/raw/search_coverage/'
+LAYERS = [('oi-2018-coverage-traced.geojson', 'Ocean Infinity 2018 search (third-party trace)',
+           'candidate (geographic coverage traced from published maps by lilani-dk; see PROVENANCE)'),
+          ('bluefin-21-2014.geojson', 'Bluefin-21 AUV search, April-May 2014', 'established (approximate outline)'),
+          ('oi-2025-zone.geojson', 'Ocean Infinity 2025-26 planned search zone', 'planned zone, not coverage')]
+for fn, nm, st in LAYERS:
+    if not os.path.exists(SC + fn): continue
+    for f in json.load(open(SC + fn))['features']:
+        if f['geometry'] is None or f['geometry']['type'] not in ('Polygon', 'MultiPolygon'): continue
+        f['properties'] = dict(name=nm + (f" - {f['properties'].get('site')}" if f['properties'].get('site') else ''),
+                               category='searched_area', status=st, source=SC + fn,
+                               note='Coverage is not detection probability; see E10 for per-layer POD assumptions.')
         F.append(f)
-else:
-    feat(dict(type='Point', coordinates=[93.0, -35.0]), name='Ocean Infinity 2018 / 2025-26 searches: NOT INCLUDED',
-         category='searched_area', status='missing',
-         note='No machine-readable coverage obtained yet (2018: ~112,000 km2 along the 7th arc ~25-36 S; '
-              '2025-26: ongoing). Do not read absence here as unsearched.',
-         source='placeholder')
 
 # 6) Modelled paths ---------------------------------------------------------------------------------
 wind = Wind(); decl = Declination()
