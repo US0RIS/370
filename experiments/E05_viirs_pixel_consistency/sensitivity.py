@@ -154,19 +154,23 @@ BOUNDS = [(4, 16), (-4, 4), (0.74, 0.87), (250, 430), (hms(18, 22, 12), hms(18, 
           (-8, 8), (hms(18, 28, 0), hms(18, 46, 0)), (5, 35), (170, 200)]
 
 
-def fit(start, fixed=None, use_pix=True):
+def fit(start, fixed=None, use_pix=True, rounds=6, batch=1500):
+    """Vectorised stochastic local search (shrinking Gaussian proposals inside BOUNDS)."""
     fixed = fixed or {}
     free = [k for k in KEYS if k not in fixed]
-    def f(x):
-        p = dict(NOMINAL); p.update(fixed); p.update(dict(zip(free, x)))
+    cur = dict(NOMINAL); cur.update({k: float(start[k]) for k in KEYS}); cur.update(fixed)
+    o = predict(cur); c = chi2(o); best = float((c['total'] if use_pix else c['satcom'])[0])
+    for r in range(rounds):
+        sc = 0.25 * 0.55 ** r
+        p = {k: np.full(batch, float(v)) for k, v in cur.items()}
         for k, (lo, hi) in zip(KEYS, BOUNDS):
-            if k in free and not lo <= p[k] <= hi: return 1e6
-        c = chi2(predict(p))
-        return float((c['total'] if use_pix else c['satcom'])[0])
-    x0 = [start[k] for k in free]
-    r = minimize(f, x0, method='Nelder-Mead', options=dict(maxiter=1500, xatol=1e-3, fatol=1e-3))
-    p = dict(NOMINAL); p.update(fixed); p.update(dict(zip(free, r.x)))
-    return p, r.fun
+            if k in free:
+                p[k] = np.clip(cur[k] + rng.normal(0, sc * (hi - lo), batch), lo, hi)
+        o = predict(p); c = chi2(o); v = c['total'] if use_pix else c['satcom']
+        i = int(np.argmin(v))
+        if v[i] < best:
+            best = float(v[i]); cur = {k: float(p[k][i]) for k in p}
+    return cur, best
 
 
 def j(x):
@@ -208,14 +212,14 @@ def main():
     hit = ok & (miss < 2)
     res['mc']['param_range_satcom_ok_and_pix2km'] = {k: j(np.percentile(S[k][hit], [5, 50, 95])) for k in P} if hit.sum() > 10 else None
     res['mc']['n_hit'] = int(hit.sum())
-    print('MC', json.dumps(res['mc'], indent=1))
+    print('MC', json.dumps(res['mc'], indent=1), flush=True)
     pick = lambda i: {k: float(S[k][i]) for k in S}
     S_list_best = [pick(i) for i in np.argsort(sat + miss ** 2)[:6]]
     # 3) optimisation: best route of this family, with and without the pixel
     best = None
     starts = [NOMINAL] + S_list_best
-    for s in starts:
-        p, v = fit(s)
+    for st in starts[:3]:
+        p, v = fit(st)
         if best is None or v < best[1]: best = (p, v)
     o = predict(best[0]); c = chi2(o)
     res['best_with_pixel'] = dict(params={k: float(best[0][k]) for k in KEYS}, chi2={k: j(v) for k, v in c.items()},
