@@ -121,3 +121,15 @@ south; going backwards the position moves north). Fuel increases going backwards
 sets the attribute `supports_backward = True`; one that does not must raise on `direction != 1`. The solver then
 falls back to its tier-0 kinematic reverse integrator for proposals only, and re-verifies every backward or
 meet-in-the-middle candidate forwards with the real propagator before it is reported.
+
+**ADR-14 (appended 2026-12-21, core workstream): optional fields for offsets and end-of-flight outputs.**
+`Leg` gains `offset: Any = 0.0` (LNAV lateral offset in metres, + right of the great circle; ignored by other lateral
+modes). `StateHistory` gains three optional per-particle outputs: `t_impact` (time pressure altitude reached 0 after
+MEFE, NaN if none in the window), `t_flameout1` (first engine flameout, tier 2, NaN if none) and `flags` (int64 bit
+flags `FLAG_*` of `mh370engine/traj/propagator.py`; `valid` is derived from them with the propagator's invalid
+mask). All default to 0 / None, so existing producers and consumers are unaffected. The core propagator
+(`LegPropagator`) sets `supports_backward = False` and raises `NotImplementedError` for `direction = -1` (ADR-13).
+Evidence-kind convention (registry): observations that must not be swept in by kind-wide experiment rules carry their
+own kinds (`radar_position_alt`, `bto_uncalibrated`, `bfo_warmup`, `bfo_logon`, `fuel_derived`, `coverage_outline`);
+the evidence class (measurement/derived/interpretation/assumption) is in `meta.evidence_class`, and coverage layers
+keep their ADR-9 provenance class in `meta.class`.

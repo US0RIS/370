@@ -1,0 +1,2165 @@
+# MH370 engine evidence registry. GENERATED - edit build_registry.py, not this file.
+schema_version: 1
+registry_version: 2026-12-21.1
+generated_by: python -m mh370engine.evidence.build_registry
+time_reference: t_utc ISO-8601; the loader converts to seconds since 2014-03-07T00:00Z
+inputs:
+  data/raw/satcom/sita_su_log_full_gmkf.parquet: d5ba758172973e7b
+  data/raw/docs/debris_finds_gmkf.csv: f8ab96a9be107d2e
+observations:
+- id: ADSB-172018
+  kind: radar_position
+  t_utc: '2014-03-07T17:20:18.000Z'
+  value:
+    lat: 6.90314
+    lon: 103.57
+    alt_ft: 35000
+    course_deg: 28
+    gs_kt: 472
+  sigma:
+    along_m: 300.0
+    cross_m: 300.0
+    axis_deg: 28.0
+  model: radar_position
+  source: data/raw/adsb/sladen_all-combined.csv (FR24 via P. Sladen), last ADS-B position (epoch 1394212818)
+  confidence: established
+  mode: 'off'
+  group: adsb
+  notes: Before the diversion; the engine starts at 18:22 by default, so this is off. ADS-B position sigma ~0.3 km is an assumption
+    (FR24 resampling and latency).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: RADAR-182212
+  kind: radar_position
+  t_utc: '2014-03-07T18:22:12.000Z'
+  t_sigma: 1.0
+  value:
+    lat: 6.57688
+    lon: 96.34042
+  sigma:
+    along_m: 5556.0
+    cross_m: 3704.0
+    axis_deg: 296.0
+  model: radar_position
+  source: 'Malaysian ICAO Annex 13 Safety Investigation Team, Factual Information (8 Mar 2015), data/raw/docs/factual_information_2015.pdf
+    s1.1.3(a): "the primary target ended at 10Nm after MEKAR at 1822.12"; ATSB 2017 Table 3. MEKAR 6.503889N 96.491111E (OpenNav
+    via github huming0618/mh370-data; secondary). Direction after MEKAR on N571 taken as 296 deg true (Ulich, as summarised
+    by mh370map.com).'
+  confidence: established
+  mode: prob
+  group: radar
+  notes: Position = MEKAR + 10 NM along 296 deg. sigma along 3 NM / cross 2 NM is an assumption for "approximately 10 NM"
+    in an official text that gives no coordinates.
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: interpretation
+- id: RADAR-182212-NDA
+  kind: radar_position_alt
+  t_utc: '2014-03-07T18:22:12.000Z'
+  t_sigma: 1.0
+  value:
+    lat: 6.57688
+    lon: 96.34042
+  sigma:
+    along_m: 2778.0
+    cross_m: 2778.0
+    axis_deg: 296.0
+  model: radar_position
+  source: 'Ulich (live stream 13 Dec 2026, as summarised by mh370map.com, fetched 2026-12-21): the 18:22:12 position is confirmed
+    to 1-2 NM by radar data under NDA (checked against UAE343). V. Iannello blog posts 2026-12-13/15 (radiantphysics.com):
+    NOT ACCESSIBLE from this environment (HTTP 403).'
+  confidence: candidate
+  mode: 'off'
+  depends_on:
+  - RADAR-182212
+  group: radar
+  notes: Same fix with the tighter, privately-confirmed uncertainty (1.5 NM). It refines RADAR-182212; the loader refuses
+    activating both. The underlying data are not public.
+  meta: {}
+  tol_sigma: 3.0
+  class: interpretation
+- id: RADAR-1822-ASHTON
+  kind: radar_position_alt
+  t_utc: '2014-03-07T18:22:00.000Z'
+  t_sigma: 30.0
+  value:
+    lat: 6.5
+    lon: 96.5
+  sigma: 1852.0
+  model: radar_position
+  source: 'Ashton et al. 2015 (J. Navigation 68(1)) s6.1: "N06 30, E096 30" (whole arc-minutes)'
+  confidence: established
+  mode: 'off'
+  depends_on:
+  - RADAR-182212
+  group: radar
+  notes: Rounded to 1 arc-min (sigma ~1 NM incl. rounding); same event as RADAR-182212.
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: RADAR-180259-PERAK
+  kind: radar_position
+  t_utc: '2014-03-07T18:02:59.000Z'
+  value:
+    lat: 5.68
+    lon: 98.94
+  sigma: 9260.0
+  model: radar_position
+  source: Malaysian ICAO Annex 13 Safety Investigation Team, Factual Information (8 Mar 2015), data/raw/docs/factual_information_2015.pdf
+    s1.1.3(a) ("over Pulau Perak at 1802:59"); island position, not a radar value
+  confidence: established
+  mode: 'off'
+  group: radar
+  notes: Before the default start (18:22); island location used as position (sigma 5 NM assumption).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: interpretation
+- id: BTO-182527
+  kind: bto
+  t_utc: '2014-03-07T18:25:27.421Z'
+  value: 12520.0
+  sigma: 62.0
+  model: bto
+  source: 'data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release); corrections/sigma: ATSB "MH370 - Definition
+    of Underwater Search Areas" (26 Jun 2014, updated Aug 2014); ATSB BTO note Dec 2014 (data/raw/docs/atsb_bto_dec2014.pdf):
+    log-on burst corrections and sigmas'
+  confidence: established
+  mode: prob
+  group: satcom
+  meta:
+    raw_us: 17120.0
+    correction_us: -4600
+    channel: IOR-R600-0-36E1
+    su: 0x10 - Log-on Request (ISU)/Log-on Fligh
+    bias_us: -495679.0
+  notes: 'R600 log-on request: -4600 us R600 offset'
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: BTO-182534
+  kind: bto
+  t_utc: '2014-03-07T18:25:34.461Z'
+  value: 12600.0
+  sigma: 43.0
+  model: bto
+  source: 'data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release); corrections/sigma: ATSB "MH370 - Definition
+    of Underwater Search Areas" (26 Jun 2014, updated Aug 2014); ATSB BTO note Dec 2014 (data/raw/docs/atsb_bto_dec2014.pdf):
+    log-on burst corrections and sigmas'
+  confidence: established
+  mode: prob
+  group: satcom
+  meta:
+    raw_us: 51700.0
+    correction_us: -39100
+    channel: IOR-R1200-0-36ED
+    su: 0x15 - Log-on/Log-off Acknowledge
+    bias_us: -495679.0
+  notes: 'anomalous R1200 log-on acknowledge: N=5 x 7820 us'
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: BTO-182703
+  kind: bto
+  t_utc: '2014-03-07T18:27:03.905Z'
+  value: 12560.0
+  sigma: 29.0
+  model: bto
+  source: 'data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release); corrections/sigma: ATSB "MH370 - Definition
+    of Underwater Search Areas" (26 Jun 2014, updated Aug 2014); ATSB BTO note Dec 2014 (data/raw/docs/atsb_bto_dec2014.pdf):
+    log-on burst corrections and sigmas'
+  confidence: established
+  mode: prob
+  group: satcom
+  meta:
+    raw_us: 12560.0
+    correction_us: 0
+    channel: IOR-R1200-0-36ED
+    su: Eleven Octet User Data
+    bias_us: -495679.0
+  notes: ''
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: BTO-182704
+  kind: bto
+  t_utc: '2014-03-07T18:27:04.405Z'
+  value: 12520.0
+  sigma: 29.0
+  model: bto
+  source: 'data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release); corrections/sigma: ATSB "MH370 - Definition
+    of Underwater Search Areas" (26 Jun 2014, updated Aug 2014); ATSB BTO note Dec 2014 (data/raw/docs/atsb_bto_dec2014.pdf):
+    log-on burst corrections and sigmas'
+  confidence: established
+  mode: prob
+  group: satcom
+  meta:
+    raw_us: 12520.0
+    correction_us: 0
+    channel: IOR-R1200-0-36ED
+    su: Four Octet User Data
+    bias_us: -495679.0
+  notes: ''
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: BTO-182708
+  kind: bto
+  t_utc: '2014-03-07T18:27:08.404Z'
+  value: 12520.0
+  sigma: 29.0
+  model: bto
+  source: 'data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release); corrections/sigma: ATSB "MH370 - Definition
+    of Underwater Search Areas" (26 Jun 2014, updated Aug 2014); ATSB BTO note Dec 2014 (data/raw/docs/atsb_bto_dec2014.pdf):
+    log-on burst corrections and sigmas'
+  confidence: established
+  mode: prob
+  group: satcom
+  meta:
+    raw_us: 12520.0
+    correction_us: 0
+    channel: IOR-R1200-0-36ED
+    su: 0x62 - Acknowledge User Data (R-channel)
+    bias_us: -495679.0
+  notes: ''
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: BTO-182805
+  kind: bto
+  t_utc: '2014-03-07T18:28:05.904Z'
+  value: 12500.0
+  sigma: 29.0
+  model: bto
+  source: 'data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release); corrections/sigma: ATSB "MH370 - Definition
+    of Underwater Search Areas" (26 Jun 2014, updated Aug 2014); ATSB BTO note Dec 2014 (data/raw/docs/atsb_bto_dec2014.pdf):
+    log-on burst corrections and sigmas'
+  confidence: established
+  mode: prob
+  group: satcom
+  meta:
+    raw_us: 12500.0
+    correction_us: 0
+    channel: IOR-R1200-0-36ED
+    su: 0x22 - Access Request (R/T-Channel)
+    bias_us: -495679.0
+  notes: ''
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: BTO-182814
+  kind: bto
+  t_utc: '2014-03-07T18:28:14.904Z'
+  value: 12480.0
+  sigma: 29.0
+  model: bto
+  source: 'data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release); corrections/sigma: ATSB "MH370 - Definition
+    of Underwater Search Areas" (26 Jun 2014, updated Aug 2014); ATSB BTO note Dec 2014 (data/raw/docs/atsb_bto_dec2014.pdf):
+    log-on burst corrections and sigmas'
+  confidence: established
+  mode: prob
+  group: satcom
+  meta:
+    raw_us: 12480.0
+    correction_us: 0
+    channel: IOR-R1200-0-36ED
+    su: 0x62 - Acknowledge User Data (R-channel)
+    bias_us: -495679.0
+  notes: ''
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: BTO-194102
+  kind: bto
+  t_utc: '2014-03-07T19:41:02.906Z'
+  value: 11500.0
+  sigma: 29.0
+  model: bto
+  source: 'data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release); corrections/sigma: ATSB "MH370 - Definition
+    of Underwater Search Areas" (26 Jun 2014, updated Aug 2014); ATSB BTO note Dec 2014 (data/raw/docs/atsb_bto_dec2014.pdf):
+    log-on burst corrections and sigmas'
+  confidence: established
+  mode: prob
+  group: satcom
+  meta:
+    raw_us: 11500.0
+    correction_us: 0
+    channel: IOR-R1200-0-36ED
+    su: 0x15 - Log-on/Log-off Acknowledge
+    bias_us: -495679.0
+  notes: arc 2
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: BTO-204104
+  kind: bto
+  t_utc: '2014-03-07T20:41:04.904Z'
+  value: 11740.0
+  sigma: 29.0
+  model: bto
+  source: 'data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release); corrections/sigma: ATSB "MH370 - Definition
+    of Underwater Search Areas" (26 Jun 2014, updated Aug 2014); ATSB BTO note Dec 2014 (data/raw/docs/atsb_bto_dec2014.pdf):
+    log-on burst corrections and sigmas'
+  confidence: established
+  mode: prob
+  group: satcom
+  meta:
+    raw_us: 11740.0
+    correction_us: 0
+    channel: IOR-R1200-0-36ED
+    su: 0x15 - Log-on/Log-off Acknowledge
+    bias_us: -495679.0
+  notes: arc 3
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: BTO-214126
+  kind: bto
+  t_utc: '2014-03-07T21:41:26.905Z'
+  value: 12780.0
+  sigma: 29.0
+  model: bto
+  source: 'data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release); corrections/sigma: ATSB "MH370 - Definition
+    of Underwater Search Areas" (26 Jun 2014, updated Aug 2014); ATSB BTO note Dec 2014 (data/raw/docs/atsb_bto_dec2014.pdf):
+    log-on burst corrections and sigmas'
+  confidence: established
+  mode: prob
+  group: satcom
+  meta:
+    raw_us: 12780.0
+    correction_us: 0
+    channel: IOR-R1200-0-36ED
+    su: 0x15 - Log-on/Log-off Acknowledge
+    bias_us: -495679.0
+  notes: arc 4
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: BTO-224121
+  kind: bto
+  t_utc: '2014-03-07T22:41:21.906Z'
+  value: 14540.0
+  sigma: 29.0
+  model: bto
+  source: 'data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release); corrections/sigma: ATSB "MH370 - Definition
+    of Underwater Search Areas" (26 Jun 2014, updated Aug 2014); ATSB BTO note Dec 2014 (data/raw/docs/atsb_bto_dec2014.pdf):
+    log-on burst corrections and sigmas'
+  confidence: established
+  mode: prob
+  group: satcom
+  meta:
+    raw_us: 14540.0
+    correction_us: 0
+    channel: IOR-R1200-0-36ED
+    su: 0x15 - Log-on/Log-off Acknowledge
+    bias_us: -495679.0
+  notes: arc 5
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: BTO-001059
+  kind: bto
+  t_utc: '2014-03-08T00:10:59.928Z'
+  value: 18040.0
+  sigma: 29.0
+  model: bto
+  source: 'data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release); corrections/sigma: ATSB "MH370 - Definition
+    of Underwater Search Areas" (26 Jun 2014, updated Aug 2014); ATSB BTO note Dec 2014 (data/raw/docs/atsb_bto_dec2014.pdf):
+    log-on burst corrections and sigmas'
+  confidence: established
+  mode: prob
+  group: satcom
+  meta:
+    raw_us: 18040.0
+    correction_us: 0
+    channel: IOR-R1200-0-36ED
+    su: 0x15 - Log-on/Log-off Acknowledge
+    bias_us: -495679.0
+  notes: arc 6
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: BTO-001929
+  kind: bto
+  t_utc: '2014-03-08T00:19:29.416Z'
+  value: 18400.0
+  sigma: 62.0
+  model: bto
+  source: 'data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release); corrections/sigma: ATSB "MH370 - Definition
+    of Underwater Search Areas" (26 Jun 2014, updated Aug 2014); ATSB BTO note Dec 2014 (data/raw/docs/atsb_bto_dec2014.pdf):
+    log-on burst corrections and sigmas'
+  confidence: established
+  mode: prob
+  group: satcom
+  meta:
+    raw_us: 23000.0
+    correction_us: -4600
+    channel: IOR-R600-0-36F8
+    su: 0x10 - Log-on Request (ISU)/Log-on Fligh
+    bias_us: -495679.0
+  notes: 'arc 7, R600 log-on request: -4600 us Boeing SIR App. 1.6E lists 18,440 us for this burst (vs 18,400 here): noted,
+    not used.'
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: BTO-001937
+  kind: bto
+  t_utc: '2014-03-08T00:19:37.443Z'
+  value: 18380.0
+  sigma: 43.0
+  model: bto
+  source: 'data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release); corrections/sigma: ATSB "MH370 - Definition
+    of Underwater Search Areas" (26 Jun 2014, updated Aug 2014); ATSB BTO note Dec 2014 (data/raw/docs/atsb_bto_dec2014.pdf):
+    log-on burst corrections and sigmas'
+  confidence: established
+  mode: prob
+  group: satcom
+  meta:
+    raw_us: 49660.0
+    correction_us: -31280
+    channel: IOR-R1200-0-36F6
+    su: 0x15 - Log-on/Log-off Acknowledge
+    bias_us: -495679.0
+  notes: 'arc 7, anomalous R1200 log-on acknowledge: N=4 x 7820 us'
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: BTO-182810-T
+  kind: bto_uncalibrated
+  t_utc: '2014-03-07T18:28:10.260Z'
+  value: 7540.0
+  sigma: 62.0
+  model: bto
+  source: data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release)
+  confidence: established
+  mode: 'off'
+  group: satcom
+  meta:
+    raw_us: 7540.0
+    channel: IOR-T1200-0-36D7
+  notes: 'T1200 channel BTO (7540 us): no published calibration for T-channel bursts; unusable (off).'
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: BFO-182805
+  kind: bfo
+  t_utc: '2014-03-07T18:28:05.904Z'
+  value: 144.0
+  sigma: 7.0
+  model: bfo
+  source: 'data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release); sigma 7 Hz and bias 150 Hz: ATSB Jun
+    2014 / DSTG 2016'
+  confidence: established
+  mode: prob
+  group: satcom
+  meta:
+    bias_hz: 150.0
+    channel: IOR-R1200-0-36ED
+  notes: ''
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: BFO-182814
+  kind: bfo
+  t_utc: '2014-03-07T18:28:14.904Z'
+  value: 143.0
+  sigma: 7.0
+  model: bfo
+  source: 'data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release); sigma 7 Hz and bias 150 Hz: ATSB Jun
+    2014 / DSTG 2016'
+  confidence: established
+  mode: prob
+  group: satcom
+  meta:
+    bias_hz: 150.0
+    channel: IOR-R1200-0-36ED
+  notes: ''
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: BFO-194102
+  kind: bfo
+  t_utc: '2014-03-07T19:41:02.906Z'
+  value: 111.0
+  sigma: 7.0
+  model: bfo
+  source: 'data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release); sigma 7 Hz and bias 150 Hz: ATSB Jun
+    2014 / DSTG 2016'
+  confidence: established
+  mode: prob
+  group: satcom
+  meta:
+    bias_hz: 150.0
+    channel: IOR-R1200-0-36ED
+  notes: arc 2
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: BFO-204104
+  kind: bfo
+  t_utc: '2014-03-07T20:41:04.904Z'
+  value: 141.0
+  sigma: 7.0
+  model: bfo
+  source: 'data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release); sigma 7 Hz and bias 150 Hz: ATSB Jun
+    2014 / DSTG 2016'
+  confidence: established
+  mode: prob
+  group: satcom
+  meta:
+    bias_hz: 150.0
+    channel: IOR-R1200-0-36ED
+  notes: arc 3
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: BFO-214126
+  kind: bfo
+  t_utc: '2014-03-07T21:41:26.905Z'
+  value: 168.0
+  sigma: 7.0
+  model: bfo
+  source: 'data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release); sigma 7 Hz and bias 150 Hz: ATSB Jun
+    2014 / DSTG 2016'
+  confidence: established
+  mode: prob
+  group: satcom
+  meta:
+    bias_hz: 150.0
+    channel: IOR-R1200-0-36ED
+  notes: arc 4
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: BFO-224121
+  kind: bfo
+  t_utc: '2014-03-07T22:41:21.906Z'
+  value: 204.0
+  sigma: 7.0
+  model: bfo
+  source: 'data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release); sigma 7 Hz and bias 150 Hz: ATSB Jun
+    2014 / DSTG 2016'
+  confidence: established
+  mode: prob
+  group: satcom
+  meta:
+    bias_hz: 150.0
+    channel: IOR-R1200-0-36ED
+  notes: arc 5
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: BFO-001059
+  kind: bfo
+  t_utc: '2014-03-08T00:10:59.928Z'
+  value: 252.0
+  sigma: 7.0
+  model: bfo
+  source: 'data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release); sigma 7 Hz and bias 150 Hz: ATSB Jun
+    2014 / DSTG 2016'
+  confidence: established
+  mode: prob
+  group: satcom
+  meta:
+    bias_hz: 150.0
+    channel: IOR-R1200-0-36ED
+  notes: arc 6
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: BFO-182527
+  kind: bfo_warmup
+  t_utc: '2014-03-07T18:25:27.421Z'
+  value: 142.0
+  sigma: 7.0
+  model: bfo
+  source: 'data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release); sigma 7 Hz and bias 150 Hz: ATSB Jun
+    2014 / DSTG 2016'
+  confidence: established
+  mode: 'off'
+  group: satcom
+  meta:
+    bias_hz: 150.0
+    channel: IOR-R600-0-36E1
+  notes: 'log-on request after power-up: OCXO warm-up suspected (ATSB 2014)'
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: BFO-182534
+  kind: bfo_warmup
+  t_utc: '2014-03-07T18:25:34.461Z'
+  value: 273.0
+  sigma: 7.0
+  model: bfo
+  source: 'data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release); sigma 7 Hz and bias 150 Hz: ATSB Jun
+    2014 / DSTG 2016'
+  confidence: established
+  mode: 'off'
+  group: satcom
+  meta:
+    bias_hz: 150.0
+    channel: IOR-R1200-0-36ED
+  notes: 'log-on acknowledge after power-up: 273 Hz, warm-up transient'
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: BFO-182703
+  kind: bfo_warmup
+  t_utc: '2014-03-07T18:27:03.905Z'
+  value: 176.0
+  sigma: 7.0
+  model: bfo
+  source: 'data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release); sigma 7 Hz and bias 150 Hz: ATSB Jun
+    2014 / DSTG 2016'
+  confidence: established
+  mode: 'off'
+  group: satcom
+  meta:
+    bias_hz: 150.0
+    channel: IOR-R1200-0-36ED
+  notes: post-log-on, OCXO warm-up suspected (E05 excludes)
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: BFO-182704
+  kind: bfo_warmup
+  t_utc: '2014-03-07T18:27:04.405Z'
+  value: 175.0
+  sigma: 7.0
+  model: bfo
+  source: 'data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release); sigma 7 Hz and bias 150 Hz: ATSB Jun
+    2014 / DSTG 2016'
+  confidence: established
+  mode: 'off'
+  group: satcom
+  meta:
+    bias_hz: 150.0
+    channel: IOR-R1200-0-36ED
+  notes: post-log-on, OCXO warm-up suspected
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: BFO-182708
+  kind: bfo_warmup
+  t_utc: '2014-03-07T18:27:08.404Z'
+  value: 172.0
+  sigma: 7.0
+  model: bfo
+  source: 'data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release); sigma 7 Hz and bias 150 Hz: ATSB Jun
+    2014 / DSTG 2016'
+  confidence: established
+  mode: 'off'
+  group: satcom
+  meta:
+    bias_hz: 150.0
+    channel: IOR-R1200-0-36ED
+  notes: post-log-on, OCXO warm-up suspected
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: BFO-182810-T
+  kind: bfo
+  t_utc: '2014-03-07T18:28:11.054Z'
+  value:
+  - 148.0
+  - 148.0
+  - 147.0
+  - 147.0
+  - 147.0
+  - 147.0
+  sigma: 7.0
+  model: bfo
+  source: data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release)
+  confidence: established
+  mode: prob
+  group: satcom
+  meta:
+    times:
+    - 66490.26
+    - 66490.398
+    - 66490.559
+    - 66490.718
+    - 66490.879
+    - 66491.054
+    n_eff: 1
+    bias_hz: 150.0
+  notes: 'Six T-channel bursts within 0.8 s (one message): one effective observation (n_eff = 1).'
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: BFO-1840-CALL
+  kind: bfo
+  t_utc: '2014-03-07T18:40:56.354Z'
+  value:
+  - 88.0
+  - 87.0
+  - 87.0
+  - 87.0
+  - 87.0
+  - 86.0
+  - 87.0
+  - 86.0
+  - 86.0
+  - 86.0
+  - 90.0
+  - 90.0
+  - 89.0
+  - 89.0
+  - 89.0
+  - 89.0
+  - 89.0
+  - 88.0
+  - 88.0
+  - 88.0
+  - 89.0
+  - 88.0
+  - 88.0
+  - 89.0
+  - 89.0
+  - 88.0
+  - 89.0
+  - 88.0
+  - 88.0
+  - 88.0
+  - 87.0
+  - 87.0
+  - 88.0
+  - 87.0
+  - 87.0
+  - 87.0
+  - 87.0
+  - 86.0
+  - 86.0
+  - 90.0
+  - 86.0
+  - 86.0
+  - 87.0
+  - 86.0
+  - 89.0
+  - 88.0
+  - 90.0
+  - 89.0
+  - 87.0
+  - 89.0
+  - 90.0
+  sigma: 7.0
+  model: bfo
+  source: data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release)
+  confidence: established
+  mode: prob
+  group: satcom
+  meta:
+    times:
+    - 67195.354
+    - 67195.664
+    - 67195.862
+    - 67195.999
+    - 67196.165
+    - 67196.215
+    - 67196.499
+    - 67196.524
+    - 67196.665
+    - 67196.741
+    - 67196.854
+    - 67196.859
+    - 67196.999
+    - 67197.024
+    - 67197.167
+    - 67197.247
+    - 67197.36
+    - 67197.36
+    - 67197.499
+    - 67197.548
+    - 67197.697
+    - 67197.747
+    - 67197.854
+    - 67197.859
+    - 67198.013
+    - 67198.057
+    - 67198.191
+    - 67198.214
+    - 67198.354
+    - 67198.359
+    - 67198.552
+    - 67198.748
+    - 67198.859
+    - 67199.024
+    - 67199.245
+    - 67199.359
+    - 67199.557
+    - 67199.747
+    - 67199.861
+    - 67203.164
+    - 67213.164
+    - 67223.164
+    - 67233.167
+    - 67243.197
+    - 67253.17
+    - 67255.499
+    - 67255.664
+    - 67255.854
+    - 67255.999
+    - 67256.164
+    - 67256.354
+    n_eff: 2
+    afc_sigma: 3.0
+    bias_hz: 150.0
+    channels:
+    - IOR-3730-21000
+    - IOR-373E-21000
+  notes: '18:39:55-18:40:56 unanswered ground-to-air call (51 C-channel BFO values). Treated as ~2 effective observations
+    (n_eff = 2): the values are 0.1-10 s apart, share the oscillator state, the df_sat+df_AFC error (interpolated between
+    ATSB table epochs: afc_sigma 3 Hz, common to the series) and the aircraft state; their scatter (1-2 Hz) is quantisation-level
+    and much smaller than the 7 Hz model-error budget, so 30-60 values are not 30-60 independent measurements. n_eff = 2 because
+    the series spans ~1 min (start and end of the call). C-channel BFOs are measured on a different channel unit; ATSB/DSTG
+    did not use them (the ATSB June 2014 report predates their release); per-channel offset not independently calibrated.'
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: BFO-2314-CALL
+  kind: bfo
+  t_utc: '2014-03-07T23:15:02.032Z'
+  value:
+  - 216.0
+  - 217.0
+  - 216.0
+  - 216.0
+  - 216.0
+  - 216.0
+  - 216.0
+  - 216.0
+  - 216.0
+  - 216.0
+  - 216.0
+  - 216.0
+  - 217.0
+  - 216.0
+  - 216.0
+  - 216.0
+  - 216.0
+  - 220.0
+  - 218.0
+  - 222.0
+  - 220.0
+  - 220.0
+  - 218.0
+  - 218.0
+  - 217.0
+  - 219.0
+  - 219.0
+  - 217.0
+  - 219.0
+  sigma: 7.0
+  model: bfo
+  source: data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release)
+  confidence: established
+  mode: prob
+  group: satcom
+  meta:
+    times:
+    - 83640.904
+    - 83641.196
+    - 83641.386
+    - 83641.554
+    - 83641.697
+    - 83641.903
+    - 83642.049
+    - 83642.196
+    - 83642.386
+    - 83642.532
+    - 83642.697
+    - 83642.888
+    - 83643.071
+    - 83643.196
+    - 83643.386
+    - 83643.531
+    - 83643.696
+    - 83648.696
+    - 83658.697
+    - 83668.696
+    - 83678.696
+    - 83688.696
+    - 83698.696
+    - 83701.197
+    - 83701.386
+    - 83701.532
+    - 83701.697
+    - 83701.886
+    - 83702.032
+    n_eff: 2
+    afc_sigma: 3.0
+    bias_hz: 150.0
+    channels:
+    - IOR-3737-21000
+  notes: '23:14:00-23:15:02 unanswered ground-to-air call (29 C-channel BFO values). Treated as ~2 effective observations
+    (n_eff = 2): the values are 0.1-10 s apart, share the oscillator state, the df_sat+df_AFC error (interpolated between
+    ATSB table epochs: afc_sigma 3 Hz, common to the series) and the aircraft state; their scatter (1-2 Hz) is quantisation-level
+    and much smaller than the 7 Hz model-error budget, so 30-60 values are not 30-60 independent measurements. n_eff = 2 because
+    the series spans ~1 min (start and end of the call). C-channel BFOs are measured on a different channel unit; ATSB/DSTG
+    did not use them (the ATSB June 2014 report predates their release); per-channel offset not independently calibrated.'
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: BFO-0019-LOGON
+  kind: bfo_logon
+  t_utc: '2014-03-08T00:19:37.443Z'
+  value:
+  - 182.0
+  - -2.0
+  sigma: 4.3
+  model: bfo_logon
+  source: 'data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release); model: Holland 2017 (arXiv 1702.02432,
+    data/raw/docs/holland_bfo_descent_arxiv1702.02432.pdf) Hypothesis 1 offsets [17,136] / [17,130] Hz; ATSB 2016 (BFO noise
+    4.3 Hz)'
+  confidence: reproduced
+  mode: diag
+  group: satcom_eof
+  meta:
+    times:
+    - 87569.416
+    - 87577.443
+    offset_bounds:
+    - - 17.0
+      - 136.0
+    - - 17.0
+      - 130.0
+    bias_hz: 150.0
+  notes: 'Descent/transient interpretation (ATSB 2016/2017, Holland 2017): 00:19:29 descending ~3,900-14,800 fpm, 00:19:37
+    ~14,800-25,300 fpm. Optional; default diag. Requires tier-2 EOF.'
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: interpretation
+- id: LOGON-182527
+  kind: logon
+  t_utc: '2014-03-07T18:25:27.421Z'
+  value: log-on request (SDU power-up)
+  sigma: null
+  model: logon
+  source: data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release)
+  confidence: established
+  mode: diag
+  group: logon
+  meta:
+    type: power_restore
+  notes: SDU power restored ~18:24-18:25 (ATSB 2014). No trajectory likelihood by itself.
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: LOGON-001929
+  kind: logon
+  t_utc: '2014-03-08T00:19:29.416Z'
+  value: SDU-initiated log-on request after loss of power (APU)
+  sigma: null
+  model: logon
+  source: 'data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release); interpretation: ATSB 2015 (APU ~1 min
+    + SDU ~2 min 40 s), Malaysian SIR 2018 (APU ~1 min + SDU ~1 min, MEFE ~00:17:30)'
+  confidence: reproduced
+  mode: prob
+  group: logon
+  meta:
+    type: eof_logon
+    delay_range_s:
+    - 100.0
+    - 240.0
+    edge_sigma_s: 10.0
+  notes: t_logon - t_MEFE in [100, 240] s and airborne at 00:19:29. APU endurance ~14 min (SIR 2018).
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: CALL-1840
+  kind: call
+  t_utc: '2014-03-07T18:39:55.354Z'
+  value: unanswered ground-to-air telephone call
+  sigma: null
+  model: logon
+  source: data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release)
+  confidence: established
+  mode: 'off'
+  group: logon
+  meta:
+    type: marker
+  notes: Marker only (SDU logged on and powered). The BFO information is in BFO-1840-CALL.
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: CALL-2314
+  kind: call
+  t_utc: '2014-03-07T23:14:00.904Z'
+  value: unanswered ground-to-air telephone call
+  sigma: null
+  model: logon
+  source: data/raw/satcom/sita_su_log_full_gmkf.parquet (full SITA/Inmarsat SU log, secondary transcription; values cross-checked
+    against data/raw/inmarsat_*_BigDataMalaysia.csv = May-2014 Inmarsat/DCA release)
+  confidence: established
+  mode: 'off'
+  group: logon
+  meta:
+    type: marker
+  notes: Marker only (SDU logged on and powered). The BFO information is in BFO-2314-CALL.
+  t_sigma: 0.0
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: FUEL-MEFE
+  kind: fuel_derived
+  t_utc: null
+  value: 87450
+  sigma: 60.0
+  model: fuel_mefe
+  source: 'Derived from the 00:19:29 log-on (APU start + SDU boot ~2 min): Malaysian SIR 2018 (MEFE ~00:17:30); ATSB 2015/2017'
+  confidence: reproduced
+  mode: 'off'
+  depends_on:
+  - LOGON-001929
+  group: fuel
+  notes: 'Derived, NOT a measurement: second-engine flameout ~00:17:30 +- 60 s. Alternative to LOGON-001929 (the loader refuses
+    activating both).'
+  t_sigma: 0.0
+  meta: {}
+  tol_sigma: 3.0
+  class: derived
+- id: LIMITS-PHYS
+  kind: limits
+  t_utc: null
+  value: physics validity
+  sigma: null
+  model: limits
+  source: mh370engine/traj/propagator.py flags (B777 limits, physics/b777.py)
+  confidence: established
+  mode: hard
+  group: physics
+  notes: Rejects trajectories that exceed MMO/VMO, the max altitude for weight, or bank > 35 deg before MEFE.
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: assumption
+- id: VIIRS-185537
+  kind: viirs_light
+  t_utc: '2014-03-07T18:55:37.000Z'
+  t_sigma: 0.5
+  value:
+    lat: 5.36855
+    lon: 94.12915
+    radiance_nW_cm2_sr: 0.99
+    snr: 11.3
+  sigma: 0.93
+  model: viirs_light
+  source: 'Ulich & Bodin 2026 (unpublished; reported by The Australian 11 Dec 2026 and summarised by mh370map.com/mh370-satellite-light,
+    fetched 2026-12-21: light 5.3686N 94.1292E, 37.4 deg off vertical, satellite to the east). Pixel coordinates 5.36855N
+    94.12915E from the task brief. Suomi NPP VIIRS DNB granule VNP02DNB.A2014066.1854 not obtained (Earthdata login).'
+  confidence: candidate
+  mode: diag
+  group: viirs
+  meta:
+    p0: 0.5
+    p_det: 0.75
+    rho_bg_km2: 0.00011
+    geometry:
+      view_zenith_deg: 37.4
+      sat_azimuth_deg: 98.0
+      slant_range_km: 1049.0
+  notes: Candidate sighting (not peer reviewed; an independent check rated it much weaker; ~1 in 6 open-sea patches of ~22
+    km nearby has a speck as bright). Default diag; enable explicitly.
+  depends_on: []
+  tol_sigma: 3.0
+  class: measurement
+- id: COV-P2
+  kind: coverage
+  t_utc: null
+  value:
+    layer: p2
+  sigma: null
+  model: coverage
+  source: experiments/E08_search_coverage/coverage_mask_0p005.npz (AusSeabed L3 mosaics of the 2014-17 search)
+  confidence: established
+  mode: prob
+  depends_on: []
+  group: coverage
+  meta:
+    class: confirmed_sonar
+    pod: 0.925
+    pod_range:
+    - 0.9
+    - 0.95
+    coverage_mode: probabilistic
+    min_gap_m: 200.0
+    offset_sigma_km: 2.0
+    field_radius_km: 0.3
+  notes: PODs are assumptions, see CONSTRAINTS.md.
+  t_sigma: 0.0
+  tol_sigma: 3.0
+  class: measurement
+- id: COV-BF14
+  kind: coverage
+  t_utc: null
+  value:
+    layer: bf14
+  sigma: null
+  model: coverage
+  source: data/raw/search_coverage/bluefin-21-2014.geojson (ATSB-published Bluefin-21 area, 2014)
+  confidence: established
+  mode: prob
+  depends_on: []
+  group: coverage
+  meta:
+    class: nominal_boundary
+    pod: 0.9
+    coverage_mode: probabilistic
+    min_gap_m: 200.0
+    offset_sigma_km: 2.0
+    field_radius_km: 0.3
+  notes: PODs are assumptions, see CONSTRAINTS.md.
+  t_sigma: 0.0
+  tol_sigma: 3.0
+  class: derived
+- id: COV-OI18
+  kind: coverage
+  t_utc: null
+  value:
+    layer: oi18
+  sigma: null
+  model: coverage
+  source: 'data/raw/search_coverage/oi-2018-coverage-traced.geojson kind=covered (lilani-dk tracing of MOT updates #10/#18;
+    see lilani-dk_oi-2018-traced_PROVENANCE.md)'
+  confidence: reproduced
+  mode: prob
+  depends_on: []
+  group: coverage
+  meta:
+    class: traced_derived
+    pod: 0.8
+    coverage_mode: probabilistic
+    min_gap_m: 200.0
+    offset_sigma_km: 2.0
+    field_radius_km: 0.3
+  notes: PODs are assumptions, see CONSTRAINTS.md.
+  t_sigma: 0.0
+  tol_sigma: 3.0
+  class: derived
+- id: COV-OI18U
+  kind: coverage
+  t_utc: null
+  value:
+    layer: oi18u
+  sigma: null
+  model: coverage
+  source: data/raw/search_coverage/oi-2018-coverage-traced.geojson kind=reported-unmapped
+  confidence: speculative
+  mode: 'off'
+  depends_on: []
+  group: coverage
+  meta:
+    class: known_gap
+    pod: 0.0
+    coverage_mode: probabilistic
+    min_gap_m: 200.0
+    offset_sigma_km: 2.0
+    field_radius_km: 0.3
+  notes: Known gap (not covered by 27 May 2018); kept for display; POD 0.
+  t_sigma: 0.0
+  tol_sigma: 3.0
+  class: derived
+- id: COV-OI18C
+  kind: coverage_outline
+  t_utc: null
+  value:
+    layer: oi18c
+  sigma: null
+  model: coverage
+  source: data/raw/search_coverage/caption_oi-2018-outline.geojson (community KML outline)
+  confidence: speculative
+  mode: 'off'
+  depends_on: []
+  group: coverage
+  meta:
+    class: estimated
+    pod: 0.8
+    coverage_mode: probabilistic
+    min_gap_m: 200.0
+    offset_sigma_km: 2.0
+    field_radius_km: 0.3
+  notes: 'Outer envelope of oi18 (duplicate information): off.'
+  t_sigma: 0.0
+  tol_sigma: 3.0
+  class: derived
+- id: COV-OI25
+  kind: coverage
+  t_utc: null
+  value:
+    layer: oi25
+  sigma: null
+  model: coverage
+  source: data/raw/search_coverage/oi-2025-ship.geojson ship-footprint (AIS-derived, approximate)
+  confidence: speculative
+  mode: prob
+  depends_on: []
+  group: coverage
+  meta:
+    class: estimated
+    pod: 0.5
+    coverage_mode: probabilistic
+    min_gap_m: 200.0
+    offset_sigma_km: 2.0
+    field_radius_km: 0.3
+  notes: 'AIS-derived "probably searched" footprint: POD 0.5 assumption.'
+  t_sigma: 0.0
+  tol_sigma: 3.0
+  class: derived
+- id: COV-OI26
+  kind: coverage
+  t_utc: null
+  value:
+    layer: oi26
+  sigma: null
+  model: coverage
+  source: data/raw/search_coverage/oi-2026-ship.geojson ship-footprint (AIS-derived, approximate)
+  confidence: speculative
+  mode: prob
+  depends_on: []
+  group: coverage
+  meta:
+    class: low_pod
+    pod: 0.5
+    coverage_mode: probabilistic
+    min_gap_m: 200.0
+    offset_sigma_km: 2.0
+    field_radius_km: 0.3
+  notes: 'AIS-derived footprint of the 2026 work: POD 0.5 assumption.'
+  t_sigma: 0.0
+  tol_sigma: 3.0
+  class: derived
+- id: DEBRIS-reunion-right-flaperon
+  kind: debris
+  t_utc: null
+  value:
+    lat: -20.91618
+    lon: 55.64915
+    found: '2015-07-29'
+    description: Right flaperon structure
+    classification: confirmed
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 1; Malaysia item 1)
+  confidence: established
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-saint-luce-panel-december-2015
+  kind: debris
+  t_utc: null
+  value:
+    lat: -24.757896
+    lon: 47.192511
+    found: '2015-12-15'
+    description: Unidentified panel
+    classification: unconfirmed
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 2; no official reference)
+  confidence: speculative
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-mossel-bay-engine-cowling-roy
+  kind: debris
+  t_utc: null
+  value:
+    lat: -34.093767
+    lon: 22.149905
+    found: '2015-12-23'
+    description: Engine cowling name plate Roy
+    classification: almost certain
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 3; Malaysia item 4)
+  confidence: speculative
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-paindane-right-flap-fairing
+  kind: debris
+  t_utc: null
+  value:
+    lat: -24.078057
+    lon: 35.499796
+    found: '2015-12-27'
+    description: Right number 7 flap support fairing
+    classification: almost certain
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 4; Malaysia item 2)
+  confidence: speculative
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-saint-luce-panel-february-a
+  kind: debris
+  t_utc: null
+  value:
+    lat: -24.757896
+    lon: 47.192511
+    found: '2016-02-15'
+    description: Unidentified panel
+    classification: unconfirmed
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 5; no official reference)
+  confidence: speculative
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-saint-luce-panel-february-b
+  kind: debris
+  t_utc: null
+  value:
+    lat: -24.757896
+    lon: 47.192511
+    found: '2016-02-15'
+    description: Unidentified panel
+    classification: unconfirmed
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 6; no official reference)
+  confidence: speculative
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-vilanculos-horizontal-stabilizer-panel
+  kind: debris
+  t_utc: null
+  value:
+    lat: -22.08857
+    lon: 35.51902
+    found: '2016-02-28'
+    description: Right horizontal stabilizer panel
+    classification: almost certain
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 7; Malaysia item 3)
+  confidence: speculative
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-reunion-livery-panel
+  kind: debris
+  t_utc: null
+  value:
+    lat: -20.91618
+    lon: 55.64915
+    found: '2016-03-01'
+    description: Panel with Malaysia Airlines livery
+    classification: possible
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 8; no official reference)
+  confidence: speculative
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-mauritius-left-outboard-flap
+  kind: debris
+  t_utc: null
+  value:
+    lat: -20.023383
+    lon: 57.701386
+    found: '2016-05-10'
+    description: Left outboard aft flap section
+    classification: confirmed
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 9; Malaysia item 10)
+  confidence: established
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-rodrigues-door-closet-panel
+  kind: debris
+  t_utc: null
+  value:
+    lat: -19.738711
+    lon: 63.471632
+    found: '2016-03-30'
+    description: Right door cabin divider or stowage closet panel
+    classification: almost certain
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 10; Malaysia item 5)
+  confidence: speculative
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-chidenguele-right-fan-cowling
+  kind: debris
+  t_utc: null
+  value:
+    lat: -24.958022
+    lon: 34.196373
+    found: '2016-04-24'
+    description: Right engine fan cowling
+    classification: almost certain
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 11; Malaysia item 6)
+  confidence: speculative
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-anvil-bay-wing-body-fairing
+  kind: debris
+  t_utc: null
+  value:
+    lat: -26.455867
+    lon: 32.932428
+    found: '2016-04-30'
+    description: Wing body fairing
+    classification: likely
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 12; Malaysia item 7)
+  confidence: reproduced
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-macaneta-left-trailing-edge-panel
+  kind: debris
+  t_utc: null
+  value:
+    lat: -25.86302
+    lon: 32.74599
+    found: '2016-05-22'
+    description: Left upper fixed panel forward of flaperon
+    classification: highly likely
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 13; Malaysia item 9)
+  confidence: reproduced
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-gris-gris-flap-fairing-tail-cone
+  kind: debris
+  t_utc: null
+  value:
+    lat: -20.522448
+    lon: 57.537621
+    found: '2016-05-24'
+    description: Number 1 flap support fairing tail cone
+    classification: highly likely
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 14; Malaysia item 8)
+  confidence: reproduced
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-riake-seat-back-trim
+  kind: debris
+  t_utc: null
+  value:
+    lat: -16.78694
+    lon: 49.98528
+    found: '2016-06-06'
+    description: Seat back trim and IFE panel
+    classification: highly likely
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 15; Malaysia item 11)
+  confidence: reproduced
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-riake-bottom-panel
+  kind: debris
+  t_utc: null
+  value:
+    lat: -16.78694
+    lon: 49.98528
+    found: '2016-06-06'
+    description: Bottom wing or horizontal stabilizer panel
+    classification: likely
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 16; Malaysia item 12)
+  confidence: reproduced
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-riake-unidentified-piece
+  kind: debris
+  t_utc: null
+  value:
+    lat: -16.78694
+    lon: 49.98528
+    found: '2016-06-06'
+    description: Unidentified piece
+    classification: unidentified
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 17; Malaysia item 13 or 14)
+  confidence: speculative
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-riake-unidentified-cabin-panel
+  kind: debris
+  t_utc: null
+  value:
+    lat: -16.78694
+    lon: 49.98528
+    found: '2016-06-06'
+    description: Unidentified cabin interior panel
+    classification: unidentified
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 18; Malaysia item 13 or 14)
+  confidence: speculative
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-riake-right-trailing-edge-panel
+  kind: debris
+  t_utc: null
+  value:
+    lat: -16.78694
+    lon: 49.98528
+    found: '2016-06-06'
+    description: Right upper fixed panel forward of flaperon
+    classification: highly likely
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 19; Malaysia item 15)
+  confidence: reproduced
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-antsiraka-cabin-interior-panel
+  kind: debris
+  t_utc: null
+  value:
+    lat: -16.862289
+    lon: 49.726188
+    found: '2016-06-12'
+    description: Cabin interior panel with Malaysia Airlines laminate
+    classification: almost certain
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 20; Malaysia item 16)
+  confidence: speculative
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-antsiraka-unidentified-piece
+  kind: debris
+  t_utc: null
+  value:
+    lat: -16.862289
+    lon: 49.726188
+    found: '2016-06-12'
+    description: Unidentified piece
+    classification: unidentified
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 21; Malaysia item 17)
+  confidence: speculative
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-antsiraka-nose-gear-door
+  kind: debris
+  t_utc: null
+  value:
+    lat: -16.862289
+    lon: 49.726188
+    found: '2016-06-12'
+    description: Right forward nose landing gear door
+    classification: highly likely
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 22; Malaysia item 18)
+  confidence: reproduced
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-pemba-right-outboard-flap
+  kind: debris
+  t_utc: null
+  value:
+    lat: -5.056071
+    lon: 39.868086
+    found: '2016-06-23'
+    description: Right outboard flap inboard section
+    classification: confirmed
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 23; Malaysia item 19)
+  confidence: established
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-kosi-bay-right-wing-body-fairing
+  kind: debris
+  t_utc: null
+  value:
+    lat: -26.893805
+    lon: 32.880893
+    found: '2016-06-21'
+    description: Right aft wing-to-body fairing
+    classification: highly likely
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 24; Malaysia item 20)
+  confidence: reproduced
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-kidagaa-unanalysed-panel
+  kind: debris
+  t_utc: null
+  value:
+    lat: -7.032
+    lon: 39.545
+    found: '2016-06-25'
+    description: Unanalysed panel
+    classification: unidentified
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 25; Malaysia item 21)
+  confidence: speculative
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-northern-kwazulu-panel
+  kind: debris
+  t_utc: null
+  value:
+    lat: -26.893805
+    lon: 32.880893
+    found: '2016-07-18'
+    description: Unidentified panel
+    classification: unconfirmed
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 26; no official reference)
+  confidence: speculative
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-praia-de-rocha-panel
+  kind: debris
+  t_utc: null
+  value:
+    lat: -23.929668
+    lon: 35.527098
+    found: '2016-08-19'
+    description: Unanalysed panel
+    classification: unidentified
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 27; Malaysia item 23 24 or 25)
+  confidence: speculative
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-linga-linga-vertical-stabilizer
+  kind: debris
+  t_utc: null
+  value:
+    lat: -23.739314
+    lon: 35.400766
+    found: '2016-08-26'
+    description: Right vertical stabilizer panel with livery
+    classification: almost certain
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 28; Malaysia item 22)
+  confidence: speculative
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-maroantsetra-vortex-generator
+  kind: debris
+  t_utc: null
+  value:
+    lat: -15.4469
+    lon: 49.7187
+    found: '2016-09-01'
+    description: Right engine inner vortex generator rear part
+    classification: possible
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 29; no official reference)
+  confidence: speculative
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-riake-panel-october
+  kind: debris
+  t_utc: null
+  value:
+    lat: -16.78694
+    lon: 49.98528
+    found: '2016-10-01'
+    description: Unidentified panel
+    classification: unconfirmed
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 30; no official reference)
+  confidence: speculative
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-nautilus-bay-right-aileron
+  kind: debris
+  t_utc: null
+  value:
+    lat: -34.220809
+    lon: 21.978754
+    found: '2016-12-23'
+    description: Right aileron
+    classification: highly likely
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 31; Malaysia item 26)
+  confidence: reproduced
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-mpame-right-flap-fairing
+  kind: debris
+  t_utc: null
+  value:
+    lat: -32.097481
+    lon: 29.062852
+    found: '2017-01-27'
+    description: Right number 7 flap support fairing
+    classification: highly likely
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 32; Malaysia item 27)
+  confidence: reproduced
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-antsiraka-tataly-panel
+  kind: debris
+  t_utc: null
+  value:
+    lat: -16.862289
+    lon: 49.726188
+    found: '2017-03-17'
+    description: Panel called Tataly
+    classification: possible
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 33; no official reference)
+  confidence: speculative
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-riake-panel-august-2018
+  kind: debris
+  t_utc: null
+  value:
+    lat: -16.85
+    lon: 49.95
+    found: '2018-08-20'
+    description: Unidentified panel
+    classification: unidentified
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 34; Malaysia item 30)
+  confidence: speculative
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-maroantsetra-vertical-panel
+  kind: debris
+  t_utc: null
+  value:
+    lat: -15.4469
+    lon: 49.7187
+    found: '2016-10-01'
+    description: Vertical stabilizer-like panel
+    classification: no conclusive evidence
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 35; Malaysia item 28)
+  confidence: speculative
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-maroantsetra-cargo-panel
+  kind: debris
+  t_utc: null
+  value:
+    lat: -15.4469
+    lon: 49.7187
+    found: '2016-10-01'
+    description: Cargo floor or cabin ceiling panel
+    classification: unidentified
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 36; Malaysia item 29)
+  confidence: speculative
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-riake-cabin-partition
+  kind: debris
+  t_utc: null
+  value:
+    lat: -16.85
+    lon: 49.95
+    found: nan
+    description: Cabin partition panel
+    classification: possible
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 37; no official reference)
+  confidence: speculative
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-sandravinany-cabin-floor
+  kind: debris
+  t_utc: null
+  value:
+    lat: -24.033333
+    lon: 47.433333
+    found: '2016-10-01'
+    description: Cabin floor panel with placard
+    classification: likely
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 38; Malaysia item 31)
+  confidence: reproduced
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-saint-luce-cabin-partition
+  kind: debris
+  t_utc: null
+  value:
+    lat: -24.757896
+    lon: 47.192511
+    found: '2016-10-01'
+    description: Cabin partition panel
+    classification: unidentified
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 39; Malaysia item 32)
+  confidence: speculative
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-mauritius-panel-march-2017
+  kind: debris
+  t_utc: null
+  value:
+    lat: -20.5
+    lon: 57.5
+    found: '2017-03-01'
+    description: Unanalysed panel
+    classification: possible
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 40; no official reference)
+  confidence: speculative
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
+- id: DEBRIS-antsiraka-broken-o-panel
+  kind: debris
+  t_utc: null
+  value:
+    lat: -16.862289
+    lon: 49.726188
+    found: '2017-01-01'
+    description: Panel called Broken O
+    classification: possible
+  sigma: null
+  model: debris_drift
+  source: data/raw/docs/debris_finds_gmkf.csv (row 41; no official reference)
+  confidence: speculative
+  mode: 'off'
+  group: debris
+  notes: Drift likelihood NOT modelled (placeholder raises NotImplementedError if enabled).
+  t_sigma: 0.0
+  depends_on: []
+  meta: {}
+  tol_sigma: 3.0
+  class: measurement
