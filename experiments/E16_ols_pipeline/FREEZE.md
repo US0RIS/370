@@ -155,3 +155,23 @@ Any change after data arrive is appended below, with the date and reason, and th
 with and without the change.
 
 (none)
+
+## Amendment v2.2: S1-loc subset registered (2026-12-21, before any F16/F17 data exist)
+**Subset VR1, "the E12 VIIRS candidate is MH370".** Defined by `s1loc/build_viirs_route_subset.py`, deterministic with seed 370:
+- Start at the parallax-corrected candidate at 18:55:37 UTC.
+- Single CTT/LNAV mode, track 182–194°, M0.76–0.84, FL250–410, ERA5 winds.
+- Weighted by the 19:41–00:19 SATCOM likelihood (E02 observation set). The subset keeps draws with χ² ≤ χ²min + 11.07.
+- 4,000 draws, 34 kept, ESS 12.
+
+| Pass | lat 95 % | lon 95 % |
+|---|---|---|
+| F16 22:26 | 23.2–22.3°S | 90.7–91.6°E |
+| F17 23:24 | 30.9–29.8°S | 89.6–90.9°E |
+
+Files and hashes:
+- `s1loc/viirs_route_ensemble.npz`, sha256 `db2d54e942291464e78fdb72073b0d2e0da5fd72c72c47c110993e18562b0bd3`
+- `s1loc/subset_all.npy`, sha256 `f179b4cd669e1d21ae4b272b87bb750480ba30b320fef8e23164444e40cecfcb`
+
+Run with `python -m mh370ols process <files> --ensemble experiments/E16_ols_pipeline/s1loc/viirs_route_ensemble.npz --subset experiments/E16_ols_pipeline/s1loc/subset_all.npy`.
+All S1 thresholds, the translation null and the decision rules are those of v2.1, unchanged. The result is reported only as conditional on VR1.
+No other S1-loc subset may be added after the data are opened.
